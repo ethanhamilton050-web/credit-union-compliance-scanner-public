@@ -1,0 +1,718 @@
+{
+  "area_id": "supervisory_audit",
+  "area_name": "Supervisory Committee Audit",
+  "abbrev": "SupComm",
+  "applicability": "core",
+  "regulatory_basis": [
+    "NCUA 12 CFR Part 715 (Supervisory Committee Audits and Verifications)",
+    "12 USC 1761(b) and 1761d (Federal Credit Union Act — appointment of the supervisory committee by the board and its duty to verify members' passbooks and accounts not less frequently than once every two years)",
+    "12 CFR 715.3 (General responsibilities of the Supervisory Committee — internal controls, accounting records and financial reports promptly and accurately prepared, safeguarding members' assets)",
+    "12 CFR 715.4 (Audit responsibility of the Supervisory Committee; annual audit covering the period since the last audit)",
+    "12 CFR 715.5 (Audit of Federal credit unions; financial statement / opinion audit under GAAS by a state-licensed independent person for FCUs with total assets of $500 million or greater; alternatives via 715.7 for smaller FCUs)",
+    "12 CFR 715.6 (Audit of federally insured state-chartered credit unions; annual financial statement audit at $500 million or greater, otherwise a supervisory committee audit or the more stringent state requirement)",
+    "12 CFR 715.7 (Supervisory Committee audit alternatives to a financial statement audit and Appendix A minimum requirements)",
+    "Appendix A to 12 CFR Part 715 (Supervisory Committee Audit — Minimum Procedures)",
+    "12 CFR 715.8 (Requirements for verification of accounts and passbooks at least once every two years)",
+    "12 CFR 715.9 (Assistance from outside, compensated person; engagement-letter contents, auditor independence — no blood or marriage relationship, target report-delivery date, unconditional NCUA access, and three-year working-paper retention)",
+    "12 CFR 715.10 (Audit report and working-paper maintenance and access)",
+    "12 CFR 741.202 (Audit and verification requirements applied to federally insured state-chartered credit unions, incorporating Part 715)"
+  ],
+  "doc_match": {
+    "filename_keywords": [
+      "supervisory committee",
+      "supervisory_committee",
+      "supcomm",
+      "supervisory audit",
+      "annual audit",
+      "audit policy",
+      "audit charter",
+      "audit committee",
+      "account verification",
+      "member verification",
+      "share verification",
+      "audit and verification",
+      "supervisory committee charter"
+    ],
+    "content_keywords": [
+      "supervisory committee",
+      "supervisory committee audit",
+      "annual audit",
+      "audit committee",
+      "financial statement audit",
+      "opinion audit",
+      "balance sheet audit",
+      "supervisory committee guide",
+      "engagement letter",
+      "verification of members accounts",
+      "verification of member accounts",
+      "account verification",
+      "passbook",
+      "working papers",
+      "independent auditor",
+      "part 715",
+      "12 cfr 715",
+      "appendix a",
+      "internal controls",
+      "board of directors",
+      "credit union"
+    ],
+    "min_content_hits": 4
+  },
+  "required_elements": [
+    {
+      "id": "supcomm_existence_charter",
+      "label": "Supervisory committee established with defined oversight role",
+      "description": "The document establishes a supervisory committee (or, where the bylaws so provide, an audit committee functioning as the supervisory committee) appointed by or accountable to the board of directors, with defined oversight responsibilities for the safety and soundness of the credit union, internal controls, and the annual audit and verification program. The committee is a creature of the Federal Credit Union Act (12 USC 1761(b)/1761d) and the credit union's bylaws, and carries out the general responsibilities of 12 CFR 715.3.",
+      "regulatory_cite": "12 USC 1761(b); 12 USC 1761d; 12 CFR 715.3 (and the credit union's bylaws)",
+      "weight": 3,
+      "detect": {
+        "keywords_any": [
+          "supervisory committee",
+          "supervisory committee shall",
+          "supervisory committee is responsible",
+          "supervisory committee oversees",
+          "supervisory committee charter",
+          "role of the supervisory committee",
+          "responsibilities of the supervisory committee",
+          "duties of the supervisory committee",
+          "supervisory committee membership",
+          "audit committee acting as the supervisory committee",
+          "the committee shall oversee",
+          "appointed by the board of directors",
+          "elected by the board of directors",
+          "supervisory committee members"
+        ],
+        "regex_any": [
+          "supervisory\\s+committee",
+          "(appointed|elected)\\s+by\\s+the\\s+board(\\s+of\\s+directors)?"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "State explicitly that a supervisory committee (or board-designated audit committee performing that function) is established, that its members are appointed by and accountable to the board of directors, and that it is responsible for overseeing the annual audit, account verification, and internal-control review of the credit union, consistent with 12 USC 1761(b)/1761d, the credit union's bylaws, and 12 CFR 715.3."
+    },
+    {
+      "id": "supcomm_oversight_responsibilities",
+      "label": "Supervisory committee general oversight of internal controls and management",
+      "description": "Policy describes the supervisory committee's general responsibility to determine whether internal controls are established and effectively maintained, that the credit union's accounting records and financial reports are promptly and accurately prepared, and that management's practices and procedures safeguard members' assets and guard against error, conflict of interest, self-dealing, and fraud, per 12 CFR 715.3.",
+      "regulatory_cite": "12 CFR 715.3",
+      "weight": 3,
+      "detect": {
+        "keywords_any": [
+          "internal controls",
+          "internal control structure",
+          "system of internal control",
+          "effectively maintained",
+          "accounting records",
+          "financial reports",
+          "promptly and accurately",
+          "safeguard members' assets",
+          "safeguard member assets",
+          "safeguarding of assets",
+          "plans, policies, and control procedures",
+          "established and effectively maintained",
+          "management's practices and procedures",
+          "established internal controls",
+          "adequacy of internal controls",
+          "conflict of interest, self-dealing"
+        ],
+        "regex_any": [
+          "internal\\s+control(s|\\s+structure)?",
+          "safeguard[^.]{0,30}(member|asset)",
+          "promptly[^.]{0,20}accurat"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add the supervisory committee's general oversight duties under 12 CFR 715.3: determining whether internal controls are established and effectively maintained, whether the credit union's accounting records and financial reports are promptly and accurately prepared, and whether management's practices and procedures sufficiently safeguard members' assets against error, conflict of interest, self-dealing, and fraud."
+    },
+    {
+      "id": "supcomm_annual_audit_required",
+      "label": "Annual supervisory committee audit obtained at least once every calendar year",
+      "description": "Policy requires the credit union to obtain a supervisory committee audit at least once each calendar year, with the audit covering the entire period elapsed since the prior audit (so no gap goes unaudited), per 12 CFR 715.4 (and, for federally insured state-chartered credit unions, 12 CFR 715.6 and 12 CFR 741.202).",
+      "regulatory_cite": "12 CFR 715.4; 12 CFR 715.6; 12 CFR 741.202",
+      "weight": 3,
+      "detect": {
+        "keywords_any": [
+          "annual audit",
+          "annual supervisory committee audit",
+          "audit at least once every calendar year",
+          "at least once each calendar year",
+          "once every calendar year",
+          "performed annually",
+          "conducted annually",
+          "obtained annually",
+          "audit each year",
+          "audited at least annually",
+          "at least once a year",
+          "no less than annually",
+          "yearly audit",
+          "audit on an annual basis",
+          "period elapsed since the last audit",
+          "period since the prior audit",
+          "covering the period since the last audit"
+        ],
+        "regex_any": [
+          "annual\\s+(supervisory\\s+committee\\s+)?audit",
+          "audit[^.]{0,40}(at\\s+least\\s+)?once\\s+(every|each)\\s+(calendar\\s+)?year",
+          "audit[^.]{0,30}cover[^.]{0,40}(period\\s+)?(elapsed\\s+)?since\\s+the\\s+(last|prior|previous)\\s+audit"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "State that the credit union obtains a supervisory committee audit at least once every calendar year and that each audit covers the entire period elapsed since the prior audit so no period goes unaudited, as required by 12 CFR 715.4 (and 12 CFR 715.6 / 12 CFR 741.202 for federally insured state-chartered credit unions)."
+    },
+    {
+      "id": "supcomm_audit_type_by_asset_size",
+      "label": "Audit type selected by charter type and asset size ($500M opinion-audit threshold)",
+      "description": "Policy identifies which type of audit the credit union must obtain based on its charter type and total assets: a financial statement (opinion) audit performed under GAAS by an independent person licensed by the state for credit unions with total assets of $500 million or greater (12 CFR 715.5 for FCUs; 12 CFR 715.6 for FISCUs), with permitted alternatives (balance sheet audit, Supervisory Committee Guide audit, or other Appendix A audit) for smaller credit unions (12 CFR 715.7), and federally insured state-chartered credit unions obtaining the more stringent of the federal or state requirement (12 CFR 715.6; 12 CFR 741.202).",
+      "regulatory_cite": "12 CFR 715.5; 12 CFR 715.6; 12 CFR 715.7; 12 CFR 741.202",
+      "weight": 3,
+      "detect": {
+        "keywords_any": [
+          "financial statement audit",
+          "opinion audit",
+          "balance sheet audit",
+          "supervisory committee guide",
+          "supervisory committee guide audit",
+          "other supervisory committee audit",
+          "audit alternatives",
+          "appendix a audit",
+          "$500 million",
+          "500 million",
+          "total assets of $500 million or greater",
+          "generally accepted auditing standards",
+          "gaas",
+          "state-licensed",
+          "licensed certified public accountant",
+          "asset size determines",
+          "type of audit required",
+          "audit required by asset size"
+        ],
+        "regex_any": [
+          "\\$?\\s?500\\s?(million|m)\\b",
+          "total\\s+assets[^.]{0,40}(\\$?\\s?500\\s?million|greater)",
+          "(financial\\s+statement|opinion|balance\\s+sheet)\\s+audit"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Specify which audit type applies to the credit union given its charter and total assets: a financial statement (opinion) audit under GAAS by a state-licensed independent person for a credit union with total assets of $500 million or greater (12 CFR 715.5 for FCUs; 12 CFR 715.6 for FISCUs), or a permitted alternative (balance sheet audit, Supervisory Committee Guide audit, or other Appendix A engagement) for smaller credit unions (12 CFR 715.7); federally insured state-chartered credit unions follow the more stringent of the federal or state requirement (12 CFR 715.6; 12 CFR 741.202)."
+    },
+    {
+      "id": "supcomm_auditor_independence",
+      "label": "Independence and qualifications of the auditor",
+      "description": "Policy requires that any outside compensated auditor be independent of, and have no blood or marriage relationship to, the credit union's management employees, board members, supervisory committee members, credit committee members, or loan officers, and possesses the appropriate license/qualifications (a state-licensed person where an opinion audit is required), per 12 CFR 715.9 and 715.5.",
+      "regulatory_cite": "12 CFR 715.9; 12 CFR 715.5",
+      "weight": 3,
+      "detect": {
+        "keywords_any": [
+          "independent auditor",
+          "auditor independence",
+          "independence of the auditor",
+          "independent person",
+          "independent certified public accountant",
+          "independent cpa",
+          "state-licensed",
+          "licensed to practice",
+          "no blood or marriage relationship",
+          "no familial relationship",
+          "free from conflicts of interest",
+          "qualified auditor",
+          "auditor qualifications",
+          "appropriately licensed",
+          "not related to management",
+          "objective and independent"
+        ],
+        "regex_any": [
+          "independen(t|ce)[^.]{0,40}(auditor|person|cpa|accountant)",
+          "(blood|marriage|famil(y|ial))[^.]{0,30}relationship",
+          "state[\\s-]?licensed[^.]{0,30}(cpa|certified\\s+public\\s+accountant|person)"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Require that any outside compensated auditor be independent and have no blood or marriage relationship to any management employee, board member, supervisory or credit committee member, or loan officer, and hold the appropriate qualifications/state license (a state-licensed person where an opinion audit is required), per 12 CFR 715.9 and 715.5."
+    },
+    {
+      "id": "supcomm_engagement_letter",
+      "label": "Engagement-letter requirement and required contents",
+      "description": "Policy requires a written engagement letter between the supervisory committee and any outside compensated auditor specifying the terms, conditions, and objectives of the engagement; the basis of accounting; the auditor's compensation; the target delivery date for the written audit report (set so the credit union meets its annual audit requirement); unconditional NCUA (and state supervisory authority) access to the complete set of original working papers; and, where the audit excludes any Appendix A minimum procedures, identification of those exclusions, per 12 CFR 715.9.",
+      "regulatory_cite": "12 CFR 715.9",
+      "weight": 3,
+      "detect": {
+        "keywords_any": [
+          "engagement letter",
+          "written engagement letter",
+          "letter of engagement",
+          "engagement agreement",
+          "terms of the engagement",
+          "terms, conditions, and objectives",
+          "scope of the engagement",
+          "scope of the audit",
+          "engagement scope",
+          "basis of accounting",
+          "target delivery date",
+          "target date of delivery",
+          "audit engagement",
+          "objectives of the engagement",
+          "written agreement with the auditor"
+        ],
+        "regex_any": [
+          "engagement\\s+letter",
+          "terms[,]?\\s+conditions[,]?\\s+and\\s+objectives",
+          "target\\s+(date\\s+of\\s+)?deliver(y|ed)"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Require a written engagement letter between the supervisory committee and any compensated auditor that specifies the engagement's terms, conditions, and objectives; the basis of accounting; the auditor's compensation; a target report-delivery date that lets the credit union meet its annual audit requirement; unconditional NCUA/state access to the complete set of original working papers; and identification of any excluded Appendix A procedures, per 12 CFR 715.9."
+    },
+    {
+      "id": "supcomm_audit_scope_appendix_a",
+      "label": "Audit scope / minimum procedures (Appendix A) defined",
+      "description": "Policy defines the scope of the supervisory committee audit and, for audits other than a full financial statement audit, requires the minimum procedures set out in Appendix A to Part 715 (and/or the NCUA Supervisory Committee Guide) to be performed, with any excluded items identified and the committee remaining responsible for them, per 12 CFR 715.7.",
+      "regulatory_cite": "12 CFR 715.7; Appendix A to 12 CFR Part 715",
+      "weight": 2,
+      "detect": {
+        "keywords_any": [
+          "audit scope",
+          "scope of the audit",
+          "minimum requirements",
+          "minimum procedures",
+          "appendix a",
+          "supervisory committee guide",
+          "ncua supervisory committee guide",
+          "audit procedures",
+          "required procedures",
+          "minimum auditing requirements",
+          "areas to be audited",
+          "audit program",
+          "agreed-upon procedures"
+        ],
+        "regex_any": [
+          "appendix\\s+a",
+          "minimum\\s+(audit(ing)?\\s+)?(requirements|procedures)",
+          "supervisory\\s+committee\\s+guide"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Define the audit scope and require, for any audit short of a full financial statement audit, that the minimum procedures in Appendix A to Part 715 (or the NCUA Supervisory Committee Guide) be performed, with any excluded items identified and the supervisory committee remaining responsible for those areas, per 12 CFR 715.7."
+    },
+    {
+      "id": "supcomm_account_verification",
+      "label": "Verification of members' share and loan accounts at least every two years",
+      "description": "Policy requires verification of members' passbooks and accounts (share and loan balances) against the credit union's records under controlled conditions at least once every two years, as required by 12 CFR 715.8 and 12 USC 1761d (and, for federally insured state-chartered credit unions, 12 CFR 715.6 and 12 CFR 741.202).",
+      "regulatory_cite": "12 CFR 715.8; 12 USC 1761d; 12 CFR 741.202",
+      "weight": 3,
+      "detect": {
+        "keywords_any": [
+          "verification of members accounts",
+          "verification of member accounts",
+          "verification of members' accounts",
+          "account verification",
+          "member account verification",
+          "share and loan verification",
+          "verification of share and loan accounts",
+          "passbook",
+          "passbooks",
+          "verify members accounts",
+          "verification of accounts and passbooks",
+          "at least once every two years",
+          "every two years",
+          "every 2 years",
+          "biennial verification",
+          "not less frequently than once every 2 years",
+          "controlled conditions",
+          "verified against the records",
+          "confirmation of member accounts",
+          "account confirmation",
+          "statement of accounts to members"
+        ],
+        "regex_any": [
+          "verif(y|ication|ied)[^.]{0,60}(member|share|loan|passbook|account)",
+          "(every|once\\s+every|not\\s+less\\s+frequently\\s+than\\s+once\\s+every)\\s+(two|2)\\s+years",
+          "controlled\\s+conditions"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Require verification of members' passbooks and accounts (share and loan balances) against the credit union's records under controlled conditions at least once every two years, describing the method (controlled, statistical, or non-statistical sampling), as required by 12 CFR 715.8 and 12 USC 1761d (and 12 CFR 715.6 / 741.202 for FISCUs)."
+    },
+    {
+      "id": "supcomm_verification_method",
+      "label": "Verification method and sampling controls specified",
+      "description": "Policy specifies the verification method to be used — controlled (100%) verification, statistical sampling (representative, with each dollar having an equal chance of selection), or non-statistical sampling by a state-licensed independent person consistent with GAAS — so the result supports a conclusion about the accuracy of member account records, per 12 CFR 715.8.",
+      "regulatory_cite": "12 CFR 715.8",
+      "weight": 2,
+      "detect": {
+        "keywords_any": [
+          "controlled verification",
+          "controlled conditions",
+          "statistical sampling",
+          "non-statistical sampling",
+          "nonstatistical sampling",
+          "random sample",
+          "representative sample",
+          "sampling method",
+          "positive confirmation",
+          "negative confirmation",
+          "confirmation method",
+          "100% verification",
+          "full verification",
+          "verification method",
+          "sample of member accounts",
+          "sample of accounts",
+          "each dollar has an equal chance"
+        ],
+        "regex_any": [
+          "(statistical|non[\\s-]?statistical|controlled)\\s+(sampling|verification)",
+          "(positive|negative)\\s+confirmation",
+          "representative\\s+sample"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Specify the verification method (controlled/100% verification, statistical sampling with each dollar having an equal chance of selection, or non-statistical sampling by a state-licensed independent person consistent with GAAS) and the sampling/confirmation controls used, so results support a conclusion about the accuracy of member account records, per 12 CFR 715.8."
+    },
+    {
+      "id": "supcomm_report_to_board",
+      "label": "Audit results and verification results reported to the board",
+      "description": "Policy requires the supervisory committee to report the results of the annual audit (and the account/passbook verification) to the board of directors, including review of compliance with the engagement terms and material findings or internal-control matters, per 12 CFR 715.10 and 715.3.",
+      "regulatory_cite": "12 CFR 715.10; 12 CFR 715.3",
+      "weight": 3,
+      "detect": {
+        "keywords_any": [
+          "report to the board",
+          "reported to the board",
+          "report to the board of directors",
+          "results to the board",
+          "audit results are reported",
+          "present the audit report to the board",
+          "submit the audit report to the board",
+          "findings to the board",
+          "report results to the board of directors",
+          "communicate the results to the board",
+          "board of directors receives the audit",
+          "audit findings reported",
+          "verification results reported",
+          "report material findings"
+        ],
+        "regex_any": [
+          "report[^.]{0,40}(to\\s+the\\s+)?board(\\s+of\\s+directors)?",
+          "(audit|verification)\\s+(results|findings|report)[^.]{0,40}board"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Require the supervisory committee to report the results of the annual audit and the account/passbook verification to the board of directors, including its review of compliance with the engagement terms and any material findings or internal-control matters, per 12 CFR 715.10 and 715.3."
+    },
+    {
+      "id": "supcomm_report_delivery_timing",
+      "label": "Audit report delivery / completion timing tied to the annual requirement",
+      "description": "Policy ties the delivery or completion of the written audit report to a target date that enables the credit union to meet its annual audit requirement (a defined turnaround, e.g., the commonly used 120-day target), so the audit does not lapse the calendar-year obligation, per 12 CFR 715.9 and 715.4.",
+      "regulatory_cite": "12 CFR 715.9; 12 CFR 715.4",
+      "weight": 2,
+      "detect": {
+        "keywords_any": [
+          "written audit report",
+          "delivery of the audit report",
+          "target delivery date",
+          "target date of delivery",
+          "audit report delivered",
+          "report delivered within",
+          "within 120 days",
+          "120 days",
+          "completed within",
+          "deadline for the audit report",
+          "timely delivery of the report",
+          "delivered in time to meet",
+          "so the credit union can meet its annual audit requirement"
+        ],
+        "regex_any": [
+          "within\\s+\\d{1,3}\\s+days",
+          "120\\s+days",
+          "target\\s+(date\\s+of\\s+)?deliver(y|ed)",
+          "deliver[^.]{0,40}audit\\s+report"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Set a target delivery/completion date for the written audit report that enables the credit union to meet its annual audit requirement (e.g., the commonly used 120-day target after the audit period), so the calendar-year audit obligation is not lapsed, per 12 CFR 715.9 and 715.4."
+    },
+    {
+      "id": "supcomm_working_papers_retention",
+      "label": "Retention of audit and verification working papers (at least three years)",
+      "description": "Policy requires that a complete set of original working papers supporting each supervisory committee audit (and the account/passbook verification records) be prepared and retained — at least three years from the date of the written audit report for compensated-auditor engagements, and verification records until the next verification is completed — per 12 CFR 715.9, 715.10, and 715.8.",
+      "regulatory_cite": "12 CFR 715.9; 12 CFR 715.10; 12 CFR 715.8",
+      "weight": 3,
+      "detect": {
+        "keywords_any": [
+          "working papers",
+          "audit working papers",
+          "workpapers",
+          "retain the working papers",
+          "retention of working papers",
+          "working papers shall be retained",
+          "retained for a minimum of three years",
+          "minimum of three years",
+          "three years from the date",
+          "retain for three years",
+          "retained for 3 years",
+          "maintain a complete set of working papers",
+          "original working papers",
+          "verification records retained",
+          "retain verification records",
+          "until the next verification"
+        ],
+        "regex_any": [
+          "working\\s+papers",
+          "work[\\s-]?papers",
+          "(retain|retention)[^.]{0,40}(three|3)\\s+years",
+          "(three|3)\\s+years\\s+from\\s+the\\s+date"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Require that a complete set of original working papers supporting each audit be prepared and retained at least three years from the date of the written audit report (12 CFR 715.9/715.10), and that account/passbook verification records be retained until the next verification is completed (12 CFR 715.8)."
+    },
+    {
+      "id": "supcomm_ncua_access",
+      "label": "Unconditional NCUA access to audit working papers",
+      "description": "Policy requires that the supervisory committee provide NCUA staff (and, for federally insured state-chartered credit unions, the state supervisory authority) unconditional access to the audit and verification working papers upon request, with the compensated auditor certifying such access in the engagement letter, per 12 CFR 715.10 and 715.9.",
+      "regulatory_cite": "12 CFR 715.10; 12 CFR 715.9",
+      "weight": 2,
+      "detect": {
+        "keywords_any": [
+          "unconditional access",
+          "access to working papers",
+          "ncua access",
+          "ncua staff unconditional access",
+          "available to ncua",
+          "make working papers available",
+          "available for examination",
+          "available to the examiner",
+          "access for examiners",
+          "state supervisory authority access",
+          "ncua examiners",
+          "regional director access",
+          "provide ncua staff",
+          "available to ncua staff and state"
+        ],
+        "regex_any": [
+          "unconditional\\s+access",
+          "access[^.]{0,40}working\\s+papers",
+          "(ncua|examiner|state\\s+supervisor)[^.]{0,40}(access|available)"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Require that the supervisory committee provide NCUA staff (and, for FISCUs, the state supervisory authority) unconditional access to the audit and verification working papers upon request, and that any compensated auditor certify such access in the engagement letter, per 12 CFR 715.10 and 715.9."
+    },
+    {
+      "id": "supcomm_board_approval_annual_review",
+      "label": "Board-adopted policy reviewed at least annually",
+      "description": "The document is a written supervisory committee audit/verification policy adopted by the board of directors (or supervisory committee) and reviewed at least annually and updated when warranted, evidencing board-level ownership of the audit and verification program.",
+      "regulatory_cite": "12 CFR 715.3; 12 CFR 701.4 (general authorities and duties of FCU directors — direction and control)",
+      "weight": 2,
+      "detect": {
+        "keywords_any": [
+          "board-approved",
+          "board approved",
+          "approved by the board",
+          "approved by the board of directors",
+          "adopted by the board",
+          "approved by the supervisory committee",
+          "reviewed at least annually",
+          "reviewed annually",
+          "reviewed at least once a year",
+          "reviewed each year",
+          "annual review of this policy",
+          "reviewed and approved annually",
+          "reviewed on an annual basis",
+          "reviewed no less than annually",
+          "board reviews this policy",
+          "reviewed every 12 months"
+        ],
+        "regex_any": [
+          "(board|supervisory\\s+committee)[\\s-]*(approved|adopted|ratified)",
+          "review(ed)?\\s+(at\\s+least\\s+)?(annual|yearly|once\\s+(a|per)\\s+year|every\\s+(12|twelve)\\s+months)"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add a statement that this supervisory committee audit/verification policy is approved by the board of directors (or supervisory committee) and reviewed at least annually and updated when warranted, with the most recent approval date, consistent with 12 CFR 715.3 and the board's direction-and-control duty under 12 CFR 701.4."
+    },
+    {
+      "id": "supcomm_outside_assistance_termination",
+      "label": "Handling of outside assistance and engagement termination/notice",
+      "description": "Policy addresses the supervisory committee's authority to obtain assistance from qualified outside compensated persons and the handling of an engagement that is not completed or is terminated (e.g., committee follow-up and, where applicable, notice considerations), supporting the assurance that the annual audit is completed, per 12 CFR 715.9.",
+      "regulatory_cite": "12 CFR 715.9",
+      "weight": 1,
+      "detect": {
+        "keywords_any": [
+          "outside compensated person",
+          "assistance from outside",
+          "qualified outside person",
+          "engage an outside auditor",
+          "third-party auditor",
+          "external auditor",
+          "league auditor",
+          "credit union auditor consultant",
+          "engagement is terminated",
+          "termination of the engagement",
+          "if the engagement is not completed",
+          "retired examiner",
+          "outside assistance",
+          "engage a compensated auditor"
+        ],
+        "regex_any": [
+          "outside[,]?\\s+compensated\\s+person",
+          "(terminat|incomplete|not\\s+completed)[^.]{0,40}engagement",
+          "assistance\\s+from\\s+outside"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Address the supervisory committee's ability to obtain assistance from a qualified outside compensated person and how an engagement that is not completed or is terminated will be handled (committee follow-up to ensure the annual audit is still obtained), per 12 CFR 715.9."
+    },
+    {
+      "id": "supcomm_recordkeeping_member_concerns",
+      "label": "Recordkeeping, minutes, and handling of member complaints/concerns",
+      "description": "Policy addresses the supervisory committee maintaining records of its activities (minutes, audit/verification documentation) and a process for receiving and acting on member concerns or complaints referred to the committee, consistent with its oversight role and the records-preservation expectations under 12 CFR 715.3 and 12 CFR Part 749.",
+      "regulatory_cite": "12 CFR 715.3; 12 CFR Part 749 (records preservation)",
+      "weight": 1,
+      "detect": {
+        "keywords_any": [
+          "committee minutes",
+          "minutes of the supervisory committee",
+          "records of the supervisory committee",
+          "maintain records of its activities",
+          "member complaints",
+          "member concerns",
+          "complaints referred to the committee",
+          "member inquiries",
+          "documentation of committee activities",
+          "records preservation",
+          "recordkeeping requirements",
+          "committee documentation",
+          "handle member complaints"
+        ],
+        "regex_any": [
+          "(supervisory\\s+committee|committee)\\s+(minutes|records)",
+          "member\\s+(complaint|concern|inquir)",
+          "records?\\s+preservation"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add provisions for the supervisory committee to maintain records of its activities (minutes and audit/verification documentation) and to receive and act on member concerns/complaints referred to it, consistent with its oversight role under 12 CFR 715.3 and the records-preservation expectations of 12 CFR Part 749."
+    }
+  ],
+  "red_flags": [
+    {
+      "id": "supcomm_rf_audit_less_than_annual",
+      "label": "Audit cycle stated as less frequent than annual",
+      "keywords_any": [
+        "audit every two years",
+        "audit every other year",
+        "biennial audit",
+        "audited every two years",
+        "audit conducted every 18 months",
+        "audit every three years",
+        "audited biennially",
+        "audit once every two years"
+      ],
+      "regex_any": [
+        "audit[^.]{0,40}(every|once\\s+every)\\s+(two|three|2|3|18|24|36)\\s*(year|month)",
+        "(biennial|biannual|triennial|every\\s+other\\s+year)\\s+audit"
+      ],
+      "suggestion": "The supervisory committee audit must be obtained at least once every calendar year, covering the period since the last audit. Change any multi-year audit cycle to an annual audit, per 12 CFR 715.4 (and 12 CFR 715.6 / 741.202 for FISCUs).",
+      "weight": 3
+    },
+    {
+      "id": "supcomm_rf_verification_too_infrequent",
+      "label": "Account verification stated as less frequent than every two years",
+      "keywords_any": [
+        "verification every three years",
+        "verify accounts every three years",
+        "verification every four years",
+        "verification every five years",
+        "verify members accounts every 3 years",
+        "verification once every three years",
+        "accounts verified every 36 months",
+        "verification every 48 months"
+      ],
+      "regex_any": [
+        "verif(y|ication|ied)[^.]{0,40}(every|once\\s+every)\\s+(three|four|five|3|4|5|36|48|60)\\s*(year|month)"
+      ],
+      "suggestion": "Verification of members' passbooks and accounts must occur at least once every two years under controlled conditions. Shorten any verification cycle longer than two years, per 12 CFR 715.8, 12 USC 1761d, and (for FISCUs) 12 CFR 715.6 / 741.202.",
+      "weight": 3
+    },
+    {
+      "id": "supcomm_rf_wrong_opinion_audit_threshold",
+      "label": "Incorrect financial statement (opinion) audit asset threshold",
+      "keywords_any": [
+        "opinion audit required for credit unions over $10 million",
+        "financial statement audit required at $50 million",
+        "cpa opinion audit required over $100 million",
+        "opinion audit threshold of $250 million",
+        "financial statement audit required at $1 billion"
+      ],
+      "regex_any": [
+        "(opinion|financial\\s+statement|cpa)\\s+audit[^.]{0,40}(\\$?\\s?(10|50|100|250)\\s?million|\\$?\\s?1\\s?billion)",
+        "total\\s+assets[^.]{0,30}\\$?\\s?(50|100|250)\\s?million[^.]{0,40}(opinion|financial\\s+statement)\\s+audit"
+      ],
+      "suggestion": "The financial statement (opinion) audit requirement applies to credit unions with total assets of $500 million or greater. Correct the asset threshold to $500 million, per 12 CFR 715.5 (FCUs) and 12 CFR 715.6 (FISCUs).",
+      "weight": 2
+    },
+    {
+      "id": "supcomm_rf_working_paper_retention_too_short",
+      "label": "Working-paper retention shorter than three years",
+      "keywords_any": [
+        "working papers retained for one year",
+        "working papers retained for two years",
+        "workpapers kept for one year",
+        "working papers retained for 1 year",
+        "working papers retained for 2 years",
+        "retain working papers for 12 months",
+        "working papers kept for 18 months"
+      ],
+      "regex_any": [
+        "working\\s+papers[^.]{0,40}(retain|kept|maintain)[^.]{0,20}(one|two|1|2|12|18|24)\\s*(year|month)",
+        "(retain|retention)[^.]{0,30}working\\s+papers[^.]{0,20}(one|two|1|2)\\s*year"
+      ],
+      "suggestion": "Working papers supporting a compensated-auditor supervisory committee audit must be retained for at least three years from the date of the written audit report. Extend any shorter retention period, per 12 CFR 715.9.",
+      "weight": 2
+    },
+    {
+      "id": "supcomm_rf_bank_or_non_cu_framing",
+      "label": "Bank / non-credit-union framing or wrong regulator",
+      "keywords_any": [
+        "customers",
+        "checking account",
+        "fdic",
+        "occ",
+        "office of the comptroller",
+        "external audit committee of the bank",
+        "the bank's supervisory committee",
+        "deposit accounts of customers",
+        "bank holding company",
+        "office of thrift supervision"
+      ],
+      "regex_any": [
+        "\\bfdic\\b",
+        "\\bocc\\b",
+        "office\\s+of\\s+the\\s+comptroller",
+        "the\\s+bank('s)?\\b"
+      ],
+      "suggestion": "This is a credit union supervisory committee audit policy regulated by the NCUA. Replace bank/customer framing with credit-union terms (members, share/loan accounts, supervisory committee, board of directors) and cite NCUA authorities (12 CFR Part 715, 715.6, 741.202) rather than FDIC/OCC/OTS.",
+      "weight": 1
+    },
+    {
+      "id": "supcomm_rf_auditor_not_independent",
+      "label": "Auditor permitted to be a related insider",
+      "keywords_any": [
+        "audit performed by management",
+        "the manager will conduct the audit",
+        "ceo performs the audit",
+        "audit conducted by the treasurer",
+        "board member may serve as the auditor",
+        "a relative of management may perform the audit",
+        "loan officer conducts the verification"
+      ],
+      "regex_any": [
+        "audit[^.]{0,40}(performed|conducted)\\s+by\\s+(the\\s+)?(manager|ceo|treasurer|management)",
+        "(relative|family\\s+member)[^.]{0,30}(perform|conduct)[^.]{0,20}audit"
+      ],
+      "suggestion": "An outside compensated audit/verification must be performed by an independent person with no blood or marriage relationship to management, the board, the supervisory or credit committee, or loan officers. Remove any provision allowing management or related insiders to perform the audit, per 12 CFR 715.9.",
+      "weight": 2
+    }
+  ],
+  "scoring_notes": "Weighting reflects regulatory criticality under 12 CFR Part 715, the Federal Credit Union Act (12 USC 1761/1761d), and 12 CFR 715.6/741.202 for FISCUs. Weight-3 elements are the mandatory load-bearing requirements and should dominate the score: existence/oversight role of the supervisory committee (12 USC 1761(b)/1761d + bylaws + 715.3), general internal-control oversight (715.3), the annual audit covering the period since the last audit (715.4; FISCUs 715.6/741.202), audit type by charter/asset size with the $500M opinion-audit threshold (715.5 FCUs / 715.6 FISCUs / 715.7 alternatives), auditor independence and qualifications (715.9/715.5), the engagement-letter requirement and contents (715.9), member account/passbook verification at least every two years (715.8 + 12 USC 1761d; FISCUs 715.6/741.202), reporting results to the board (715.10/715.3), and working-paper retention of at least three years plus verification-record retention (715.9/715.10/715.8). Weight-2 covers required-but-supporting controls: audit scope/Appendix A minimum procedures (715.7 + Appendix A), verification method/sampling controls (715.8), report-delivery timing tied to the annual requirement (715.9/715.4), unconditional NCUA/state access to working papers (715.10/715.9), and board adoption with at-least-annual policy review (715.3/701.4). Weight-1 covers handling of outside assistance/engagement termination (715.9) and committee recordkeeping/member-complaint handling (715.3/Part 749). CITATION CORRECTIONS APPLIED (verified against eCFR/Cornell LII June 2026): (1) The supervisory committee's EXISTENCE/appointment is grounded in the Federal Credit Union Act 12 USC 1761(b)/1761d and the credit union's bylaws (board appoints a 3-5 member committee), NOT in 12 CFR 715.2 which is only DEFINITIONS — the original draft incorrectly cited 715.2/715.3 as establishing the committee; corrected to 12 USC 1761(b)/1761d + bylaws + 715.3. (2) Added 12 CFR 715.6 (Audit of federally-insured state-chartered credit unions) as the correct PRIMARY operative FISCU citation wherever FISCUs appear (annual-audit, audit-type, and verification elements); 741.202 is retained as the federal-share-insurance hook that incorporates Part 715, but 715.6 is the on-point section the original draft omitted from its elements while mentioning only in notes. (3) Verified 715.5/715.6 $500 million total-assets opinion-audit threshold and GAAS / state-licensed independent person language is CORRECT. (4) Verified 715.9 contents: engagement-letter (terms/conditions/objectives, basis of accounting, compensation, target delivery date, unconditional NCUA/state access to the complete set of original working papers), auditor independence with no blood or marriage relationship to any management employee/director/Supervisory or credit committee member/loan officer, and working-paper retention of a minimum of three years from the date of the written audit report — all CORRECT as drafted. (5) Verified 715.8 / 12 USC 1761d two-year verification-of-passbooks-and-accounts interval — CORRECT. Section map (confirmed): 715.0 authority/purpose/scope; 715.2 definitions; 715.3 general responsibilities; 715.4 audit responsibility (annual, period since last audit); 715.5 audit of FCUs (>=$500M opinion audit, alternatives via 715.7); 715.6 audit of FISCUs; 715.7 audit alternatives + Appendix A; 715.8 verification of accounts/passbooks (>= once every two years); 715.9 assistance from outside compensated person (engagement-letter, independence, target delivery, NCUA access, 3-year retention); 715.10 audit report and working-paper maintenance/access; 715.11 sanctions; 715.12 statutory audit remedies; Appendix A minimum procedures. DETECTION is intentionally broad: each element lists many realistic CU-worded synonyms with min_any_hits=1 so any single genuine phrasing counts as present, plus regex for stem/spacing variants (working papers / work-papers / workpapers; verify/verification/verified; annual/yearly/once every calendar year; appointed/elected by the board), while every phrase stays discriminating to its element (no bare 'policy/member/account/audit' standing alone, and broad stems like 'internal control' are gated by element-specific phrase lists). All regex_any compile as valid Python regex. All terminology is credit-union/NCUA-specific (members, share/loan accounts, dividends, supervisory committee, board of directors); no bank/customer/FDIC/OCC/OTS framing. RED FLAGS never satisfy a required element and only penalize when offending content is present: audit cycle longer than annual (weight 3), verification cycle longer than two years (weight 3), wrong opinion-audit threshold not $500M (weight 2), working-paper retention under three years (weight 2), auditor that is a related insider / not independent (weight 2), and bank/FDIC/OCC/customer (non-CU) framing or wrong regulator (weight 1). The non-independence red flag is scoped to OUTSIDE COMPENSATED audits per 715.9 so it does not penalize permissible internal supervisory-committee self-audits."
+}

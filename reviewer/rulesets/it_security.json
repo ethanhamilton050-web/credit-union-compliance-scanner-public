@@ -1,0 +1,927 @@
+{
+  "area_id": "it_security",
+  "area_name": "Information Security & Cybersecurity",
+  "abbrev": "IT/InfoSec",
+  "applicability": "core",
+  "regulatory_basis": [
+    "GLBA Safeguards (Gramm-Leach-Bliley Act, Title V Subtitle A, 15 U.S.C. 6801-6809)",
+    "NCUA 12 CFR Part 748 Appendix A - Guidelines for Safeguarding Member Information",
+    "NCUA 12 CFR Part 748 Appendix B - Guidance on Response Programs for Unauthorized Access to Member Information and Member Notice",
+    "NCUA 12 CFR 748.1(c) - Cyber Incident Notification (72-hour rule, effective Sept. 1, 2023)",
+    "NCUA 12 CFR 717.83 - Proper Disposal of Consumer Information (FCRA / FACT Act Disposal Rule); FTC Disposal Rule 16 CFR 682 for federally insured state-chartered credit unions",
+    "NCUA 12 CFR Part 749 - Records Preservation Program and Appendices (vital records / catastrophic act recovery)",
+    "FFIEC Information Technology Examination Handbook (Information Security and related booklets)"
+  ],
+  "doc_match": {
+    "filename_keywords": [
+      "information security",
+      "infosec",
+      "cybersecurity",
+      "cyber security",
+      "it security",
+      "security program",
+      "data security",
+      "gramm leach",
+      "glba",
+      "748",
+      "security policy",
+      "information technology",
+      "acceptable use",
+      "member information security",
+      "safeguarding member information"
+    ],
+    "content_keywords": [
+      "information security program",
+      "safeguarding member information",
+      "member information",
+      "nonpublic personal information",
+      "incident response",
+      "access controls",
+      "risk assessment",
+      "part 748",
+      "appendix a",
+      "appendix b",
+      "encryption",
+      "multi-factor authentication",
+      "vendor management",
+      "vulnerability management",
+      "data classification",
+      "business continuity",
+      "sensitive member information",
+      "unauthorized access",
+      "service provider",
+      "disaster recovery"
+    ],
+    "min_content_hits": 4
+  },
+  "required_elements": [
+    {
+      "id": "board_oversight_written_program",
+      "label": "Board oversight & written information security program",
+      "description": "Document establishes a written, board-approved information security program with assigned responsibility, and requires periodic (at least annual) reporting to the board on the overall status, risk assessment results, service provider arrangements, test results, and security incidents.",
+      "regulatory_cite": "12 CFR 748 App. A, III.A (Involve the Board of Directors) & III.F (Report to the Board); GLBA Safeguards",
+      "weight": 3,
+      "detect": {
+        "keywords_any": [
+          "board of directors",
+          "board-approved",
+          "board approved",
+          "approved by the board",
+          "approved annually by the board",
+          "reviewed and approved by the board",
+          "written information security program",
+          "information security program",
+          "report to the board",
+          "annual report to the board",
+          "reported to the board at least annually",
+          "board reporting",
+          "board oversight",
+          "supervisory committee",
+          "coordinate the information security program",
+          "designated to coordinate",
+          "information security officer",
+          "iso",
+          "ciso",
+          "security officer",
+          "qualified individual",
+          "responsible for the security program",
+          "assigned responsibility for"
+        ],
+        "keywords_all": [],
+        "regex_any": [
+          "board[\\s-]?approv",
+          "approv\\w*\\s+by\\s+the\\s+board",
+          "(annual\\w*|at\\s+least\\s+annual\\w*|periodic\\w*)\\s+report\\w*\\s+to\\s+the\\s+board",
+          "report\\w*\\s+to\\s+the\\s+board\\b",
+          "(written\\s+)?information\\s+security\\s+program",
+          "designat\\w*\\s+(an?\\s+)?(individual|officer|employee)\\s+to\\s+coordinate"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add a section establishing a written, board-approved Information Security Program, designate a qualified individual (e.g., Information Security Officer) responsible for it, and require at least an annual written report to the board covering risk assessment results, service-provider oversight, test results, and security incidents, per 12 CFR 748 Appendix A, III.A and III.F."
+    },
+    {
+      "id": "risk_assessment",
+      "label": "Information security risk assessment",
+      "description": "Requires a documented, periodically updated (at least annual) risk assessment that identifies reasonably foreseeable internal and external threats to the confidentiality, integrity, and availability of member information and assesses the sufficiency of controls.",
+      "regulatory_cite": "12 CFR 748 App. A, III.B (Assess Risk); GLBA Safeguards",
+      "weight": 3,
+      "detect": {
+        "keywords_any": [
+          "risk assessment",
+          "information security risk assessment",
+          "annual risk assessment",
+          "risk assessment performed annually",
+          "risk assessment is updated annually",
+          "risk-based",
+          "reasonably foreseeable",
+          "reasonably foreseeable threats",
+          "internal and external threats",
+          "threats and vulnerabilities",
+          "threat assessment",
+          "identify threats",
+          "identify reasonably foreseeable",
+          "likelihood and impact",
+          "inherent risk",
+          "residual risk",
+          "assess risk",
+          "assessment of risk",
+          "risk analysis",
+          "confidentiality, integrity, and availability",
+          "confidentiality integrity availability",
+          "sufficiency of controls",
+          "adequacy of controls"
+        ],
+        "keywords_all": [],
+        "regex_any": [
+          "risk\\s+assess\\w+",
+          "(annual\\w*|at\\s+least\\s+annual\\w*|periodic\\w*|yearly)\\s+(update|review|perform\\w*)\\w*\\s+of\\s+the\\s+risk",
+          "reasonably\\s+foreseeable\\s+(internal|external|threats)",
+          "internal\\s+and\\s+external\\s+(threats|risks)",
+          "confidentiality,?\\s+integrity,?\\s+and\\s+availability"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add a Risk Assessment section requiring periodic (at least annual) identification and assessment of reasonably foreseeable internal and external threats to member information across confidentiality, integrity, and availability, with evaluation of control sufficiency, per 12 CFR 748 Appendix A, III.B."
+    },
+    {
+      "id": "access_controls_least_privilege",
+      "label": "Access controls & least privilege",
+      "description": "Defines logical/user access controls including role-based access, least privilege, segregation of duties, periodic access reviews/recertification, and prompt deprovisioning on termination or role change.",
+      "regulatory_cite": "12 CFR 748 App. A, III.C.1.a (access controls on member information systems) & III.C.1.e (dual control procedures / segregation of duties); FFIEC IT Handbook",
+      "weight": 3,
+      "detect": {
+        "keywords_any": [
+          "least privilege",
+          "principle of least privilege",
+          "minimum necessary access",
+          "role-based access",
+          "role based access",
+          "rbac",
+          "access control",
+          "logical access control",
+          "user access review",
+          "periodic access review",
+          "access recertification",
+          "recertify access",
+          "segregation of duties",
+          "separation of duties",
+          "need-to-know",
+          "need to know",
+          "deprovisioning",
+          "de-provisioning",
+          "termination of access",
+          "remove access upon termination",
+          "revoke access",
+          "disable access",
+          "privileged access",
+          "privileged accounts",
+          "administrative access",
+          "user entitlement",
+          "access rights",
+          "access provisioning",
+          "dual control"
+        ],
+        "keywords_all": [],
+        "regex_any": [
+          "least[\\s-]privilege",
+          "(access|user)\\s+(review|recertif)",
+          "segregation\\s+of\\s+duties",
+          "separation\\s+of\\s+duties",
+          "role[\\s-]based\\s+access",
+          "(revoke|remove|disable|terminat\\w*)\\s+\\w*\\s*access\\s+(upon|on|at)\\s+terminat"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add an Access Control section requiring role-based access, least-privilege and need-to-know, segregation of duties / dual control, periodic access reviews/recertification, privileged-access controls, and prompt revocation of access upon termination or role change, per 12 CFR 748 Appendix A, III.C.1.a and III.C.1.e."
+    },
+    {
+      "id": "encryption",
+      "label": "Encryption of data in transit and at rest",
+      "description": "Requires encryption of sensitive member information both in transit (over external networks) and at rest, including portable devices/media and backups, with reference to current encryption standards and key management.",
+      "regulatory_cite": "12 CFR 748 App. A, III.C.1.c (encryption of electronic member information in transit or in storage)",
+      "weight": 3,
+      "detect": {
+        "keywords_any": [
+          "data at rest",
+          "data in transit",
+          "in transit and at rest",
+          "in transit and in storage",
+          "encrypt at rest",
+          "encrypted at rest",
+          "encrypted in transit",
+          "encryption in transit and at rest",
+          "tls 1.2",
+          "tls 1.3",
+          "aes-256",
+          "aes 256",
+          "aes-128",
+          "256-bit encryption",
+          "key management",
+          "encryption key management",
+          "transport layer security",
+          "full disk encryption",
+          "disk encryption",
+          "end-to-end encryption",
+          "encryption of member information",
+          "encrypt member information",
+          "encryption standard",
+          "data encryption",
+          "encrypt sensitive information",
+          "encrypted backups",
+          "encryption of removable media"
+        ],
+        "keywords_all": [],
+        "regex_any": [
+          "aes[\\s-]?(128|256)",
+          "encrypt\\w*\\s+(at\\s+rest|in\\s+transit|in\\s+storage|in\\s+motion)",
+          "tls\\s*1\\.[23]",
+          "encrypt\\w*\\s+\\w*\\s*(member|sensitive)\\s+information",
+          "(in\\s+transit|in\\s+motion)\\s+and\\s+(at\\s+rest|in\\s+storage)"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add an Encryption section requiring encryption of sensitive member information both in transit over external/public networks and at rest (including laptops, removable media, and backups), referencing current standards (e.g., TLS 1.2+/AES-256) and key-management controls, per 12 CFR 748 Appendix A, III.C.1.c."
+    },
+    {
+      "id": "mfa",
+      "label": "Multi-factor authentication",
+      "description": "Requires multi-factor authentication for remote access, administrative/privileged accounts, and access to systems containing member information.",
+      "regulatory_cite": "12 CFR 748 App. A, III.C.1.a (controls to authenticate / authentication controls); FFIEC Authentication and Access to Financial Institution Services and Systems guidance",
+      "weight": 3,
+      "detect": {
+        "keywords_any": [
+          "multi-factor authentication",
+          "multifactor authentication",
+          "multi factor authentication",
+          "mfa",
+          "two-factor authentication",
+          "two-factor",
+          "two factor",
+          "2fa",
+          "strong authentication",
+          "second factor",
+          "additional authentication factor",
+          "one-time passcode",
+          "one-time password",
+          "otp",
+          "authenticator app",
+          "token-based authentication",
+          "hardware token",
+          "mfa required",
+          "mfa is required",
+          "require multi-factor"
+        ],
+        "keywords_all": [],
+        "regex_any": [
+          "multi[\\s-]?factor",
+          "two[\\s-]?factor",
+          "\\bmfa\\b",
+          "\\b2fa\\b",
+          "second\\s+(authentication\\s+)?factor",
+          "one[\\s-]?time\\s+pass"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add a requirement for multi-factor authentication (MFA) on all remote/VPN access, administrator and privileged accounts, and any access to systems holding member information, consistent with FFIEC authentication guidance and 12 CFR 748 Appendix A, III.C.1.a."
+    },
+    {
+      "id": "patch_vulnerability_management",
+      "label": "Patch & vulnerability management",
+      "description": "Establishes a program to identify, prioritize, and remediate vulnerabilities including timely patching, vulnerability scanning, and periodic penetration testing of key controls.",
+      "regulatory_cite": "12 CFR 748 App. A, III.C.1.f (monitoring systems to detect attacks/intrusions) & III.C.3 (regularly test the key controls, systems, and procedures)",
+      "weight": 2,
+      "detect": {
+        "keywords_any": [
+          "patch management",
+          "patching",
+          "timely patching",
+          "apply security patches",
+          "vulnerability management",
+          "vulnerability scanning",
+          "vulnerability scan",
+          "vulnerability assessment",
+          "penetration test",
+          "penetration testing",
+          "pen test",
+          "pen-test",
+          "remediation",
+          "remediate vulnerabilities",
+          "security patches",
+          "patch cadence",
+          "patch deployment",
+          "critical patches",
+          "test key controls",
+          "regularly test",
+          "independent testing",
+          "test the key controls"
+        ],
+        "keywords_all": [],
+        "regex_any": [
+          "vulnerabilit\\w+\\s+(management|scan\\w*|assess\\w*)",
+          "patch\\w*\\s+(management|cadence|deploy\\w*|appli\\w*)",
+          "penetration\\s+test\\w*",
+          "(regularly|periodic\\w*|annual\\w*)\\s+test\\w*\\s+\\w*\\s*key\\s+controls"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add a Patch & Vulnerability Management section requiring routine vulnerability scanning, risk-based patching timelines, and periodic penetration testing / independent testing of key controls, with tracked remediation, per 12 CFR 748 Appendix A, III.C.1.f and III.C.3."
+    },
+    {
+      "id": "logging_monitoring",
+      "label": "Logging, monitoring & intrusion detection",
+      "description": "Requires security event logging, monitoring of systems for unauthorized access or activity, intrusion detection/prevention, and review/retention of logs to detect actual and attempted attacks on or intrusions into member information systems.",
+      "regulatory_cite": "12 CFR 748 App. A, III.C.1.f (monitoring systems and procedures to detect actual and attempted attacks on or intrusions into member information systems)",
+      "weight": 2,
+      "detect": {
+        "keywords_any": [
+          "audit log",
+          "audit logging",
+          "event log",
+          "log review",
+          "log retention",
+          "log monitoring",
+          "continuous monitoring",
+          "intrusion detection",
+          "intrusion prevention",
+          "intrusion detection system",
+          "ids/ips",
+          "siem",
+          "security information and event management",
+          "anomaly detection",
+          "security alerting",
+          "detect unauthorized",
+          "detect attacks or intrusions",
+          "network monitoring",
+          "security monitoring",
+          "monitor systems",
+          "detect and respond to intrusions"
+        ],
+        "keywords_all": [],
+        "regex_any": [
+          "intrusion\\s+(detection|prevention)",
+          "\\bsiem\\b",
+          "\\bids/?ips\\b",
+          "(audit|event|security|system)\\s+log",
+          "monitor\\w*\\s+\\w*\\s*(systems|networks|activity)\\s+\\w*\\s*(to\\s+)?detect",
+          "detect\\w*\\s+(attacks|intrusions|unauthorized)"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add a Logging & Monitoring section requiring centralized security event logging with defined retention, continuous monitoring/SIEM, and intrusion detection/prevention to detect actual and attempted attacks on or intrusions into member information systems, per 12 CFR 748 Appendix A, III.C.1.f."
+    },
+    {
+      "id": "vendor_third_party",
+      "label": "Vendor / third-party service provider due diligence & oversight",
+      "description": "Requires due diligence in selecting service providers, contractual obligations to safeguard member information, and ongoing monitoring of providers that have access to member information.",
+      "regulatory_cite": "12 CFR 748 App. A, III.D (Oversee Service Provider Arrangements)",
+      "weight": 3,
+      "detect": {
+        "keywords_any": [
+          "service provider",
+          "service provider arrangements",
+          "oversee service provider",
+          "oversight of service providers",
+          "third-party risk",
+          "third party risk",
+          "third-party service provider",
+          "vendor management",
+          "vendor due diligence",
+          "vendor oversight",
+          "vendor risk assessment",
+          "vendor risk management",
+          "due diligence",
+          "ongoing monitoring of service providers",
+          "soc 2",
+          "soc 1",
+          "soc 2 type ii",
+          "ssae 18",
+          "ssae 21",
+          "service organization control",
+          "contractual obligations to safeguard",
+          "require service providers to safeguard",
+          "subservicer",
+          "subservice organization"
+        ],
+        "keywords_all": [],
+        "regex_any": [
+          "(service\\s+provider|third[\\s-]party|vendor)\\s+(oversight|management|due\\s+diligence|risk|arrangement)",
+          "soc\\s*[12]\\b",
+          "oversee\\w*\\s+service\\s+provider",
+          "(contractual\\w*|by\\s+contract)\\s+\\w*\\s*safeguard"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add a Service-Provider/Vendor Oversight section requiring due diligence before engagement, contract provisions obligating providers to safeguard member information, and ongoing monitoring (e.g., SOC 2 review) of vendors with access to member information, per 12 CFR 748 Appendix A, III.D."
+    },
+    {
+      "id": "incident_response_member_notice",
+      "label": "Incident response plan with member notification of unauthorized access",
+      "description": "Includes a response program to address unauthorized access to sensitive member information, including assessing the incident, containing/controlling it, notifying the NCUA, and notifying affected members when misuse of their sensitive information has occurred or is reasonably possible.",
+      "regulatory_cite": "12 CFR 748 App. B (Response Programs for Unauthorized Access to Member Information and Member Notice); 12 CFR 748.1(c) cyber incident notice",
+      "weight": 3,
+      "detect": {
+        "keywords_any": [
+          "incident response",
+          "response program",
+          "incident response program",
+          "incident response plan",
+          "data breach",
+          "security breach",
+          "unauthorized access",
+          "unauthorized access to member information",
+          "member notification",
+          "member notice",
+          "notify affected members",
+          "notify members",
+          "notice to members",
+          "account holder notification",
+          "sensitive member information",
+          "containment",
+          "contain the incident",
+          "escalation",
+          "notify the ncua",
+          "notify ncua",
+          "breach notification",
+          "incident handling",
+          "misuse has occurred or is reasonably possible",
+          "reasonably possible misuse"
+        ],
+        "keywords_all": [],
+        "regex_any": [
+          "incident\\s+response\\s+(plan|program)",
+          "(member|account\\s+holder)\\s+notif",
+          "notif\\w*\\s+\\w*\\s*(affected\\s+)?members",
+          "unauthorized\\s+access\\s+to\\s+(sensitive\\s+)?member\\s+information",
+          "misuse\\s+\\w*\\s*(has\\s+)?occurred\\s+or\\s+is\\s+reasonably\\s+possible"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add an Incident Response Program that, consistent with 12 CFR 748 Appendix B, requires assessing and containing incidents, notifying the NCUA, and notifying affected members when unauthorized access to sensitive member information has occurred and misuse has occurred or is reasonably possible; reference the 72-hour cyber-incident notification under 12 CFR 748.1(c)."
+    },
+    {
+      "id": "cyber_incident_72hr_notice",
+      "label": "72-hour NCUA cyber incident notification",
+      "description": "Requires notifying the NCUA as soon as possible and no later than 72 hours after the credit union reasonably believes a reportable cyber incident has occurred, per the NCUA cyber incident notification rule effective September 1, 2023.",
+      "regulatory_cite": "12 CFR 748.1(c) - Cyber Incident Notification (72-hour rule)",
+      "weight": 3,
+      "detect": {
+        "keywords_any": [
+          "72 hours",
+          "72-hour",
+          "within 72 hours",
+          "no later than 72 hours",
+          "seventy-two hours",
+          "seventy two hours",
+          "reportable cyber incident",
+          "cyber incident notification",
+          "notify the ncua",
+          "notify ncua",
+          "ncua notification",
+          "notification to the ncua",
+          "as soon as possible",
+          "reasonably believes",
+          "748.1(c)"
+        ],
+        "keywords_all": [],
+        "regex_any": [
+          "72[\\s-]?hour",
+          "seventy[\\s-]?two\\s+hours",
+          "reportable\\s+cyber\\s+incident",
+          "748\\.1\\(c\\)",
+          "no\\s+later\\s+than\\s+72"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add language requiring notification to the NCUA as soon as possible and no later than 72 hours after reasonably believing a reportable cyber incident has occurred, per 12 CFR 748.1(c) (effective September 1, 2023)."
+    },
+    {
+      "id": "security_awareness_training",
+      "label": "Employee security awareness training",
+      "description": "Requires ongoing (at least annual) information-security and social-engineering/phishing awareness training for staff, and training on the incident response program.",
+      "regulatory_cite": "12 CFR 748 App. A, III.C.2 (Train staff to implement the member information security program)",
+      "weight": 2,
+      "detect": {
+        "keywords_any": [
+          "security awareness",
+          "security awareness training",
+          "security training",
+          "awareness training",
+          "annual training",
+          "annual security training",
+          "ongoing training",
+          "phishing",
+          "phishing awareness",
+          "social engineering",
+          "employee training",
+          "staff training",
+          "train staff",
+          "train staff to implement",
+          "security education",
+          "phishing simulation",
+          "phishing test",
+          "trained at least annually"
+        ],
+        "keywords_all": [],
+        "regex_any": [
+          "(security|awareness)\\s+training",
+          "phishing\\s+(simulation|test|training|awareness)",
+          "train\\w*\\s+staff",
+          "social\\s+engineering",
+          "train\\w*\\s+\\w*\\s*(annual\\w*|at\\s+least\\s+annual\\w*|yearly)"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add a Security Awareness Training section requiring at least annual information-security training for all staff (and the board), including phishing/social-engineering awareness and incident-reporting procedures, per 12 CFR 748 Appendix A, III.C.2."
+    },
+    {
+      "id": "business_continuity_dr",
+      "label": "Business continuity & disaster recovery",
+      "description": "Requires a business continuity plan and disaster recovery / backup strategy ensuring availability and recovery of member information and critical systems, with defined RTO/RPO and periodic testing, including protection against environmental hazards.",
+      "regulatory_cite": "12 CFR 748 App. A, III.C.1.g (response programs) & III.C.1.h (measures to protect against destruction, loss, or damage from environmental hazards); 12 CFR Part 749 (records preservation); FFIEC Business Continuity Management",
+      "weight": 2,
+      "detect": {
+        "keywords_any": [
+          "business continuity",
+          "business continuity plan",
+          "disaster recovery",
+          "disaster recovery plan",
+          "bcp",
+          "drp",
+          "continuity plan",
+          "data backup",
+          "backup and recovery",
+          "recovery time objective",
+          "recovery point objective",
+          "rto",
+          "rpo",
+          "restoration",
+          "system restoration",
+          "resilience",
+          "failover",
+          "continuity of operations",
+          "environmental hazards",
+          "records preservation",
+          "catastrophic act",
+          "periodic testing of the plan",
+          "plan is tested annually"
+        ],
+        "keywords_all": [],
+        "regex_any": [
+          "business\\s+continuity",
+          "disaster\\s+recovery",
+          "\\brto\\b",
+          "\\brpo\\b",
+          "backup\\w*\\s+and\\s+recover",
+          "continuity\\s+of\\s+operations"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add a Business Continuity & Disaster Recovery section covering data backups, recovery strategy with defined RTO/RPO, protection against environmental hazards, and periodic testing to ensure availability and timely recovery of member information and critical systems, per 12 CFR 748 Appendix A, III.C.1.g-h, 12 CFR Part 749, and FFIEC BCM guidance."
+    },
+    {
+      "id": "physical_security",
+      "label": "Physical and environmental security",
+      "description": "Addresses physical access controls to facilities, data centers, and equipment housing member information, including environmental safeguards and protection of media.",
+      "regulatory_cite": "12 CFR 748 App. A, III.C.1.b (access restrictions at physical locations containing member information) & III.C.1.h (environmental hazards)",
+      "weight": 1,
+      "detect": {
+        "keywords_any": [
+          "physical security",
+          "physical access",
+          "physical access controls",
+          "data center",
+          "data center access",
+          "server room",
+          "access badge",
+          "badge access",
+          "key card",
+          "surveillance",
+          "cctv",
+          "video surveillance",
+          "environmental controls",
+          "visitor log",
+          "facility access",
+          "secured area",
+          "restricted area",
+          "physical access restrictions",
+          "physical safeguards",
+          "physical location"
+        ],
+        "keywords_all": [],
+        "regex_any": [
+          "physical\\s+(security|access|safeguard)",
+          "data\\s+center\\s+(access|security)",
+          "badge\\s+access",
+          "access\\s+restrictions\\s+at\\s+physical",
+          "(server\\s+room|data\\s+center)\\s+\\w*\\s*(access|secured|locked)"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add a Physical Security section addressing controlled physical access to facilities, data centers, and equipment storing member information (badges/visitor logs, surveillance, environmental controls), per 12 CFR 748 Appendix A, III.C.1.b and III.C.1.h."
+    },
+    {
+      "id": "data_classification_disposal",
+      "label": "Data classification, retention & secure disposal",
+      "description": "Defines classification of data sensitivity and requires secure disposal/destruction of member and consumer information in any form (paper and electronic) consistent with the FACT Act Disposal Rule.",
+      "regulatory_cite": "12 CFR 717.83 (FCRA / FACT Act Proper Disposal of Consumer Information) and 12 CFR 748 App. A (information security program); FTC Disposal Rule 16 CFR 682 for federally insured state-chartered credit unions",
+      "weight": 2,
+      "detect": {
+        "keywords_any": [
+          "data classification",
+          "classification of data",
+          "information classification",
+          "data sensitivity",
+          "data retention",
+          "record retention",
+          "retention schedule",
+          "secure disposal",
+          "disposal of member information",
+          "disposal of consumer information",
+          "proper disposal",
+          "secure destruction",
+          "shredding",
+          "shred",
+          "media sanitization",
+          "sanitize media",
+          "data wipe",
+          "wipe data",
+          "data disposal",
+          "destruction of records",
+          "destroy member information"
+        ],
+        "keywords_all": [],
+        "regex_any": [
+          "data\\s+classification",
+          "information\\s+classification",
+          "(secure|proper)\\s+dispos\\w+",
+          "(media\\s+)?sanitiz\\w+",
+          "shred\\w*",
+          "dispos\\w+\\s+of\\s+(member|consumer)\\s+information",
+          "(record|data)\\s+retention\\s+(schedule|period|policy)"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add a Data Classification & Disposal section defining data-sensitivity tiers, retention periods, and secure disposal/destruction of member and consumer information in paper and electronic form (e.g., shredding, media sanitization), per the FACT Act Proper Disposal Rule (12 CFR 717.83; 16 CFR 682 for FISCUs) and 12 CFR 748 Appendix A."
+    },
+    {
+      "id": "network_segmentation_perimeter",
+      "label": "Network security, segmentation & perimeter controls",
+      "description": "Requires perimeter and network controls such as firewalls, network segmentation/isolation of systems holding member information, secure configuration of boundary devices, and protection of remote connections.",
+      "regulatory_cite": "12 CFR 748 App. A, III.C.1.a (access controls on member information systems) & III.C.1.f (monitoring/intrusion detection); FFIEC IT Handbook",
+      "weight": 1,
+      "detect": {
+        "keywords_any": [
+          "firewall",
+          "firewalls",
+          "network segmentation",
+          "segmented network",
+          "network isolation",
+          "isolate systems",
+          "dmz",
+          "perimeter security",
+          "perimeter protection",
+          "boundary protection",
+          "vlan",
+          "secure configuration",
+          "vpn",
+          "secure vpn",
+          "remote access security",
+          "secure remote access",
+          "zero trust",
+          "network access control"
+        ],
+        "keywords_all": [],
+        "regex_any": [
+          "network\\s+segment\\w+",
+          "\\bfirewall\\b",
+          "perimeter\\s+(security|protection|defense)",
+          "\\bdmz\\b",
+          "\\bvpn\\b",
+          "isolat\\w*\\s+\\w*\\s*(systems|network)"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add a Network Security section requiring firewalls, network segmentation/isolation of systems holding member information, secure configuration of boundary devices, and protection of remote (VPN) connections, per 12 CFR 748 Appendix A, III.C.1.a and III.C.1.f and FFIEC IT Handbook guidance."
+    },
+    {
+      "id": "change_config_management",
+      "label": "Change & configuration management / system hardening",
+      "description": "Requires controlled procedures for system and configuration changes consistent with the information security program, including secure baseline/hardening standards and review of modifications before deployment.",
+      "regulatory_cite": "12 CFR 748 App. A, III.C.1.d (procedures to ensure that member information system modifications are consistent with the information security program)",
+      "weight": 1,
+      "detect": {
+        "keywords_any": [
+          "change management",
+          "configuration management",
+          "system modification",
+          "system modifications",
+          "change control",
+          "secure configuration",
+          "hardening",
+          "system hardening",
+          "baseline configuration",
+          "configuration standard",
+          "configuration baseline",
+          "change advisory",
+          "change advisory board",
+          "system change procedures",
+          "modifications consistent with the security program"
+        ],
+        "keywords_all": [],
+        "regex_any": [
+          "change\\s+(management|control)",
+          "configuration\\s+(management|standard|baseline)",
+          "system\\s+modification",
+          "harden\\w*",
+          "modif\\w*\\s+\\w*\\s*consistent\\s+with\\s+the\\s+security"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add a Change & Configuration Management section requiring documented change-control procedures, secure baseline/hardening standards, and review of system modifications for consistency with the information security program before deployment, per 12 CFR 748 Appendix A, III.C.1.d."
+    },
+    {
+      "id": "change_program_review",
+      "label": "Program adjustment & periodic review",
+      "description": "Requires the information security program to be monitored, evaluated, and adjusted in light of changes in technology, threats, business arrangements, and test results.",
+      "regulatory_cite": "12 CFR 748 App. A, III.E (Adjust the Program)",
+      "weight": 1,
+      "detect": {
+        "keywords_any": [
+          "adjust the program",
+          "adjust the security program",
+          "review and update the program",
+          "periodic review of the program",
+          "annual review of the program",
+          "program is reviewed annually",
+          "reviewed at least annually",
+          "reviewed and updated annually",
+          "evaluate and adjust",
+          "changes in technology",
+          "reassess the program",
+          "monitor, evaluate and adjust",
+          "monitor evaluate and adjust",
+          "continuous improvement"
+        ],
+        "keywords_all": [],
+        "regex_any": [
+          "adjust\\w*\\s+the\\s+(security\\s+)?program",
+          "(annual\\w*|at\\s+least\\s+annual\\w*|periodic\\w*|yearly)\\s+review\\s+of\\s+the\\s+(program|policy)",
+          "monitor\\w*,?\\s+evaluat\\w*,?\\s+and\\s+adjust",
+          "program\\s+\\w*\\s*review\\w*\\s+(annual\\w*|at\\s+least\\s+annual\\w*)"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add a Program Adjustment clause requiring the credit union to monitor, evaluate, and adjust the information security program based on changes in technology, emerging threats, business/vendor arrangements, and testing results, per 12 CFR 748 Appendix A, III.E."
+    }
+  ],
+  "red_flags": [
+    {
+      "id": "cyber_notice_wrong_window",
+      "label": "Incorrect NCUA cyber incident notification deadline",
+      "suggestion": "The NCUA reportable cyber incident notification window is no later than 72 hours under 12 CFR 748.1(c). Correct any other timeframe (e.g., 24/36/48 hours, or five/ten business days) to 72 hours.",
+      "weight": 2,
+      "keywords_any": [
+        "24 hours",
+        "36 hours",
+        "48 hours",
+        "five business days",
+        "ten business days",
+        "10 business days"
+      ],
+      "regex_any": [
+        "(cyber\\s+incident|notify\\s+the\\s+ncua|reportable\\s+incident).{0,40}(24|36|48)[\\s-]?hour",
+        "notify\\s+the\\s+ncua.{0,30}(five|ten|5|10)\\s+(business\\s+)?days",
+        "(24|36|48)[\\s-]?hour.{0,40}(notify\\s+the\\s+ncua|cyber\\s+incident)"
+      ]
+    },
+    {
+      "id": "outdated_encryption",
+      "label": "Outdated or weak encryption standard referenced",
+      "suggestion": "Replace deprecated/weak cryptography (SSL, TLS 1.0/1.1, DES/3DES, MD5, SHA-1, WEP, RC4) with current standards such as TLS 1.2+/1.3 and AES-256.",
+      "weight": 2,
+      "keywords_any": [
+        "ssl 3",
+        "sslv3",
+        "tls 1.0",
+        "tls 1.1",
+        "des encryption",
+        "3des",
+        "triple des",
+        "md5",
+        "sha-1",
+        "wep encryption",
+        "rc4"
+      ],
+      "regex_any": [
+        "tls\\s*1\\.[01]\\b",
+        "ssl\\s*v?3",
+        "\\bwep\\b",
+        "\\bmd5\\b",
+        "\\b3des\\b",
+        "triple\\s+des",
+        "\\brc4\\b"
+      ]
+    },
+    {
+      "id": "member_notice_omitted",
+      "label": "Incident response lacks member notification trigger",
+      "suggestion": "Ensure the incident response program includes the Appendix B member-notice requirement: notify affected members when unauthorized access to sensitive member information has occurred and misuse has occurred or is reasonably possible.",
+      "weight": 2,
+      "keywords_any": [
+        "notification not required",
+        "no obligation to notify members",
+        "members will not be notified",
+        "internal notification only",
+        "no member notice",
+        "member notification is not required"
+      ],
+      "regex_any": [
+        "(no|not)\\s+(member|account\\s+holder)\\s+notif",
+        "(member|account\\s+holder)\\s+notif\\w*\\s+(is|are)?\\s*not\\s+required",
+        "members?\\s+will\\s+not\\s+be\\s+notif"
+      ]
+    },
+    {
+      "id": "annual_review_too_infrequent",
+      "label": "Risk assessment / program review less frequent than annual",
+      "suggestion": "Risk assessment and program review should occur at least annually (and upon material change). Update any biennial/triennial or 'as needed only' cadence to at least annual.",
+      "weight": 1,
+      "keywords_any": [
+        "every two years",
+        "every three years",
+        "biennial",
+        "biennially",
+        "triennial",
+        "as needed only",
+        "no set schedule"
+      ],
+      "regex_any": [
+        "(risk\\s+assess\\w+|program\\s+review|reviewed)\\s+\\w*\\s*every\\s+(two|three|2|3)\\s+years",
+        "(biennial\\w*|triennial\\w*)\\s+(risk|review|assessment)",
+        "(risk\\s+assess\\w+|program)\\s+\\w*\\s*as\\s+needed\\s+only"
+      ]
+    },
+    {
+      "id": "mfa_optional",
+      "label": "MFA described as optional or recommended-only",
+      "suggestion": "MFA should be required (not optional) for remote access, privileged accounts, and access to member information systems, per FFIEC authentication guidance.",
+      "weight": 1,
+      "keywords_any": [
+        "mfa is optional",
+        "mfa is recommended",
+        "multi-factor is encouraged",
+        "where feasible mfa",
+        "mfa may be used",
+        "mfa is not required"
+      ],
+      "regex_any": [
+        "(mfa|multi[\\s-]?factor|two[\\s-]?factor)\\s+(is\\s+)?(optional|recommended|encouraged|not\\s+required)",
+        "(mfa|multi[\\s-]?factor)\\s+\\w*\\s*where\\s+feasible"
+      ]
+    },
+    {
+      "id": "disposal_retention_undefined",
+      "label": "Vague or absent secure disposal / retention standard",
+      "suggestion": "Specify secure disposal methods (shredding, media sanitization/wiping) for member information in all forms and define retention periods, per the FACT Act Disposal Rule and 12 CFR 748 Appendix A.",
+      "weight": 1,
+      "keywords_any": [
+        "disposal as appropriate",
+        "dispose when convenient",
+        "no retention schedule",
+        "discard normally",
+        "regular trash"
+      ],
+      "regex_any": [
+        "dispos\\w+\\s+(as\\s+appropriate|when\\s+convenient)",
+        "(regular|normal)\\s+(trash|garbage|waste)",
+        "no\\s+(set\\s+)?retention\\s+schedule"
+      ]
+    },
+    {
+      "id": "bank_only_framing",
+      "label": "Bank/OCC/FDIC framing inconsistent with NCUA credit-union regulation",
+      "suggestion": "This is a credit union regulated by the NCUA. Replace bank-oriented framing and supervisory references (OCC, FDIC, OTS, 'the bank', 'customer information', 'deposit account', GLBA cite to Reg P/Part 1016 only) with NCUA/credit-union equivalents: 'member information', 'share account', 'the credit union', and NCUA citations (12 CFR Part 748 Appendices A & B, 748.1(c), Part 716/717).",
+      "weight": 1,
+      "keywords_any": [
+        "occ",
+        "fdic",
+        "ots",
+        "office of the comptroller",
+        "the bank's",
+        "customer information",
+        "deposit account",
+        "interagency guidelines for the bank"
+      ],
+      "regex_any": [
+        "\\bocc\\b",
+        "\\bfdic\\b",
+        "\\bots\\b",
+        "office\\s+of\\s+the\\s+comptroller",
+        "the\\s+bank('s)?\\b",
+        "customer\\s+information"
+      ]
+    }
+  ],
+  "scoring_notes": "Score each required element as covered only when at least min_any_hits keyword/regex matches fire, then compute a weighted completeness percentage using element weights (3=critical/legally required, 2=important, 1=supporting). A compliant program should hit all weight-3 elements: board-approved program (III.A/III.F), risk assessment (III.B), access controls/least privilege (III.C.1.a/e), encryption (III.C.1.c), MFA (III.C.1.a + FFIEC authentication guidance), vendor oversight (III.D), incident response with Appendix B member notice, and the 12 CFR 748.1(c) 72-hour cyber-incident notification. ADVERSARIAL AUDIT FINDINGS APPLIED: (1) Citation hygiene reverified against the current text of Appendix A to Part 748 (eCFR / Cornell LII, June 2026): Section III is A=Involve the Board, B=Assess Risk, C=Manage and Control Risk, D=Oversee Service Provider Arrangements, E=Adjust the Program, F=Report to the Board. The III.C.1 lettered measures are a=access controls/authentication, b=physical access restrictions, c=encryption in transit or in storage, d=system-modification procedures, e=dual control/segregation of duties/background checks, f=monitoring to detect attacks or intrusions, g=response programs, h=protection against environmental hazards; there is NO (i). III.C.2=train staff; III.C.3=regularly test key controls (independently). (2) CORRECTED the logging_monitoring element, which previously mis-cited III.C.1.g (response programs, i.e., incident response) as authority for logging/monitoring; logging/monitoring authority is solely III.C.1.f, and the g reference was removed from both its cite and description (g remains correctly cited under incident response and BCP). (3) Disposal is NOT a lettered III.C.1 measure; disposal authority is the FACT Act Proper Disposal Rule (12 CFR 717.83 / 16 CFR 682 for FISCUs) plus Appendix A generally - retained as corrected. (4) Testing of key controls is III.C.3 (not III.D, which is service-provider oversight) - retained. (5) Confirmed the pending December 2025 NCUA proposal (RIN 3133-AF76, 90 FR, comments due Feb 27, 2026) only proposes to RELOCATE Appendix A to a Letter to Credit Unions WITHOUT substantive change and is NOT finalized or effective as of June 2026, so reliance on 12 CFR 748 Appendix A & B citations remains current and correct. (6) Verified 12 CFR 748.1(c): NCUA must receive notice of a reportable cyber incident as soon as possible and no later than 72 hours after the credit union reasonably believes one occurred (effective Sept. 1, 2023); red flag cyber_notice_wrong_window correctly catches WRONG windows (24/36/48 hours, five/ten business days) and never the correct 72-hour value. Detection breadth: each element carries many real-world credit-union phrasings (e.g., 'reviewed at least annually', 'in transit and at rest', 'principle of least privilege', 'remove access upon termination', 'notify affected members', 'account holder notification', 'no later than 72 hours') plus stem/spacing regex, with min_any_hits=1 so any single genuine phrasing counts as present and a compliant policy is not falsely flagged 'missing' (validated against a synthetic fully-compliant policy: all eight weight-3 elements detected). Over-match controls: no bare generic terms ('policy','member','account','procedure','credit union') are used as detectors; the handful of broader stems (e.g., 'report to the board', 'system log', 'train staff') only score AFTER doc_match (min_content_hits=4 on infosec-specific content keywords) confirms the document is an information-security document, so unrelated credit-union documents (loan, BSA, etc.) do not enter this area or satisfy elements. All 117 regex_any patterns were compile-validated under Python re (re.IGNORECASE); zero invalid. Red flags do not block scoring but each present flag reduces the score per its weight and must be surfaced as a finding (e.g., an Incident Response section that exists but omits member notice, an encryption section naming TLS 1.0, MFA marked optional, or bank/OCC/FDIC framing in a credit-union policy). Framework is NCUA/credit-union throughout: 'member information' (not customer), 'share account', 'credit union', 'board of directors', 'supervisory committee'; no OCC/FDIC/OTS authority is relied upon for a federally insured credit union, and the bank_only_framing red flag catches any residual bank framing."
+}

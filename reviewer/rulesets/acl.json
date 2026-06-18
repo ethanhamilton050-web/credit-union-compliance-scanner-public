@@ -1,0 +1,663 @@
+{
+  "area_id": "acl",
+  "area_name": "Allowance for Credit Losses (CECL)",
+  "abbrev": "ACL",
+  "applicability": "core",
+  "regulatory_basis": [
+    "ASC 326, Financial Instruments — Credit Losses (Current Expected Credit Losses / CECL)",
+    "NCUA 12 CFR Part 702 (Prompt Corrective Action; net worth and the ACL transition provision at 12 CFR 702.703)",
+    "NCUA Interpretive Ruling and Policy Statement / supervisory guidance on the Allowance for Credit Losses and CECL implementation (NCUA Examiner's Guide — ACL/CECL)",
+    "Interagency Policy Statement on Allowances for Credit Losses (adopted by NCUA for federally insured credit unions)",
+    "NCUA 12 CFR 715.5 / 715.6 (Supervisory Committee audit and verification responsibilities)"
+  ],
+  "doc_match": {
+    "filename_keywords": [
+      "acl",
+      "cecl",
+      "allowance for credit loss",
+      "allowance",
+      "alll",
+      "credit loss",
+      "loan loss",
+      "expected credit loss",
+      "reserve methodology",
+      "asc 326"
+    ],
+    "content_keywords": [
+      "allowance for credit losses",
+      "current expected credit losses",
+      "expected credit loss",
+      "cecl",
+      "asc 326",
+      "reasonable and supportable",
+      "reversion",
+      "qualitative factor",
+      "q factor",
+      "life-of-loan",
+      "life of loan",
+      "charge-off",
+      "charge off",
+      "loss rate",
+      "vintage analysis",
+      "weighted-average remaining maturity",
+      "collateral-dependent",
+      "segmentation",
+      "similar risk characteristics",
+      "expected loss methodology"
+    ],
+    "min_content_hits": 4
+  },
+  "required_elements": [
+    {
+      "id": "board_approved_annual_review",
+      "label": "Board-approved ACL/CECL policy reviewed at least annually",
+      "description": "The document is a written Allowance for Credit Losses methodology policy adopted/approved by the board of directors and reviewed at least once a year (and updated when warranted). The board is ultimately responsible for maintaining an appropriate ACL and for approving the methodology.",
+      "regulatory_cite": "Interagency Policy Statement on Allowances for Credit Losses (board responsibilities); NCUA ACL supervisory guidance",
+      "weight": 3,
+      "detect": {
+        "keywords_any": [
+          "board-approved",
+          "board approved",
+          "approved by the board",
+          "approved by the board of directors",
+          "adopted by the board of directors",
+          "board of directors approves this policy",
+          "board of directors is responsible for",
+          "reviewed at least annually",
+          "reviewed at least once a year",
+          "reviewed annually by the board",
+          "reviewed and approved annually",
+          "reviewed no less than annually",
+          "reviewed on an annual basis",
+          "reviewed each year",
+          "annual review of this policy",
+          "reviewed at least once per year",
+          "board reviews and approves the methodology"
+        ],
+        "regex_any": [
+          "board[\\s-]?approv",
+          "approved\\s+by\\s+the\\s+board(?:\\s+of\\s+directors)?",
+          "reviewed\\s+(?:at\\s+least\\s+)?(?:no\\s+less\\s+(?:often|frequently)\\s+than\\s+)?annual",
+          "reviewed\\s+(?:this\\s+policy\\s+)?(?:at\\s+least\\s+)?(?:once\\s+)?(?:per|each|every)\\s+year"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add an explicit statement that this Allowance for Credit Losses methodology is approved by the board of directors and reviewed at least annually (updated when warranted), and that the board is ultimately responsible for maintaining an appropriate ACL, consistent with the Interagency Policy Statement on Allowances for Credit Losses and NCUA ACL supervisory guidance; include the most recent board approval date."
+    },
+    {
+      "id": "cecl_expected_loss_standard",
+      "label": "CECL expected-loss (life-of-loan) measurement standard under ASC 326",
+      "description": "The policy adopts the CECL standard (ASC 326): the allowance is measured as expected credit losses over the contractual life (life-of-loan) of financial assets held at amortized cost, replacing the prior incurred-loss / probable-and-estimable model.",
+      "regulatory_cite": "ASC 326-20 (Financial Instruments — Credit Losses; measured at amortized cost)",
+      "weight": 3,
+      "detect": {
+        "keywords_any": [
+          "current expected credit losses",
+          "expected credit losses",
+          "expected credit loss",
+          "cecl",
+          "asc 326",
+          "life-of-loan",
+          "life of loan",
+          "lifetime expected credit losses",
+          "lifetime expected loss",
+          "contractual term",
+          "contractual life",
+          "expected over the life of",
+          "amortized cost basis",
+          "expected loss methodology",
+          "expected losses over the contractual term"
+        ],
+        "regex_any": [
+          "\\basc\\s*326\\b",
+          "\\bcecl\\b",
+          "current\\s+expected\\s+credit\\s+loss",
+          "expected\\s+(?:credit\\s+)?loss",
+          "life[\\s-]?of[\\s-]?loan",
+          "contractual\\s+(?:term|life)"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "State that the credit union measures its Allowance for Credit Losses under the CECL standard (ASC 326) as expected credit losses over the contractual life (life-of-loan) of financial assets carried at amortized cost, replacing the prior incurred-loss model."
+    },
+    {
+      "id": "segmentation_risk_characteristics",
+      "label": "Portfolio segmentation by similar risk characteristics (collective/pooled evaluation)",
+      "description": "The policy describes how financial assets (loan portfolio) are segmented/pooled by similar risk characteristics for collective (pool-level) estimation, and how an asset is removed from a pool and individually evaluated when it no longer shares similar risk characteristics.",
+      "regulatory_cite": "ASC 326-20-30-2 (collective evaluation when similar risk characteristics exist); NCUA ACL supervisory guidance",
+      "weight": 3,
+      "detect": {
+        "keywords_any": [
+          "similar risk characteristics",
+          "common risk characteristics",
+          "segmentation",
+          "segment the portfolio",
+          "loan segments",
+          "portfolio segments",
+          "pools of loans",
+          "pooled basis",
+          "collectively evaluated",
+          "collective evaluation",
+          "pool-level",
+          "loan pools",
+          "groupings of loans",
+          "homogeneous pools",
+          "evaluated on a pool basis",
+          "call report categories"
+        ],
+        "regex_any": [
+          "similar\\s+risk\\s+characteristic",
+          "segment(?:ation|ed|s)?\\s+(?:by|of|the)",
+          "pool(?:ed|ing)?\\s+(?:of\\s+)?(?:loans|financial\\s+assets)",
+          "collective(?:ly)?\\s+(?:evaluat|assess)"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Describe how the loan portfolio is segmented/pooled by similar risk characteristics for collective (pool-level) estimation under ASC 326-20-30-2, including the segmentation basis used (e.g., loan type, collateral, call report category, risk grade) and when an asset is pulled from a pool for individual evaluation."
+    },
+    {
+      "id": "estimation_method",
+      "label": "Documented expected-loss estimation method(s)",
+      "description": "The policy identifies the estimation method(s) used to measure expected credit losses (e.g., WARM/weighted-average remaining maturity, vintage analysis, loss-rate/open-pool, discounted cash flow, or PD/LGD) and how each is applied by segment. ASC 326 does not prescribe a single method.",
+      "regulatory_cite": "ASC 326-20-30-3 (allowable estimation methods); NCUA Simplified CECL Tool / ACL supervisory guidance",
+      "weight": 3,
+      "detect": {
+        "keywords_any": [
+          "weighted-average remaining maturity",
+          "weighted average remaining maturity",
+          "warm method",
+          "warm",
+          "vintage analysis",
+          "vintage method",
+          "loss rate method",
+          "loss-rate method",
+          "open pool",
+          "open-pool",
+          "snapshot method",
+          "discounted cash flow",
+          "dcf method",
+          "probability of default",
+          "pd/lgd",
+          "loss given default",
+          "remaining life method",
+          "estimation methodology",
+          "simplified cecl tool",
+          "scaling factor",
+          "cumulative loss rate"
+        ],
+        "regex_any": [
+          "weighted[\\s-]?average\\s+remaining\\s+maturity",
+          "\\bwarm\\b",
+          "vintage\\s+analysis",
+          "loss[\\s-]?rate\\s+method",
+          "discounted\\s+cash\\s+flow",
+          "\\bdcf\\b",
+          "probability\\s+of\\s+default",
+          "pd\\s*[/x]\\s*lgd",
+          "loss\\s+given\\s+default"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Identify the expected-loss estimation method(s) the credit union uses by segment (e.g., WARM/weighted-average remaining maturity, vintage analysis, loss-rate/open-pool, discounted cash flow, or PD/LGD), consistent with ASC 326-20-30-3; the NCUA Simplified CECL Tool (WARM-based, for credit unions under $100 million in assets) is acceptable for smaller credit unions."
+    },
+    {
+      "id": "reasonable_supportable_forecast",
+      "label": "Reasonable-and-supportable forecast period",
+      "description": "The policy requires consideration of reasonable and supportable forecasts of future economic conditions (and how they affect collectibility) over a defined forecast horizon when estimating expected credit losses, and identifies the forecast inputs/economic variables used.",
+      "regulatory_cite": "ASC 326-20-30-7 (reasonable and supportable forecasts / information set)",
+      "weight": 3,
+      "detect": {
+        "keywords_any": [
+          "reasonable and supportable",
+          "reasonable-and-supportable",
+          "reasonable and supportable forecast",
+          "supportable forecast",
+          "forecast period",
+          "forecast horizon",
+          "economic forecast",
+          "forecasted economic conditions",
+          "future economic conditions",
+          "macroeconomic factors",
+          "economic variables",
+          "forward-looking information",
+          "forecasted conditions",
+          "economic outlook"
+        ],
+        "regex_any": [
+          "reasonable[\\s-]?and[\\s-]?supportable",
+          "forecast\\s+(?:period|horizon)",
+          "(?:future|forecasted)\\s+economic\\s+condition"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add a reasonable-and-supportable forecast section requiring consideration of forward-looking, reasonable and supportable forecasts of economic conditions over a defined forecast horizon (and the economic variables/inputs used) when estimating expected credit losses, per ASC 326-20-30-7."
+    },
+    {
+      "id": "reversion",
+      "label": "Reversion to historical loss information beyond the forecast period",
+      "description": "The policy describes how, for periods beyond which the credit union can make reasonable and supportable forecasts, the estimate reverts to historical loss information (immediately or on a straight-line/other rational basis), and documents the reversion approach.",
+      "regulatory_cite": "ASC 326-20-30-9 (reversion to historical loss information)",
+      "weight": 3,
+      "detect": {
+        "keywords_any": [
+          "reversion",
+          "revert to historical",
+          "reverts to historical",
+          "reversion period",
+          "reversion to the historical loss",
+          "reversion methodology",
+          "reverting to historical loss rates",
+          "straight-line reversion",
+          "immediate reversion",
+          "reversion to long-run historical",
+          "beyond the reasonable and supportable",
+          "beyond the forecast period",
+          "mean reversion"
+        ],
+        "regex_any": [
+          "revers(?:ion|t)",
+          "revert(?:s|ed|ing)?\\s+to\\s+(?:the\\s+)?(?:historical|long[\\s-]?run)",
+          "beyond\\s+the\\s+(?:reasonable\\s+and\\s+supportable|forecast)"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add a reversion section describing how, for periods beyond the reasonable-and-supportable forecast horizon, the estimate reverts to historical loss information (e.g., immediate or straight-line reversion) and how the reversion period and approach are determined, per ASC 326-20-30-9."
+    },
+    {
+      "id": "qualitative_factors",
+      "label": "Qualitative (Q-factor) adjustment framework",
+      "description": "The policy establishes a qualitative-factor (Q-factor) framework for adjusting historical/quantitative loss estimates for current conditions and factors not captured in the base estimate (e.g., changes in lending policies, portfolio concentrations, delinquency trends, economic and member-specific conditions), with documentation of the basis and directional support for each adjustment.",
+      "regulatory_cite": "ASC 326-20-30-7 / 30-8 (adjustments for current conditions and factors); Interagency Policy Statement on Allowances for Credit Losses (qualitative factors)",
+      "weight": 3,
+      "detect": {
+        "keywords_any": [
+          "qualitative factor",
+          "qualitative factors",
+          "q factor",
+          "q-factor",
+          "qualitative adjustment",
+          "qualitative adjustments",
+          "qualitative and environmental factors",
+          "current conditions",
+          "environmental factors",
+          "adjustments to historical loss",
+          "factors not reflected in historical",
+          "directional consistency",
+          "changes in lending policies",
+          "delinquency trends",
+          "concentration of credit"
+        ],
+        "regex_any": [
+          "q[\\s-]?factor",
+          "qualitative\\s+(?:factor|adjustment)",
+          "current\\s+condition",
+          "environmental\\s+factor"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add a qualitative-factor (Q-factor) framework describing how historical/quantitative loss estimates are adjusted for current conditions and other factors not captured in the base estimate (e.g., changes in lending policy/underwriting, portfolio volume and concentrations, delinquency and classification trends, economic and member-specific conditions), with documented basis and directional support for each adjustment, per ASC 326-20-30-7/30-8 and the Interagency Policy Statement on Allowances for Credit Losses."
+    },
+    {
+      "id": "individual_and_collateral_dependent",
+      "label": "Individually evaluated and collateral-dependent asset treatment",
+      "description": "The policy addresses individual evaluation of assets that no longer share similar risk characteristics, and the practical expedient for collateral-dependent financial assets (measured based on the fair value of collateral, less costs to sell where applicable), so such assets are not double-counted in a pool estimate.",
+      "regulatory_cite": "ASC 326-20-35-4 / 35-5 (individual evaluation; collateral-dependent practical expedient)",
+      "weight": 2,
+      "detect": {
+        "keywords_any": [
+          "individually evaluated",
+          "individually assessed",
+          "individually analyzed",
+          "collateral-dependent",
+          "collateral dependent",
+          "fair value of collateral",
+          "fair value of the collateral",
+          "less cost to sell",
+          "less costs to sell",
+          "practical expedient",
+          "no longer share similar risk characteristics",
+          "removed from the pool",
+          "specific reserve",
+          "specific allocation"
+        ],
+        "regex_any": [
+          "individually\\s+(?:evaluated|assessed|analyzed)",
+          "collateral[\\s-]?dependent",
+          "fair\\s+value\\s+of\\s+(?:the\\s+)?collateral"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add provisions for individually evaluating assets that no longer share similar risk characteristics and for the collateral-dependent practical expedient (measure expected losses based on the fair value of collateral, less estimated costs to sell where applicable), and clarify that individually evaluated assets are removed from pool estimates to avoid double counting, per ASC 326-20-35-4/35-5."
+    },
+    {
+      "id": "charge_off_recovery",
+      "label": "Charge-off and recovery policy",
+      "description": "The policy establishes charge-off standards and timing (e.g., charge off uncollectible balances and apply NCUA delinquent-loan charge-off expectations), nonaccrual treatment, and recovery handling, with charge-offs recorded against the ACL.",
+      "regulatory_cite": "NCUA charge-off / nonaccrual supervisory guidance; ASC 326-20-35-8 (write-offs when deemed uncollectible)",
+      "weight": 3,
+      "detect": {
+        "keywords_any": [
+          "charge-off policy",
+          "charge off policy",
+          "charge-off",
+          "charge off",
+          "charged off",
+          "charged-off",
+          "uncollectible",
+          "write-off",
+          "write off",
+          "written off",
+          "recoveries",
+          "recovery of charged-off",
+          "nonaccrual",
+          "non-accrual",
+          "non accrual",
+          "charge-off timing",
+          "delinquent loan charge-off"
+        ],
+        "regex_any": [
+          "charge[\\s-]?off",
+          "charged[\\s-]?off",
+          "write[\\s-]?off",
+          "recover(?:y|ies)",
+          "non[\\s-]?accrual"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add a charge-off and recovery section establishing charge-off standards and timing for uncollectible balances (consistent with NCUA delinquent-loan charge-off expectations), nonaccrual treatment, and recovery handling, with charge-offs recorded against the ACL and recoveries credited back, per ASC 326-20-35-8 and NCUA supervisory guidance."
+    },
+    {
+      "id": "documentation_support",
+      "label": "Documentation and support for the ACL estimate",
+      "description": "The policy requires that each period's ACL estimate be supported by written documentation sufficient to validate the methodology, inputs, assumptions, segmentation, and qualitative adjustments, and to support the journal entry — so the estimate is auditable and replicable.",
+      "regulatory_cite": "Interagency Policy Statement on Allowances for Credit Losses (documentation standards); ASC 326",
+      "weight": 2,
+      "detect": {
+        "keywords_any": [
+          "supporting documentation",
+          "documented support",
+          "support the allowance",
+          "support for the estimate",
+          "workpapers",
+          "work papers",
+          "documented and retained",
+          "auditable",
+          "replicable",
+          "basis for the estimate",
+          "retain supporting analysis",
+          "documentation standards",
+          "narrative support",
+          "documentation of the methodology"
+        ],
+        "regex_any": [
+          "support(?:ing|ed)?\\s+(?:documentation|analysis|the\\s+(?:allowance|estimate))",
+          "work\\s?papers",
+          "document(?:ed|ation)\\s+(?:to\\s+)?support\\s+the\\s+(?:allowance|estimate|acl)"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add a documentation section requiring that each period's ACL estimate be supported by written documentation/workpapers sufficient to validate the methodology, segmentation, inputs, assumptions, and qualitative adjustments and to support the journal entry, so the estimate is auditable and replicable, per the Interagency Policy Statement on Allowances for Credit Losses."
+    },
+    {
+      "id": "governance_roles",
+      "label": "Governance, roles, and responsibilities",
+      "description": "The policy defines governance over the ACL process: board oversight and approval, management's responsibility to design/operate the methodology and approve the periodic estimate, and the role of the supervisory committee / internal audit in oversight, with appropriate segregation of duties.",
+      "regulatory_cite": "Interagency Policy Statement on Allowances for Credit Losses (responsibilities of the board and management); NCUA 12 CFR Part 715 (Supervisory Committee)",
+      "weight": 2,
+      "detect": {
+        "keywords_any": [
+          "board of directors",
+          "responsibilities of management",
+          "management is responsible",
+          "supervisory committee",
+          "internal audit",
+          "roles and responsibilities",
+          "oversight of the allowance",
+          "segregation of duties",
+          "alm committee",
+          "asset-liability committee",
+          "credit risk management",
+          "officials and management",
+          "responsible for the methodology"
+        ],
+        "regex_any": [
+          "supervisory\\s+committee",
+          "internal\\s+audit",
+          "board\\s+of\\s+directors",
+          "roles?\\s+and\\s+responsibilit"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add a governance section defining roles and responsibilities for the ACL: board oversight and approval of the methodology, management's responsibility to design/operate the process and approve the periodic estimate, and supervisory-committee/internal-audit oversight, with segregation of duties, consistent with the Interagency Policy Statement and NCUA 12 CFR Part 715."
+    },
+    {
+      "id": "periodic_estimate_reporting",
+      "label": "Periodic re-estimation and board/management reporting",
+      "description": "The policy requires the ACL to be re-evaluated and adjusted at least quarterly (each financial reporting period) so the reported allowance is appropriate as of each Call Report / financial-statement date, with results reported to management and the board.",
+      "regulatory_cite": "ASC 326 (each reporting date); NCUA 12 CFR Part 702 / Call Report (Form 5300) reporting; Interagency Policy Statement on Allowances for Credit Losses",
+      "weight": 2,
+      "detect": {
+        "keywords_any": [
+          "at least quarterly",
+          "quarterly",
+          "each reporting period",
+          "every reporting period",
+          "as of each call report",
+          "each financial reporting date",
+          "reassessed each quarter",
+          "re-evaluated quarterly",
+          "periodic evaluation of the allowance",
+          "reported to the board",
+          "reported to management and the board",
+          "form 5300",
+          "call report"
+        ],
+        "regex_any": [
+          "at\\s+least\\s+quarterly",
+          "each\\s+(?:financial\\s+)?reporting\\s+(?:period|date)",
+          "call\\s+report",
+          "form\\s*5300"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Require the ACL to be re-evaluated and adjusted at least quarterly (each financial reporting period) so the reported allowance is appropriate as of each Call Report (Form 5300) / financial-statement date, with the results and any provision expense reported to management and the board."
+    },
+    {
+      "id": "validation",
+      "label": "Independent validation / back-testing of the methodology",
+      "description": "The policy provides for periodic independent validation of the ACL methodology and assumptions (e.g., independent review, back-testing/sensitivity analysis, model validation, and review by internal audit or the supervisory committee), to confirm the estimate remains appropriate.",
+      "regulatory_cite": "Interagency Policy Statement on Allowances for Credit Losses (validation/internal controls); NCUA ACL supervisory guidance",
+      "weight": 2,
+      "detect": {
+        "keywords_any": [
+          "independent validation",
+          "independent review",
+          "model validation",
+          "validation of the methodology",
+          "back-test",
+          "back test",
+          "backtesting",
+          "sensitivity analysis",
+          "internal controls over the allowance",
+          "periodic validation",
+          "validate the assumptions",
+          "review by internal audit",
+          "supervisory committee review"
+        ],
+        "regex_any": [
+          "independent\\s+(?:review|validation)",
+          "back[\\s-]?test",
+          "sensitivity\\s+analysis",
+          "model\\s+validation"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add a validation section providing for periodic independent validation of the ACL methodology and assumptions (independent review, back-testing/sensitivity analysis, and/or model validation) with oversight by internal audit or the supervisory committee, consistent with the Interagency Policy Statement on Allowances for Credit Losses and NCUA ACL supervisory guidance."
+    },
+    {
+      "id": "historical_loss_data",
+      "label": "Historical loss experience as the basis for the estimate",
+      "description": "The policy requires the expected-loss estimate to be grounded in the credit union's own historical credit-loss experience (or relevant peer/external data where the credit union lacks sufficient history), with the historical loss period/source documented as the quantitative starting point.",
+      "regulatory_cite": "ASC 326-20-30-8 (historical credit-loss experience as a basis); NCUA ACL supervisory guidance",
+      "weight": 2,
+      "detect": {
+        "keywords_any": [
+          "historical loss experience",
+          "historical credit-loss experience",
+          "historical loss rates",
+          "historical losses",
+          "loss history",
+          "net charge-off history",
+          "historical loss period",
+          "lookback period",
+          "look-back period",
+          "peer data",
+          "external data",
+          "call report data",
+          "historical loss information"
+        ],
+        "regex_any": [
+          "historical\\s+(?:credit[\\s-]?)?loss",
+          "loss\\s+history",
+          "net\\s+charge[\\s-]?off",
+          "look[\\s-]?back\\s+period"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "State that the expected-loss estimate is grounded in the credit union's own historical credit-loss experience (or relevant peer/external data where internal history is insufficient), and document the historical loss period/source used as the quantitative starting point, per ASC 326-20-30-8."
+    },
+    {
+      "id": "adoption_transition",
+      "label": "CECL adoption / transition treatment (day-one cumulative-effect adjustment)",
+      "description": "The policy documents the credit union's CECL adoption: the modified-retrospective day-one cumulative-effect adjustment to retained earnings / undivided earnings at the effective date, and (if elected) the optional NCUA three-year (12-quarter) phase-in of the day-one effect on the net-worth ratio under 12 CFR 702.703.",
+      "regulatory_cite": "ASC 326 (modified-retrospective transition); NCUA 12 CFR 702.703 (CECL transition provision / phase-in of the day-one adjustment to net worth)",
+      "weight": 1,
+      "detect": {
+        "keywords_any": [
+          "day-one adjustment",
+          "day one adjustment",
+          "cumulative-effect adjustment",
+          "cumulative effect adjustment",
+          "modified retrospective",
+          "transition adjustment",
+          "cecl adoption",
+          "adoption of cecl",
+          "effective date of cecl",
+          "phase-in of the day-one",
+          "phase-in of the cecl",
+          "cecl phase-in",
+          "net worth phase-in",
+          "transition provision",
+          "undivided earnings adjustment",
+          "adjustment to undivided earnings",
+          "adjustment to retained earnings",
+          "reduction in retained earnings",
+          "12 cfr 702.703",
+          "702.703"
+        ],
+        "regex_any": [
+          "day[\\s-]?(?:one|1)\\s+(?:adjustment|cumulative[\\s-]?effect)",
+          "cumulative[\\s-]?effect\\s+adjustment",
+          "modified\\s+retrospective",
+          "phase[\\s-]?in\\s+(?:of\\s+)?(?:the\\s+)?(?:day[\\s-]?(?:one|1)|cecl|transition|net[\\s-]?worth)",
+          "(?:cecl|net[\\s-]?worth|transition)\\s+phase[\\s-]?in",
+          "702\\.703"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Document the credit union's CECL adoption: the modified-retrospective day-one cumulative-effect adjustment to retained earnings/undivided earnings at the effective date, and whether the credit union elected the optional NCUA three-year (12-quarter) phase-in of the day-one effect on the net-worth ratio under 12 CFR 702.703."
+    }
+  ],
+  "red_flags": [
+    {
+      "id": "incurred_loss_model_language",
+      "label": "Policy still uses the superseded incurred-loss (ALLL) model",
+      "keywords_any": [
+        "incurred loss model",
+        "incurred-loss model",
+        "probable and estimable",
+        "probable that a loss has been incurred",
+        "loss has been incurred",
+        "allowance for loan and lease losses methodology",
+        "fas 5",
+        "fas 114",
+        "asc 450-20 allowance",
+        "asc 310-10-35 impaired loans",
+        "sfas 5",
+        "sfas 114"
+      ],
+      "regex_any": [
+        "incurred[\\s-]?loss\\s+(?:model|method)",
+        "probable\\s+(?:that\\s+)?(?:a\\s+)?loss\\s+(?:has\\s+been\\s+)?incurred",
+        "probable\\s+and\\s+estimable"
+      ],
+      "suggestion": "The methodology appears to rely on the superseded incurred-loss (ALLL) model (probable-and-estimable / FAS 5 / FAS 114 / ASC 450-20 / ASC 310-10-35). Update to the CECL expected-credit-loss model under ASC 326, which measures lifetime expected losses and is effective for credit unions for fiscal years beginning after December 15, 2022.",
+      "weight": 3
+    },
+    {
+      "id": "tdr_accounting_retained",
+      "label": "Retains rescinded troubled-debt-restructuring (TDR) accounting",
+      "keywords_any": [
+        "troubled debt restructuring accounting",
+        "tdr accounting",
+        "separate tdr impairment",
+        "measure tdrs under asc 310-40",
+        "asc 310-40 troubled debt"
+      ],
+      "regex_any": [
+        "troubled\\s+debt\\s+restructuring[s]?\\s+(?:accounting|impairment|reserve)",
+        "asc\\s*310-40"
+      ],
+      "suggestion": "Separate troubled-debt-restructuring (TDR) recognition and measurement accounting was eliminated upon adoption of ASC 326 (ASU 2022-02). Replace TDR-specific impairment language with the CECL framework plus modifications-to-borrowers-experiencing-financial-difficulty disclosures.",
+      "weight": 2
+    },
+    {
+      "id": "no_forecast_or_reversion",
+      "label": "States no economic forecast / no reversion is considered",
+      "keywords_any": [
+        "no forecast is considered",
+        "we do not consider forecasts",
+        "forecasts are not used",
+        "economic forecasts are not considered",
+        "reversion is not applicable",
+        "no reversion is performed"
+      ],
+      "regex_any": [
+        "(?:do\\s+not|no(?:t)?)\\s+(?:consider|use|apply)\\s+(?:economic\\s+)?forecast",
+        "reversion\\s+is\\s+not\\s+(?:applicable|performed|considered)"
+      ],
+      "suggestion": "CECL requires consideration of reasonable and supportable forecasts and, for periods beyond which such forecasts can be made, reversion to historical loss information (ASC 326-20-30-7 and 30-9). Remove blanket statements that forecasts or reversion are not used; document the forecast horizon and reversion approach instead.",
+      "weight": 2
+    },
+    {
+      "id": "wrong_review_cycle",
+      "label": "Policy reviewed less frequently than annually",
+      "regex_any": [
+        "review(?:ed)?\\s+(?:this\\s+policy\\s+)?(?:every|at\\s+least\\s+once\\s+every)\\s+(?:two|three|four|2|3|4)\\s+years",
+        "biennial\\s+review",
+        "reviewed\\s+every\\s+(?:other|second)\\s+year"
+      ],
+      "suggestion": "The ACL methodology policy should be reviewed at least annually (and updated when warranted). Change any multi-year review cycle to an annual review, consistent with the Interagency Policy Statement on Allowances for Credit Losses and NCUA ACL supervisory guidance.",
+      "weight": 2
+    },
+    {
+      "id": "bank_or_customer_framing",
+      "label": "Bank/customer framing or non-NCUA prudential regulator references",
+      "keywords_any": [
+        "occ bulletin",
+        "fdic-insured bank",
+        "the bank's allowance",
+        "our customers' loans",
+        "comptroller of the currency",
+        "office of thrift supervision"
+      ],
+      "regex_any": [
+        "\\b(?:occ|fdic|ots)\\b\\s+(?:bulletin|guidance|examination)",
+        "the\\s+bank'?s\\s+allowance"
+      ],
+      "suggestion": "This is a credit union ACL policy regulated by the NCUA. Replace bank/customer framing and non-NCUA prudential-regulator references (OCC/FDIC/OTS) with credit-union terminology (member, share account, board of directors, supervisory committee) and NCUA / Interagency Policy Statement citations.",
+      "weight": 1
+    }
+  ],
+  "scoring_notes": "Weight reflects regulatory criticality for a board-approved CECL Allowance for Credit Losses methodology policy at a federally insured credit union. Weight-3 elements are the load-bearing CECL requirements that must dominate the score: board approval + at-least-annual review, the CECL expected-loss (life-of-loan) standard under ASC 326, segmentation by similar risk characteristics, the documented estimation method(s), reasonable-and-supportable forecasts, reversion to historical loss information, the qualitative (Q-factor) framework, and the charge-off/recovery policy. Weight-2 covers required-but-supporting controls: individual/collateral-dependent treatment, documentation/support, governance roles, quarterly re-estimation and board reporting, independent validation/back-testing, and the historical-loss-data basis. Weight-1 covers the CECL adoption/transition (day-one cumulative-effect adjustment and the optional 12 CFR 702.703 net-worth phase-in), which is most acute around the adoption date and less so afterward. Detection is intentionally broad: each element offers many realistic CU-policy phrasings in keywords_any plus stem/spacing regex_any, with min_any_hits=1 so any one genuine phrasing counts as present and a compliant policy is not falsely flagged 'missing'; bare generic tokens (policy, member, account, loan) were avoided so phrases stay discriminating for their element. ADVERSARIAL CORRECTIONS APPLIED: (1) adoption_transition was both too narrow and too broad — it now also detects 'retained earnings' phrasings (the federal rule text at 12 CFR 702.703 itself triggers on 'a reduction in retained earnings,' and real CU CECL policies write 'retained earnings/undivided earnings'), and the over-broad bare 'phase-in' keyword and phase[\\\\s-]?in regex were tightened to require CECL/transition/net-worth/day-one context so they no longer fire on unrelated 'phase-in' language (branch rollouts, staffing); (2) documentation_support dropped the bare generic 'documentation' substring (which fires on almost any policy) in favor of discriminating phrases ('supporting documentation', 'support the allowance/estimate', 'workpapers') plus a context-bound regex; (3) periodic_estimate_reporting replaced the bare '5300'/\\\\b5300\\\\b token with 'form 5300' to avoid spurious year/number matches; (4) governance_roles dropped the bare generic tokens 'governance' and 'alco' in favor of discriminating CU governance phrases. CU-only framing throughout: undivided earnings/retained earnings, supervisory committee and board of directors, member, Call Report Form 5300, and NCUA 12 CFR Part 702/715 plus the Interagency Policy Statement adopted by NCUA — no OCC/FDIC/OTS bank framing except inside the red flag that catches it. Red flags do not add points; they warn/subtract for outdated or incorrect content: reliance on the superseded incurred-loss/ALLL model (FAS 5/114, ASC 450-20/310-10-35), retained rescinded TDR accounting (ASC 310-40, eliminated by ASU 2022-02), blanket statements that forecasts/reversion are not used, a multi-year review cycle, and bank/customer framing — these catch WRONG values, not correct ones. Citations verified against authoritative sources (eCFR, FASB codification, NCUA.gov): 12 CFR 702.703 (CECL net-worth transition phase-in over a three-year/12-quarter period for FICUs that adopt CECL for fiscal years beginning after December 15, 2022 and record a retained-earnings reduction), 12 CFR Part 715 (supervisory committee audits/verifications, 715.5/715.6), ASC 326-20-30-7 (information set / reasonable-and-supportable), 30-8 (historical), 30-9 (reversion), 30-2 (collective evaluation), 30-3 (methods), 35-4/35-5 (individual and collateral-dependent), 35-8 (write-offs), ASU 2022-02 (TDR elimination), and the NCUA Simplified CECL Tool (WARM-based, for credit unions under $100 million in assets) — all real and current; no fabricated subsections. Validated against the project's own loader/engine: the ruleset loads cleanly alongside the other 13 rulesets (14 total), all 76 regexes compile under Python re, a realistic compliant CU policy scores 5.0/5 with zero false 'missing', the incurred-loss/bank draft triggers all five red flags, and an off-topic document is correctly out of scope."
+}

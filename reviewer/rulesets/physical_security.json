@@ -1,0 +1,650 @@
+{
+  "area_id": "physical_security",
+  "area_name": "Physical Security Program",
+  "abbrev": "Security",
+  "applicability": "core",
+  "regulatory_basis": [
+    "12 CFR 748.0(a) - each federally insured credit union must develop a written security program within 90 days of the effective date of its insurance, and the regulation directs that the program be implemented under credit-union (board) authority",
+    "12 CFR 748.0(b) - the security program must be designed to: (b)(1) protect each credit union office from robberies, burglaries, larcenies, and embezzlement; (b)(2) ensure the security and confidentiality of member records; (b)(3) respond to incidents of unauthorized access to member information; (b)(4) assist in the identification of persons who commit or attempt such crimes; and (b)(5) prevent destruction of vital records (vital records as defined in 12 CFR part 749). The physical-protection objectives at (b)(1) and (b)(4) are the core of the physical Security Program",
+    "12 CFR 748.0(c) - proper disposal of consumer information consistent with 12 CFR part 717 (note: 748.0 itself does NOT codify a 'security officer' role or an annual-board-report duty; those are examiner/guidance expectations, see below)",
+    "12 CFR 749 - records preservation program and vital records (cross-referenced by 748.0(b)(5) for the definition of vital records protected by the security program)",
+    "12 CFR 748.1 - filing of reports: 748.1(b) catastrophic act notification to the NCUA regional director within 5 business days; 748.1(d) Suspicious Activity Report (SAR) filing, with the standing exception that a robbery or burglary reported to appropriate law enforcement need not also be SAR-filed",
+    "NCUA Examiner's Guide and NCUA Letters to Credit Unions (Security Program) - supervisory expectations that the credit union's board designate a security officer to develop, implement, and administer the program; install and maintain alarms, surveillance, vaults, and protective devices; train staff; test devices; and have the program/security officer report to the board and be reviewed at least annually"
+  ],
+  "doc_match": {
+    "filename_keywords": [
+      "physical security",
+      "security program",
+      "robbery",
+      "branch security",
+      "security policy",
+      "security officer",
+      "748",
+      "physical security program",
+      "robbery and burglary"
+    ],
+    "content_keywords": [
+      "security program",
+      "security officer",
+      "robbery",
+      "burglary",
+      "larceny",
+      "opening and closing",
+      "opening procedures",
+      "closing procedures",
+      "alarm system",
+      "surveillance",
+      "surveillance camera",
+      "vault",
+      "teller cash limit",
+      "cash limit",
+      "robbery response",
+      "duress alarm",
+      "holdup alarm",
+      "bait money",
+      "protective devices",
+      "report to the board",
+      "12 cfr 748",
+      "part 748",
+      "748.0",
+      "apprehend",
+      "credit union office"
+    ],
+    "min_content_hits": 4
+  },
+  "required_elements": [
+    {
+      "id": "ps_written_board_approved_program",
+      "label": "Written, board-approved security program",
+      "description": "Establishes a written Physical Security Program that has been developed and approved by the credit union's board of directors, evidencing board-level adoption rather than staff-only sign-off, consistent with the 12 CFR 748.0(a) requirement that each federally insured credit union develop a written security program within 90 days of the effective date of its insurance.",
+      "regulatory_cite": "12 CFR 748.0(a) (written security program developed within 90 days; board adoption)",
+      "weight": 3,
+      "detect": {
+        "keywords_any": [
+          "written security program",
+          "physical security program",
+          "security program",
+          "board of directors",
+          "board-approved",
+          "board approved",
+          "approved by the board",
+          "approved by the board of directors",
+          "adopted by the board",
+          "board adoption",
+          "board resolution",
+          "security program in writing",
+          "develop and implement a security program",
+          "developed within 90 days",
+          "within 90 days of insurance"
+        ],
+        "regex_any": [
+          "board[\\s-]?approv",
+          "(written|physical)\\s+security\\s+program",
+          "approv\\w+\\s+by\\s+the\\s+board(\\s+of\\s+directors)?",
+          "within\\s+90\\s+days"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "State explicitly that this is a written security program developed and approved by the credit union's board of directors (e.g., 'This Security Program was adopted by the Board of Directors on [date]'), per 12 CFR 748.0(a); examiners must be able to confirm board-level ownership and that the written program was developed within 90 days of the effective date of the credit union's federal share insurance."
+    },
+    {
+      "id": "ps_program_objectives",
+      "label": "Program objectives (robbery, burglary, larceny, embezzlement protection)",
+      "description": "States the required statutory objectives of the program: to protect each credit union office against robbery, burglary, larceny, and embezzlement (748.0(b)(1)); to assist in the identification of persons who commit or attempt such crimes (748.0(b)(4)); and to prevent destruction of vital records (748.0(b)(5), vital records as defined in 12 CFR part 749), thereby ensuring the security of the credit union's offices and the safety of members and staff.",
+      "regulatory_cite": "12 CFR 748.0(b)(1) and (b)(4)-(b)(5) (purposes of the security program; vital records per Part 749)",
+      "weight": 3,
+      "detect": {
+        "keywords_any": [
+          "robbery",
+          "burglary",
+          "larceny",
+          "embezzlement",
+          "protect against robbery",
+          "protect each credit union office",
+          "assist in the identification",
+          "identify and apprehend",
+          "apprehend",
+          "apprehension",
+          "prevent destruction of vital records",
+          "vital records",
+          "security of the credit union's offices",
+          "safety of members and employees",
+          "deter and detect"
+        ],
+        "regex_any": [
+          "robber\\w*|burglar\\w*|larcen\\w*|embezzl\\w*",
+          "(identif\\w+|apprehend\\w*)\\s+(and\\s+)?(apprehend\\w*|identif\\w+|persons)",
+          "(destruction|preservation)\\s+of\\s+(vital\\s+)?records"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add an objectives/purpose section stating the program is designed to protect each credit union office against robbery, burglary, larceny, and embezzlement (12 CFR 748.0(b)(1)), to assist in identifying persons who commit or attempt such crimes (748.0(b)(4)), and to prevent destruction of vital records (748.0(b)(5); vital records as defined in 12 CFR part 749)."
+    },
+    {
+      "id": "ps_security_officer",
+      "label": "Designated security officer",
+      "description": "Names or designates a security officer who is responsible for developing, implementing, and administering the security program and for reporting to the board of directors. While 12 CFR 748.0 does not itself name a 'security officer,' NCUA examiner guidance and Letters to Credit Unions establish designation of an accountable security officer as a core supervisory expectation for a sound security program.",
+      "regulatory_cite": "NCUA Examiner's Guide / NCUA Letters to Credit Unions (Security Program) (designation of a security officer); implements 12 CFR 748.0",
+      "weight": 3,
+      "detect": {
+        "keywords_any": [
+          "security officer",
+          "designated security officer",
+          "appoint a security officer",
+          "security officer is responsible",
+          "security officer shall",
+          "designate a security officer",
+          "physical security officer",
+          "security coordinator",
+          "responsible for developing, implementing, and administering",
+          "administer the security program"
+        ],
+        "regex_any": [
+          "(designat\\w*|appoint\\w*|named?)\\s+(a\\s+)?security\\s+officer",
+          "security\\s+officer\\s+(is|shall|will)\\s+(be\\s+)?responsib"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Designate a security officer by name or title who is responsible for developing, implementing, and administering the security program and for reporting to the board; an accountable security officer is a core NCUA examiner expectation (Examiner's Guide / Letters to Credit Unions) for a program implementing 12 CFR 748.0, and a program with no accountable security officer is a direct deficiency."
+    },
+    {
+      "id": "ps_opening_closing_procedures",
+      "label": "Opening and closing procedures",
+      "description": "Establishes procedures for opening and closing the credit union's offices, including controls such as the all-clear/safety signal, staggered or two-person entry, and surveillance of the area before staff enter, to protect employees and assets at the highest-risk times of day.",
+      "regulatory_cite": "12 CFR 748.0(b)(1) (procedures to protect each credit union office); NCUA Examiner's Guide",
+      "weight": 2,
+      "detect": {
+        "keywords_any": [
+          "opening and closing",
+          "opening procedures",
+          "closing procedures",
+          "opening and closing procedures",
+          "open and close the credit union",
+          "all-clear signal",
+          "all clear signal",
+          "safety signal",
+          "all-clear sign",
+          "dual control upon opening",
+          "two-person opening",
+          "first employee to arrive",
+          "before staff enter",
+          "morning opening",
+          "end-of-day closing"
+        ],
+        "regex_any": [
+          "open\\w*\\s+and\\s+clos\\w+\\s+procedure",
+          "(all[\\s-]?clear|safety)\\s+sign(al)?",
+          "opening\\s+and\\s+closing"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add documented opening and closing procedures (e.g., an all-clear/safety signal, surveillance of the premises before entry, and two-person/dual-control opening) to protect staff and assets at the highest-risk times, consistent with protecting each credit union office under 12 CFR 748.0(b)(1)."
+    },
+    {
+      "id": "ps_alarm_systems",
+      "label": "Alarm systems (robbery / burglar / duress)",
+      "description": "Requires installation and maintenance of alarm systems appropriate to the credit union's offices, including robbery (holdup/duress) alarms and burglar alarms, with monitoring and response arrangements with local law enforcement or a central station.",
+      "regulatory_cite": "12 CFR 748.0(b)(1) (protective devices/alarms to protect each office); NCUA Examiner's Guide",
+      "weight": 3,
+      "detect": {
+        "keywords_any": [
+          "alarm system",
+          "alarm systems",
+          "burglar alarm",
+          "burglary alarm",
+          "robbery alarm",
+          "holdup alarm",
+          "hold-up alarm",
+          "duress alarm",
+          "panic button",
+          "panic alarm",
+          "silent alarm",
+          "central station",
+          "central monitoring",
+          "ul-listed alarm",
+          "alarm monitoring",
+          "alarm response"
+        ],
+        "regex_any": [
+          "(burglar\\w*|robbery|hold[\\s-]?up|duress|panic|silent)\\s+alarm",
+          "alarm\\s+system",
+          "central\\s+(station|monitoring)"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Specify the alarm systems in use (burglar alarm plus robbery/holdup/duress alarms and panic buttons), how they are monitored (central station or law enforcement), and the response arrangement, as required protective devices to protect each credit union office under 12 CFR 748.0(b)(1)."
+    },
+    {
+      "id": "ps_surveillance_cameras",
+      "label": "Surveillance camera / CCTV system",
+      "description": "Requires a surveillance camera or recording system covering teller stations, entrances, ATMs, and other sensitive areas, with retention of recordings sufficient to assist in the identification of persons who commit robbery, burglary, or larceny.",
+      "regulatory_cite": "12 CFR 748.0(b)(4) (devices to assist in identifying perpetrators); NCUA Examiner's Guide",
+      "weight": 2,
+      "detect": {
+        "keywords_any": [
+          "surveillance camera",
+          "surveillance cameras",
+          "surveillance system",
+          "security camera",
+          "security cameras",
+          "cctv",
+          "camera system",
+          "video surveillance",
+          "video recording",
+          "recording retention",
+          "image retention",
+          "teller camera",
+          "atm camera",
+          "retain recordings",
+          "dvr",
+          "nvr"
+        ],
+        "regex_any": [
+          "surveillance\\s+(camera|system)",
+          "\\bcctv\\b",
+          "video\\s+(surveillance|recording)",
+          "security\\s+camera"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add a surveillance/CCTV provision covering teller stations, entrances, and ATMs, with adequate image quality and a defined recording-retention period, to assist in identifying perpetrators per 12 CFR 748.0(b)(4)."
+    },
+    {
+      "id": "ps_vault_safe_protective_devices",
+      "label": "Vault, safe, and protective devices",
+      "description": "Addresses the vault, safe, and other protective devices (e.g., time locks, dual control over the vault/safe, secured cash storage), and the security of currency and negotiable instruments held on premises.",
+      "regulatory_cite": "12 CFR 748.0(b)(1) (vaults, safes, and protective devices to protect each office); NCUA Examiner's Guide",
+      "weight": 2,
+      "detect": {
+        "keywords_any": [
+          "vault",
+          "safe",
+          "time lock",
+          "time-delay lock",
+          "time delay",
+          "dual control",
+          "protective devices",
+          "money safe",
+          "night depository",
+          "teller cash recycler",
+          "cash dispenser",
+          "secured cash storage",
+          "drop safe",
+          "combination lock",
+          "vault security"
+        ],
+        "regex_any": [
+          "\\bvault\\b",
+          "\\btime[\\s-]?(lock|delay)",
+          "dual\\s+control",
+          "protective\\s+device"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Describe the vault/safe and other protective devices (time locks/time-delay, dual control over the vault and cash, secured night depository) used to protect currency and negotiable instruments on premises, consistent with protecting each credit union office under 12 CFR 748.0(b)(1)."
+    },
+    {
+      "id": "ps_teller_cash_limits",
+      "label": "Teller and cash limit controls",
+      "description": "Establishes currency/teller cash-limit controls - limits on the amount of cash kept in teller drawers and accessible at the counter - and procedures for removing excess cash to the vault, to reduce loss exposure in a robbery.",
+      "regulatory_cite": "12 CFR 748.0(b)(1) (limiting cash exposure to reduce robbery loss); NCUA Examiner's Guide",
+      "weight": 2,
+      "detect": {
+        "keywords_any": [
+          "teller cash limit",
+          "cash limit",
+          "cash limits",
+          "teller drawer limit",
+          "drawer limit",
+          "cash drawer limit",
+          "maximum cash",
+          "excess cash",
+          "buy down",
+          "buy-down",
+          "remove excess cash to the vault",
+          "minimize cash on hand",
+          "currency limit",
+          "limit the amount of cash",
+          "cash exposure"
+        ],
+        "regex_any": [
+          "(teller|cash|drawer)\\s+(cash\\s+)?limit",
+          "(maximum|excess)\\s+cash",
+          "buy[\\s-]?down"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add teller/cash-limit controls capping the cash held in each drawer and at the counter, with a procedure to move excess currency to the vault, so robbery loss exposure is minimized, consistent with protecting each credit union office under 12 CFR 748.0(b)(1)."
+    },
+    {
+      "id": "ps_robbery_response_procedures",
+      "label": "Robbery response procedures",
+      "description": "Provides procedures for staff to follow during and immediately after a robbery - comply with demands, observe and record details, activate the alarm when safe, secure the scene, preserve evidence, notify law enforcement, and care for members and employees.",
+      "regulatory_cite": "12 CFR 748.0(b)(1) and (b)(4) (procedures to respond to robbery and assist in identification); NCUA Examiner's Guide",
+      "weight": 3,
+      "detect": {
+        "keywords_any": [
+          "robbery response",
+          "robbery procedures",
+          "during a robbery",
+          "in the event of a robbery",
+          "after a robbery",
+          "comply with the robber",
+          "comply with demands",
+          "do not resist",
+          "preserve evidence",
+          "secure the scene",
+          "notify law enforcement",
+          "call 911",
+          "robbery checklist",
+          "post-robbery",
+          "robber description",
+          "bait money",
+          "bait bills"
+        ],
+        "regex_any": [
+          "robber\\w*\\s+(response|procedure|checklist)",
+          "(during|after|event\\s+of)\\s+a\\s+robbery",
+          "(comply|cooperat\\w+)\\s+with\\s+(the\\s+)?(robber|demands)"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add robbery-response procedures instructing staff to comply with demands, stay calm and observe details, activate the alarm only when safe, secure the scene and preserve evidence, notify law enforcement, and use bait money/dye packs, so the program assists in identifying perpetrators per 12 CFR 748.0(b)(1) and (b)(4)."
+    },
+    {
+      "id": "ps_employee_security_training",
+      "label": "Employee security training",
+      "description": "Requires initial and periodic (at least annual) training of employees on the security program, including robbery response, alarm and surveillance operation, opening/closing procedures, and use of protective devices.",
+      "regulatory_cite": "12 CFR 748.0(b)(1) (effective security procedures); NCUA Examiner's Guide (staff training expectation)",
+      "weight": 2,
+      "detect": {
+        "keywords_any": [
+          "security training",
+          "employee security training",
+          "staff training",
+          "robbery training",
+          "train employees",
+          "annual training",
+          "security awareness training",
+          "trained on the security program",
+          "new employee training",
+          "periodic training",
+          "training on robbery response",
+          "onboarding security training",
+          "all employees will be trained"
+        ],
+        "regex_any": [
+          "(security|robbery|employee|staff)\\s+training",
+          "train\\w*\\s+(all\\s+)?(employees|staff|tellers)",
+          "(annual|periodic|initial)\\w*\\s+training"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add a security-training requirement covering initial and at-least-annual training of employees on robbery response, alarm/surveillance operation, opening/closing, and protective devices, consistent with maintaining effective security procedures under 12 CFR 748.0(b)(1) and NCUA examiner expectations."
+    },
+    {
+      "id": "ps_periodic_device_testing",
+      "label": "Periodic testing of security devices",
+      "description": "Requires periodic inspection, testing, and maintenance of alarms, cameras, vaults, locks, and other protective devices to confirm they are operational, with records of the tests.",
+      "regulatory_cite": "12 CFR 748.0(b)(1) (maintain protective devices in operating order); NCUA Examiner's Guide",
+      "weight": 2,
+      "detect": {
+        "keywords_any": [
+          "periodic testing",
+          "test the alarm",
+          "alarm testing",
+          "tested periodically",
+          "test and inspect",
+          "inspection and testing",
+          "device testing",
+          "tested at least annually",
+          "maintenance of security devices",
+          "verify the alarm",
+          "operational testing",
+          "preventive maintenance",
+          "test the equipment",
+          "equipment testing",
+          "regularly tested"
+        ],
+        "regex_any": [
+          "(test\\w*|inspect\\w*)\\s+(the\\s+)?(alarm|camera|device|equipment|vault)",
+          "(periodic|annual|routine)\\w*\\s+(test|inspect|maintenance)",
+          "tested\\s+(at\\s+least\\s+)?(periodic|annual|quarterly|monthly)"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add a requirement to periodically test and inspect alarms, cameras, vaults, and locks to confirm they are operational, and to keep records of those tests, so protective devices remain in working order consistent with 12 CFR 748.0(b)(1) and NCUA examiner expectations."
+    },
+    {
+      "id": "ps_annual_board_report",
+      "label": "Annual report to the board",
+      "description": "Requires the security officer to report at least annually to the board of directors on the implementation, administration, and effectiveness of the security program, with the report reflected in the board minutes. The 'at least annually' report-to-the-board standard is drawn from 12 CFR part 748, Appendix A, Section III.F (Report to the Board) and NCUA examiner expectations for the overall security program.",
+      "regulatory_cite": "12 CFR part 748, Appendix A, Section III.F (Report to the Board, at least annually); NCUA Examiner's Guide",
+      "weight": 3,
+      "detect": {
+        "keywords_any": [
+          "annual report to the board",
+          "report to the board",
+          "report at least annually to the board",
+          "annual security report",
+          "report annually to the board",
+          "reported to the board of directors",
+          "board report on the security program",
+          "effectiveness of the security program",
+          "report on the security program",
+          "submit a report to the board",
+          "reflected in the board minutes",
+          "at least annually report"
+        ],
+        "regex_any": [
+          "(annual\\w*|at\\s+least\\s+annual\\w*)\\s+report\\w*\\s+to\\s+the\\s+board",
+          "report\\w*\\s+(at\\s+least\\s+)?(annual\\w*|each\\s+year)\\s+to\\s+the\\s+board",
+          "report\\w*\\s+to\\s+the\\s+board(\\s+of\\s+directors)?\\s+(at\\s+least\\s+)?annual"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add a requirement that the security officer report at least annually to the board of directors on the implementation, administration, and effectiveness of the security program (recorded in the board minutes), consistent with 12 CFR part 748, Appendix A, Section III.F and NCUA examiner expectations."
+    },
+    {
+      "id": "ps_annual_review",
+      "label": "At-least-annual program review",
+      "description": "Requires the security program itself to be reviewed and updated at least annually (and upon material change in offices, risk, or regulation), establishing an ongoing review obligation rather than a one-time adoption.",
+      "regulatory_cite": "12 CFR 748.0 (ongoing maintenance of the written security program); NCUA Examiner's Guide (periodic policy review)",
+      "weight": 2,
+      "detect": {
+        "keywords_any": [
+          "reviewed annually",
+          "reviewed at least annually",
+          "reviewed each year",
+          "annual review",
+          "reviewed no less than annually",
+          "reviewed on a yearly basis",
+          "reviewed every 12 months",
+          "reviewed at least once per year",
+          "at least annually",
+          "on an annual basis",
+          "review and update the program",
+          "program will be reviewed annually",
+          "updated at least annually",
+          "annual review of the security program"
+        ],
+        "regex_any": [
+          "review\\w*\\s+(at\\s+least\\s+)?(annual\\w*|yearly|every\\s+(12|twelve)\\s+months|once\\s+(per|a)\\s+year)",
+          "(annual|yearly)\\s+review",
+          "review\\w*\\s+(no\\s+less\\s+than|at\\s+least)\\s+annual"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "State that the security program is reviewed and updated at least annually (and upon any material change in facilities, threats, or regulation), e.g., 'This program will be reviewed by the Board at least annually'; examiners expect documented, recurring review of the program under 12 CFR 748.0 and the NCUA Examiner's Guide."
+    },
+    {
+      "id": "ps_robbery_law_enforcement_reporting",
+      "label": "Reporting of robbery / suspicious activity to authorities",
+      "description": "Requires prompt notification of law enforcement following a robbery, burglary, or larceny, and filing of a Suspicious Activity Report where required (noting that a robbery or burglary reported to appropriate law enforcement need not separately be SAR-filed), plus notifying the NCUA of any catastrophic act and notifying the credit union's bond company, so incidents are properly escalated and documented.",
+      "regulatory_cite": "12 CFR 748.1(d) (SAR filing and robbery/burglary law-enforcement exception); 12 CFR 748.1(b) (catastrophic act notice to NCUA within 5 business days)",
+      "weight": 1,
+      "detect": {
+        "keywords_any": [
+          "notify law enforcement",
+          "notify the police",
+          "contact law enforcement",
+          "report to law enforcement",
+          "report the robbery",
+          "suspicious activity report",
+          "file a sar",
+          "notify the ncua",
+          "notify the bond company",
+          "report to authorities",
+          "catastrophic act",
+          "fbi notification",
+          "local police department",
+          "police report"
+        ],
+        "regex_any": [
+          "notif\\w*\\s+(law\\s+enforcement|the\\s+police|authorities|the\\s+ncua)",
+          "report\\w*\\s+(the\\s+)?(robbery|burglary|incident)\\s+to",
+          "suspicious\\s+activity\\s+report|file\\s+a\\s+sar|catastrophic\\s+act"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add a requirement to promptly notify law enforcement after a robbery, burglary, or larceny, file a Suspicious Activity Report where required under 12 CFR 748.1(d) (noting a robbery/burglary reported to law enforcement need not separately be SAR-filed), notify the NCUA of any catastrophic act within 5 business days under 12 CFR 748.1(b), and notify the credit union's bond company, so incidents are escalated and documented."
+    }
+  ],
+  "red_flags": [
+    {
+      "id": "ps_rf_information_security_substitution",
+      "label": "Document is an information-security/cyber program, not physical security",
+      "suggestion": "This document appears to address information-security/cybersecurity (safeguarding member information, GLBA, encryption, MFA, the 748.0(b)(2)-(b)(3) data provisions and Appendix A guidelines) rather than the physical Security Program emphasizing 12 CFR 748.0(b)(1) and (b)(4) (robbery/burglary/larceny/embezzlement protection, security officer, alarms, surveillance, vault, teller limits, robbery response). The physical program is a distinct required policy; confirm the credit union maintains a separate physical Security Program document.",
+      "weight": 1,
+      "keywords_any": [
+        "safeguarding member information",
+        "nonpublic personal information",
+        "multi-factor authentication",
+        "data at rest",
+        "data in transit",
+        "encryption standard",
+        "vulnerability management",
+        "patch management",
+        "incident response plan",
+        "reportable cyber incident",
+        "appendix a"
+      ],
+      "regex_any": [
+        "safeguard\\w*\\s+member\\s+information",
+        "multi[\\s-]?factor|aes[\\s-]?256|tls\\s*1\\.[23]",
+        "appendix\\s+a\\b|reportable\\s+cyber"
+      ]
+    },
+    {
+      "id": "ps_rf_bank_framing",
+      "label": "Bank / non-CU framing or wrong regulator",
+      "suggestion": "The document uses bank-only framing or cites a non-NCUA authority (Bank Protection Act 12 CFR 21/208/326, OCC, FDIC, OTS, Federal Reserve, or 'customer'/'depositor'/'checking account'). For a credit union the governing physical-security authority is NCUA 12 CFR 748.0, and the program should use credit-union terminology ('member', 'share account', 'board of directors', 'supervisory committee'). Re-frame to the NCUA/CU context.",
+      "weight": 1,
+      "keywords_any": [
+        "bank protection act",
+        "12 cfr 21",
+        "12 cfr 208",
+        "12 cfr 326",
+        "occ",
+        "fdic",
+        "office of thrift supervision",
+        "office of the comptroller",
+        "federal reserve",
+        "depositor",
+        "checking account",
+        "the bank's security officer"
+      ],
+      "regex_any": [
+        "bank\\s+protection\\s+act",
+        "12\\s*cfr\\s*(21|208|326)\\b",
+        "\\b(occ|fdic|ots)\\b",
+        "the\\s+bank'?s\\b"
+      ]
+    },
+    {
+      "id": "ps_rf_no_security_officer",
+      "label": "Security officer explicitly not designated / vacant",
+      "suggestion": "The document states no security officer is designated or that the role is vacant. NCUA examiner expectations (Examiner's Guide / Letters to Credit Unions) call for designation of an accountable security officer responsible for the program implementing 12 CFR 748.0; designate a specific officer and document the appointment.",
+      "weight": 2,
+      "keywords_any": [
+        "no security officer",
+        "security officer is vacant",
+        "security officer position is unfilled",
+        "no designated security officer",
+        "security officer not assigned",
+        "to be determined",
+        "security officer: tbd",
+        "security officer: vacant"
+      ],
+      "regex_any": [
+        "no\\s+(designated\\s+)?security\\s+officer",
+        "security\\s+officer\\s*[:\\-]?\\s*(vacant|tbd|unfilled|none)"
+      ]
+    },
+    {
+      "id": "ps_rf_stale_review_or_report",
+      "label": "Stale / past-due program review or board report",
+      "suggestion": "The last review or last annual board report appears older than one year (as of 2026 this includes 2024 and earlier). Re-present the program to the board, complete the annual security report, and update the date; an overdue review/report undercuts the at-least-annual report-to-the-board standard (12 CFR part 748, Appendix A, Section III.F) and examiner review expectations.",
+      "weight": 2,
+      "keywords_any": [
+        "last reviewed: 2021",
+        "last reviewed: 2022",
+        "last reviewed: 2023",
+        "last reviewed: 2024",
+        "reviewed: 2023",
+        "reviewed: 2024",
+        "report to the board: 2023",
+        "annual report: 2024",
+        "revised: 2023",
+        "revised: 2024"
+      ],
+      "regex_any": [
+        "(last\\s+review\\w*|revis\\w+|report\\w*\\s+to\\s+the\\s+board)\\s*[:\\-]?\\s*([a-z]+\\s+\\d{1,2},?\\s+)?20(1\\d|2[0-4])",
+        "(last\\s+review\\w*|revis\\w+)\\s*[:\\-]?\\s*\\d{1,2}[/-]\\d{1,2}[/-]\\s*20(1\\d|2[0-4])"
+      ]
+    },
+    {
+      "id": "ps_rf_review_longer_than_annual",
+      "label": "Program review cadence longer than annual",
+      "suggestion": "The stated review cadence for the security program is longer than annual (e.g., every two/three years or biennial). Tighten it to at least annually, consistent with examiner expectations and the at-least-annual report-to-the-board standard (12 CFR part 748, Appendix A, Section III.F).",
+      "weight": 1,
+      "keywords_any": [
+        "reviewed every two years",
+        "reviewed every three years",
+        "biennial review",
+        "reviewed every 24 months",
+        "reviewed every 36 months",
+        "review every other year",
+        "reviewed biannually as needed",
+        "no set review schedule"
+      ],
+      "regex_any": [
+        "review\\w*\\s+(every\\s+)?(two|three|2|3|24|36)\\s*(year|month)",
+        "(biennial|triennial|every\\s+other\\s+year)\\s+review"
+      ]
+    },
+    {
+      "id": "ps_rf_wrong_catastrophic_or_cyber_timeline",
+      "label": "Wrong NCUA reporting timeline (catastrophic act / cyber incident)",
+      "suggestion": "The document states an incorrect NCUA reporting deadline. Under 12 CFR 748.1(b) a catastrophic act must be reported to the NCUA regional director within 5 business days, and under 12 CFR 748.1(c) a reportable cyber incident must be reported as soon as possible but no later than 72 hours. Correct any stated figure (e.g., 24/48 hours or 10/30 days for a catastrophic act, or 24/48 hours / 5 days for a cyber incident) to the right value.",
+      "weight": 2,
+      "keywords_any": [
+        "catastrophic act within 24 hours",
+        "catastrophic act within 48 hours",
+        "catastrophic act within 10 days",
+        "catastrophic act within 30 days",
+        "cyber incident within 24 hours",
+        "cyber incident within 48 hours",
+        "report within 10 business days",
+        "report within 30 days"
+      ],
+      "regex_any": [
+        "catastrophic\\s+act[^.]{0,40}\\b(24|48)\\s*hours?\\b",
+        "catastrophic\\s+act[^.]{0,40}\\b(10|30)\\s*(business\\s+)?days?\\b",
+        "cyber\\s+incident[^.]{0,40}\\b(24|48)\\s*hours?\\b",
+        "cyber\\s+incident[^.]{0,40}\\b5\\s*(business\\s+)?days?\\b"
+      ]
+    }
+  ],
+  "scoring_notes": "Physical Security Program area under 12 CFR 748.0 - the robbery/burglary/larceny physical-protection policy every federally insured credit union must maintain. CORRECTIONS made during audit: (1) The draft's citation lettering was partly fabricated. 12 CFR 748.0 has subsection (a) (90-day written program), (b) with five numbered subparagraphs (b)(1)-(b)(5), and (c) (proper disposal of consumer information per Part 717). It does NOT codify a 'security officer' role and has NO '(c)(2) annual report to the board.' Program objectives were re-cited to the correct subparagraphs: robbery/burglary/larceny/embezzlement = (b)(1), assist-in-identification = (b)(4), prevent destruction of vital records = (b)(5) (vital records defined in 12 CFR part 749). (2) The security-officer element was re-grounded in the NCUA Examiner's Guide / Letters to Credit Unions (supervisory expectation), not the nonexistent 748.0(c). (3) The annual-board-report element was re-cited to 12 CFR part 748, Appendix A, Section III.F (the actual 'Report to the Board, at least annually' source), not 748.0(c)(2). (4) The law-enforcement/SAR element was corrected: under 12 CFR 748.1(d) a robbery or burglary reported to appropriate law enforcement need NOT separately be SAR-filed, and a catastrophic-act notice to NCUA is due within 5 business days under 748.1(b) - the element no longer implies every robbery requires a SAR. (5) A new red flag (ps_rf_wrong_catastrophic_or_cyber_timeline) catches wrong NCUA reporting deadlines (correct: catastrophic act 5 business days per 748.1(b); reportable cyber incident 72 hours per 748.1(c)) - it fires only on WRONG values, never the correct ones. doc_match is tuned with physical-specific content terms (robbery, burglary, opening and closing, alarm, surveillance camera, vault, teller cash limit, robbery response, report to the board) and min_content_hits=4 so a cyber/InfoSec document does not falsely classify as the physical security program, while a genuine physical program matches on either a filename hit or four content hits. Score each required element as covered only when at least min_any_hits keyword/regex matches fire, then compute a weighted completeness percentage (3=critical/legally required, 2=important, 1=supporting). A compliant program should hit all weight-3 elements: written board-adopted program (748.0(a)), program objectives covering robbery/burglary/larceny/embezzlement and identification (748.0(b)(1),(b)(4)), designated security officer (Examiner's Guide), alarm systems (748.0(b)(1)), robbery-response procedures (748.0(b)(1),(b)(4)), and the at-least-annual report to the board (Part 748 App. A, Sec. III.F). Weight-2 elements (opening/closing, surveillance cameras, vault/protective devices, teller cash limits, employee training, periodic device testing, annual review) are important operational controls; the single weight-1 element (law-enforcement/SAR/catastrophic-act reporting) is supporting and should not by itself sink an otherwise compliant policy. Detection keyword lists are deliberately broad with realistic CU-worded synonyms (and regex stem/spacing variants) so a genuinely compliant policy is not falsely marked missing, but every phrase is kept discriminating for its element - no bare generic words ('policy','member','procedure','credit union') that would match any document. Red flags only penalize when the offending content is PRESENT and never satisfy a required element: a cyber/InfoSec document masquerading as the physical program, bank/OCC/FDIC framing or wrong CFR part (the Bank Protection Act 12 CFR 21/208/326 applies to banks, NOT credit unions - the CU authority is NCUA Part 748), an explicitly vacant security officer, a stale/past-due review or annual board report, a review cadence longer than annual, and a wrong NCUA catastrophic-act/cyber reporting deadline. Stale-year ranges are anchored to the 2026 review cycle and should be advanced as the current year advances. Citations are kept to stable, verified references (12 CFR 748.0(a), 748.0(b)(1)-(b)(5), 748.1(b)/(d), Part 749 for vital records, Part 748 Appendix A Sec. III.F, and the NCUA Examiner's Guide / Letters to Credit Unions) rather than invented sub-section titles; all terminology is credit-union/NCUA framed ('member','board of directors','supervisory committee','share account'), not bank framing."
+}

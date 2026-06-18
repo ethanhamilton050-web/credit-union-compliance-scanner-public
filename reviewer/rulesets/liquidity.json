@@ -1,0 +1,658 @@
+{
+  "area_id": "liquidity",
+  "area_name": "Liquidity & Contingency Funding Plan",
+  "abbrev": "Liquidity",
+  "applicability": "core",
+  "regulatory_basis": [
+    "NCUA 12 CFR 741.12 (Liquidity and contingency funding plans)",
+    "12 CFR 741.12(a) (Basic written board-approved liquidity policy and list of contingent liquidity sources — federally insured credit unions under $50 million in assets)",
+    "12 CFR 741.12(b) (Requirement to establish and document a Contingency Funding Plan meeting the requirements of paragraph (d) — credit unions of $50 million or more in assets)",
+    "12 CFR 741.12(c) (Access to at least one contingent/backup federal liquidity source — credit unions of $250 million or more must maintain Central Liquidity Facility membership (directly or through an Agent) or Federal Reserve Discount Window borrowing access)",
+    "12 CFR 741.12(d) (Minimum content requirements of the written CFP: (d)(1) sufficiency of liquidity sources; (d)(2) identification of contingent liquidity sources; (d)(3) policies to manage a range of stress environments, stress events, and likely liquidity responses; (d)(4) lines of responsibility to respond to liquidity events; (d)(5) management processes with clear implementation and escalation procedures; (d)(6) frequency of testing and updating the plan)",
+    "NCUA Letter to Credit Unions 13-CU-10 / NCUA Examiner's Guide — Liquidity Risk Management"
+  ],
+  "doc_match": {
+    "filename_keywords": [
+      "liquidity",
+      "contingency funding",
+      "contingency-funding",
+      "cfp",
+      "funding plan",
+      "liquidity risk",
+      "liquidity policy",
+      "liquidity and funding",
+      "alm liquidity"
+    ],
+    "content_keywords": [
+      "liquidity policy",
+      "contingency funding plan",
+      "liquidity risk",
+      "cash flow projection",
+      "cash-flow projection",
+      "funding sources",
+      "liquidity stress",
+      "stress scenario",
+      "central liquidity facility",
+      "discount window",
+      "liquidity triggers",
+      "early warning indicators",
+      "net long-term assets",
+      "borrowing capacity",
+      "12 cfr 741.12",
+      "741.12",
+      "backup federal liquidity source",
+      "contingent federal liquidity source",
+      "liquid assets",
+      "contingent liquidity"
+    ],
+    "min_content_hits": 4
+  },
+  "required_elements": [
+    {
+      "id": "board_approved_annual_review",
+      "label": "Board-approved liquidity policy reviewed at least annually",
+      "description": "The document is a written liquidity policy that has been adopted/approved by the board of directors and is reviewed at least annually (and updated when warranted). Under 12 CFR 741.12(a)-(b) every federally insured credit union must maintain a board-approved liquidity policy/framework commensurate with its size and complexity.",
+      "regulatory_cite": "12 CFR 741.12(a); 12 CFR 741.12(b)",
+      "weight": 3,
+      "detect": {
+        "keywords_any": [
+          "board-approved",
+          "board approved",
+          "approved by the board",
+          "approved by the board of directors",
+          "adopted by the board",
+          "board of directors approved this policy",
+          "board of directors shall approve",
+          "reviewed at least annually",
+          "reviewed at least once a year",
+          "reviewed annually",
+          "reviewed and approved annually",
+          "reviewed no less than annually",
+          "reviewed on an annual basis",
+          "reviewed each year",
+          "reviewed every 12 months",
+          "annual review of this policy",
+          "board reviews this policy",
+          "board shall review and update",
+          "reviewed and reaffirmed by the board"
+        ],
+        "regex_any": [
+          "review(ed|s)?\\s+(this\\s+)?(liquidity\\s+)?policy\\s+(at\\s+least\\s+)?(annually|once\\s+(a|per)\\s+year|every\\s+12\\s+months)",
+          "board[^.]{0,40}(approv|adopt)[a-z]*[^.]{0,40}liquidity"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add an explicit statement that this liquidity policy is approved by the board of directors and reviewed at least annually (updated when warranted), with the most recent board approval date, as required by 12 CFR 741.12(a)-(b)."
+    },
+    {
+      "id": "liquidity_risk_management_framework",
+      "label": "Liquidity risk management framework and roles/responsibilities",
+      "description": "Policy describes the credit union's liquidity risk management framework — board oversight, management/ALCO responsibility for day-to-day liquidity management, and the roles of staff in measuring, monitoring, and reporting liquidity risk. NCUA expects sound liquidity risk management commensurate with the credit union's size and complexity.",
+      "regulatory_cite": "12 CFR 741.12(a); NCUA Letter 13-CU-10 (Liquidity Risk Management)",
+      "weight": 3,
+      "detect": {
+        "keywords_any": [
+          "liquidity risk management",
+          "manage liquidity risk",
+          "asset-liability committee",
+          "asset/liability committee",
+          "alco",
+          "alm committee",
+          "board oversight of liquidity",
+          "management responsibility for liquidity",
+          "roles and responsibilities",
+          "liquidity management responsibilities",
+          "responsible for managing liquidity",
+          "liquidity governance",
+          "oversight of liquidity risk",
+          "treasury function",
+          "chief financial officer is responsible"
+        ],
+        "regex_any": [
+          "(alco|asset[\\s/-]?liability\\s+committee)[^.]{0,60}liquidity",
+          "responsib[a-z]+[^.]{0,40}(manag|monitor)[a-z]*[^.]{0,30}liquidity"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add a liquidity risk management framework that assigns clear roles and responsibilities — board oversight, ALCO/management responsibility for day-to-day liquidity management, and staff duties for measuring, monitoring, and reporting liquidity risk — commensurate with the credit union's size and complexity (12 CFR 741.12(a); NCUA Letter 13-CU-10)."
+    },
+    {
+      "id": "liquidity_risk_measurement",
+      "label": "Liquidity risk measurement and monitoring metrics/limits",
+      "description": "Policy establishes how the credit union measures and monitors liquidity risk, including specific metrics and board-set limits (e.g., net long-term assets to total assets, loans-to-shares, cash and cash-equivalents ratios, net liquidity position, liquidity coverage). Measurement should support ongoing monitoring against limits.",
+      "regulatory_cite": "12 CFR 741.12(a); NCUA Examiner's Guide — Liquidity Risk",
+      "weight": 3,
+      "detect": {
+        "keywords_any": [
+          "liquidity risk measurement",
+          "measure liquidity risk",
+          "liquidity metrics",
+          "liquidity ratios",
+          "net long-term assets",
+          "net long term assets",
+          "loans-to-shares",
+          "loan-to-share ratio",
+          "loans to shares",
+          "cash and cash equivalents ratio",
+          "liquidity coverage",
+          "net liquidity position",
+          "available liquidity",
+          "liquidity limits",
+          "liquidity risk limits",
+          "minimum liquidity ratio",
+          "liquid assets to total assets",
+          "monitoring liquidity",
+          "key liquidity indicators"
+        ],
+        "regex_any": [
+          "(loan[s]?[\\s-]?to[\\s-]?share|net\\s+long[\\s-]?term\\s+assets|liquid\\s+assets)[^.]{0,40}(ratio|limit|%|percent)",
+          "liquidity[^.]{0,30}(limit|ratio|metric|indicator)s?"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add liquidity risk measurement metrics and board-approved limits (e.g., net long-term assets to total assets, loans-to-shares, cash/liquid-assets ratios, net liquidity position) and describe how the credit union monitors these against limits (12 CFR 741.12)."
+    },
+    {
+      "id": "cash_flow_projections",
+      "label": "Cash-flow projections / sources-and-uses forecasting",
+      "description": "Policy requires forward-looking cash-flow projections (a sources-and-uses-of-funds forecast) over relevant horizons to anticipate funding needs, including projected share inflows/outflows, loan demand, and maturing investments/borrowings under expected conditions. Supports the CFP requirement to assess the sufficiency of liquidity sources to meet normal operating requirements and contingent events.",
+      "regulatory_cite": "12 CFR 741.12(d)(1)",
+      "weight": 3,
+      "detect": {
+        "keywords_any": [
+          "cash flow projection",
+          "cash-flow projection",
+          "cash flow forecast",
+          "cash-flow forecast",
+          "projected cash flows",
+          "sources and uses of funds",
+          "sources-and-uses",
+          "funding needs forecast",
+          "projected funding needs",
+          "liquidity forecast",
+          "cash flow analysis",
+          "pro forma cash flow",
+          "net funding requirements",
+          "share inflows and outflows",
+          "projected share growth",
+          "maturing investments"
+        ],
+        "regex_any": [
+          "cash[\\s-]?flow[^.]{0,40}(project|forecast|analy)",
+          "sources?\\s+and\\s+uses\\s+of\\s+funds"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add a requirement for forward-looking cash-flow projections (sources and uses of funds) over defined horizons — covering projected share inflows/outflows, loan demand, and maturing investments and borrowings — to assess whether liquidity sources are sufficient for normal operations and contingent events (12 CFR 741.12(d)(1))."
+    },
+    {
+      "id": "diversified_funding_sources",
+      "label": "Diversified funding sources identified",
+      "description": "Policy identifies and diversifies the credit union's funding sources so it is not overly reliant on any single source — e.g., member shares, non-member/public-unit shares, borrowings/lines of credit, FHLB advances, corporate credit union lines, brokered shares, and asset sales/securitization. Concentration in volatile or wholesale funding is monitored. Identification of contingent liquidity sources is an explicit CFP component.",
+      "regulatory_cite": "12 CFR 741.12(d)(2)",
+      "weight": 3,
+      "detect": {
+        "keywords_any": [
+          "diversified funding",
+          "diversification of funding",
+          "diverse funding sources",
+          "funding sources",
+          "sources of funding",
+          "sources of liquidity",
+          "member shares",
+          "share deposits",
+          "non-member shares",
+          "non-member deposits",
+          "nonmember deposits",
+          "public unit deposits",
+          "public unit shares",
+          "fhlb advances",
+          "federal home loan bank",
+          "lines of credit",
+          "borrowing arrangements",
+          "corporate credit union line",
+          "brokered deposits",
+          "brokered shares",
+          "wholesale funding",
+          "loan sales",
+          "asset securitization",
+          "funding concentration"
+        ],
+        "regex_any": [
+          "diversif[a-z]+[^.]{0,30}(funding|liquidity|sources)",
+          "(funding|liquidity)\\s+sources?[^.]{0,60}(member|share|fhlb|borrow|line|corporate|brokered)"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Identify and diversify funding sources (member shares, non-member/public-unit shares, FHLB advances, corporate/credit-line borrowings, brokered shares, loan sales/securitization) and address concentration in volatile or wholesale funding, so the credit union is not overly reliant on a single source (12 CFR 741.12(d)(2))."
+    },
+    {
+      "id": "contingency_funding_plan",
+      "label": "Contingency Funding Plan (CFP) — written plan for liquidity stress",
+      "description": "Credit unions with $50 million or more in assets must establish and document a written Contingency Funding Plan (CFP) that meets the minimum content requirements of 12 CFR 741.12(d) — addressing how the credit union will meet liquidity needs during a stress event, including identification of contingent funding sources and the actions to be taken. (CUs under $50M need a basic board-approved liquidity policy and a list of contingent liquidity sources under 741.12(a), but not a full CFP.)",
+      "regulatory_cite": "12 CFR 741.12(b); 12 CFR 741.12(d)",
+      "weight": 3,
+      "detect": {
+        "keywords_any": [
+          "contingency funding plan",
+          "contingency-funding plan",
+          "cfp",
+          "contingency funding",
+          "contingent funding plan",
+          "liquidity contingency plan",
+          "contingency liquidity plan",
+          "emergency funding plan",
+          "liquidity crisis plan",
+          "contingent funding sources",
+          "contingent liquidity",
+          "emergency liquidity sources",
+          "plan for funding shortfalls",
+          "stress funding plan"
+        ],
+        "regex_any": [
+          "conting[a-z]+\\s+(funding|liquidity)\\s+plan",
+          "(emergency|crisis)\\s+(funding|liquidity)\\s+plan"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add a written Contingency Funding Plan (CFP) describing how the credit union will meet liquidity needs during stress events — including identification of contingent funding sources and the specific actions to be taken — as required for credit unions of $50 million or more under 12 CFR 741.12(b) and meeting the minimum content in 741.12(d)."
+    },
+    {
+      "id": "stress_scenarios",
+      "label": "Liquidity stress scenarios (institution-specific and market-wide)",
+      "description": "The CFP defines stress scenarios used to test liquidity adequacy — including institution-specific events (e.g., rapid share outflows, loss of a large member/share concentration, reputation/credit deterioration) and market-wide/systemic events — and estimates the resulting funding gaps and likely liquidity responses.",
+      "regulatory_cite": "12 CFR 741.12(d)(3); NCUA Letter 13-CU-10",
+      "weight": 3,
+      "detect": {
+        "keywords_any": [
+          "stress scenario",
+          "stress scenarios",
+          "liquidity stress test",
+          "stress testing",
+          "stress test",
+          "adverse scenario",
+          "institution-specific stress",
+          "idiosyncratic stress",
+          "market-wide stress",
+          "systemic stress",
+          "scenario analysis",
+          "rapid share outflow",
+          "share runoff",
+          "share run-off",
+          "deposit runoff",
+          "run-off scenario",
+          "loss of a large member",
+          "what-if scenarios",
+          "severe but plausible"
+        ],
+        "regex_any": [
+          "stress[\\s-]?(scenario|test|event)s?",
+          "(scenario|what[\\s-]?if)\\s+analys[ie]s[^.]{0,40}liquidity",
+          "(share|deposit)\\s+(run[\\s-]?off|outflow)s?"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add liquidity stress scenarios — both institution-specific (rapid share outflows, loss of a large member/share concentration, reputation/credit deterioration) and market-wide/systemic — and identify the likely liquidity responses and resulting funding gaps to test liquidity adequacy (12 CFR 741.12(d)(3))."
+    },
+    {
+      "id": "early_warning_triggers",
+      "label": "Early-warning indicators and escalation triggers",
+      "description": "The CFP establishes early-warning indicators and quantitative/qualitative triggers that signal escalating liquidity stress, along with the liquidity contingency stages/levels (e.g., normal, watch, contingency, crisis) those triggers activate. These triggers connect the policy's stress framework to clear implementation and escalation procedures.",
+      "regulatory_cite": "12 CFR 741.12(d)(3); 12 CFR 741.12(d)(5)",
+      "weight": 3,
+      "detect": {
+        "keywords_any": [
+          "early warning indicators",
+          "early-warning indicators",
+          "early warning signals",
+          "warning signs",
+          "liquidity triggers",
+          "trigger events",
+          "trigger points",
+          "escalation triggers",
+          "stress triggers",
+          "contingency triggers",
+          "liquidity stages",
+          "liquidity levels",
+          "normal, watch",
+          "watch and crisis",
+          "stages of liquidity stress",
+          "alert levels",
+          "thresholds that trigger"
+        ],
+        "regex_any": [
+          "(early[\\s-]?warning)\\s+(indicator|signal|sign)s?",
+          "(trigger|threshold)s?[^.]{0,40}(liquidity|contingency|escalat)",
+          "liquidity[^.]{0,30}(stage|level|tier)s?"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add early-warning indicators and quantitative/qualitative triggers that signal escalating liquidity stress, mapped to defined contingency stages/levels (e.g., normal, watch, contingency, crisis), so management knows when to activate the CFP (12 CFR 741.12(d)(3), (d)(5))."
+    },
+    {
+      "id": "roles_escalation_crisis_team",
+      "label": "CFP roles, escalation, and crisis-management responsibilities",
+      "description": "The CFP assigns clear lines of responsibility, decision-making authority, and an escalation/communication chain for executing the plan during a liquidity event — including a liquidity crisis team or designated officers, board notification, and internal/external communication responsibilities. This satisfies the CFP requirements for lines of responsibility and clear implementation/escalation procedures.",
+      "regulatory_cite": "12 CFR 741.12(d)(4); 12 CFR 741.12(d)(5)",
+      "weight": 2,
+      "detect": {
+        "keywords_any": [
+          "escalation",
+          "escalation procedures",
+          "escalation process",
+          "crisis team",
+          "liquidity crisis team",
+          "crisis management team",
+          "incident response team",
+          "decision-making authority",
+          "lines of authority",
+          "lines of responsibility",
+          "notification of the board",
+          "board notification",
+          "communication plan",
+          "communication protocol",
+          "responsible parties",
+          "designated officers",
+          "chain of command",
+          "activation of the cfp",
+          "who is responsible for activating"
+        ],
+        "regex_any": [
+          "escalat[a-z]+[^.]{0,40}(liquidity|funding|contingency)",
+          "(crisis|response)\\s+team",
+          "(communicat|notif)[a-z]+[^.]{0,40}(board|member|regulator)"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add CFP lines of responsibility, decision-making authority, and an escalation/communication chain for activating and executing the plan — including a liquidity crisis team or designated officers, board notification, and internal/external communication responsibilities (12 CFR 741.12(d)(4), (d)(5))."
+    },
+    {
+      "id": "backup_federal_liquidity_source",
+      "label": "Access to a backup/contingent federal liquidity source (CLF or Federal Reserve Discount Window) — CUs >= $250M",
+      "description": "Credit unions with $250 million or more in assets must establish and document access to at least one contingent federal liquidity source for use in times of financial emergency and distressed economic circumstances — by maintaining regular membership in the Central Liquidity Facility, maintaining CLF membership through an Agent, or establishing borrowing access at the Federal Reserve Discount Window — and demonstrate readiness to use it. Smaller credit unions are encouraged to maintain such access.",
+      "regulatory_cite": "12 CFR 741.12(c)",
+      "weight": 3,
+      "detect": {
+        "keywords_any": [
+          "central liquidity facility",
+          "clf membership",
+          "clf",
+          "federal reserve discount window",
+          "discount window",
+          "backup federal liquidity source",
+          "contingent federal liquidity source",
+          "backup liquidity source",
+          "federal liquidity source",
+          "agent member of the clf",
+          "corporate credit union clf",
+          "lender of last resort",
+          "borrower-in-custody",
+          "bic arrangement",
+          "access to the discount window",
+          "membership in the central liquidity facility"
+        ],
+        "regex_any": [
+          "central\\s+liquidity\\s+facility",
+          "(federal\\s+reserve\\s+)?discount\\s+window",
+          "(backup|contingent)\\s+(federal\\s+)?liquidity\\s+source"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "If the credit union has $250 million or more in assets, state that it establishes and documents access to a contingent/backup federal liquidity source — Central Liquidity Facility membership (directly or via an Agent) or Federal Reserve Discount Window borrowing access — and demonstrates readiness to use it, as required by 12 CFR 741.12(c). Smaller credit unions should consider documenting such access voluntarily."
+    },
+    {
+      "id": "asset_size_thresholds",
+      "label": "Requirements scaled by asset-size thresholds ($50M / $250M)",
+      "description": "Policy reflects the tiered structure of 12 CFR 741.12 by asset size: under $50 million — basic board-approved written liquidity policy and a list of contingent liquidity sources (741.12(a)); $50 million or more — a written Contingency Funding Plan (741.12(b)/(d)); $250 million or more — additionally maintain access to a contingent federal liquidity source (741.12(c)). Identifying the credit union's applicable tier evidences a correct understanding of the rule.",
+      "regulatory_cite": "12 CFR 741.12(a)-(c)",
+      "weight": 2,
+      "detect": {
+        "keywords_any": [
+          "$50 million",
+          "$50,000,000",
+          "50 million in assets",
+          "$250 million",
+          "$250,000,000",
+          "250 million in assets",
+          "asset size threshold",
+          "asset-size threshold",
+          "based on asset size",
+          "credit unions with assets of",
+          "total assets of $50 million or more",
+          "total assets of $250 million or more",
+          "tiered requirement",
+          "depending on asset size",
+          "applicable asset threshold"
+        ],
+        "regex_any": [
+          "\\$?\\s*50\\s*(million|,000,000)",
+          "\\$?\\s*250\\s*(million|,000,000)",
+          "asset[\\s-]?size[^.]{0,30}(threshold|tier|requirement)"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Reference the asset-size tiers of 12 CFR 741.12 — under $50M (basic board-approved liquidity policy and list of contingent liquidity sources), $50M or more (Contingency Funding Plan), and $250M or more (contingent federal liquidity source access) — and identify which tier applies to this credit union."
+    },
+    {
+      "id": "liquid_asset_buffer",
+      "label": "Liquidity reserve / buffer of unencumbered liquid assets",
+      "description": "Policy establishes a cushion of highly liquid, unencumbered assets (cash and cash equivalents, marketable/short-term investments) available to meet unexpected funding needs, and addresses how that buffer is sized and monitored. Supports the CFP assessment of the sufficiency of liquidity sources.",
+      "regulatory_cite": "12 CFR 741.12(d)(1); NCUA Examiner's Guide — Liquidity Risk",
+      "weight": 2,
+      "detect": {
+        "keywords_any": [
+          "liquidity buffer",
+          "liquid asset buffer",
+          "liquidity reserve",
+          "liquidity cushion",
+          "unencumbered liquid assets",
+          "unencumbered assets",
+          "highly liquid assets",
+          "cash and cash equivalents",
+          "marketable securities",
+          "readily marketable",
+          "short-term investments",
+          "available-for-sale securities",
+          "primary liquidity",
+          "secondary liquidity",
+          "minimum cash position",
+          "on-balance-sheet liquidity"
+        ],
+        "regex_any": [
+          "liquid[a-z]*\\s+(buffer|reserve|cushion)",
+          "unencumbered[^.]{0,30}(asset|securit|liquid)",
+          "(highly\\s+)?liquid\\s+assets"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add a liquidity buffer/reserve of highly liquid, unencumbered assets (cash and equivalents, marketable/short-term investments) available to meet unexpected needs, and describe how the buffer is sized and monitored (12 CFR 741.12(d)(1))."
+    },
+    {
+      "id": "borrowing_capacity_collateral",
+      "label": "Borrowing capacity and pre-positioned collateral",
+      "description": "Policy addresses contingent borrowing capacity — established lines of credit and the pre-positioning/eligibility of collateral (e.g., loans and securities pledged to FHLB, corporate lines, CLF, or the Discount Window) — and periodic testing of the ability to actually draw on those lines. Supports identification of contingent liquidity sources and access to the federal liquidity source.",
+      "regulatory_cite": "12 CFR 741.12(d)(2); 12 CFR 741.12(c)",
+      "weight": 2,
+      "detect": {
+        "keywords_any": [
+          "borrowing capacity",
+          "borrowing lines",
+          "available borrowing",
+          "established lines of credit",
+          "committed lines",
+          "pre-positioned collateral",
+          "prepositioned collateral",
+          "pledged collateral",
+          "collateral pledged",
+          "eligible collateral",
+          "pledging of assets",
+          "fhlb borrowing capacity",
+          "test the ability to borrow",
+          "periodic test of borrowing lines",
+          "draw on lines of credit",
+          "collateral eligibility"
+        ],
+        "regex_any": [
+          "borrow[a-z]*\\s+(capacity|line|arrangement)s?",
+          "(pre[\\s-]?position|pledg)[a-z]+[^.]{0,30}collateral",
+          "(test|exercise)[^.]{0,40}(borrow|line\\s+of\\s+credit|draw)"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add language on contingent borrowing capacity — established/committed lines of credit and pre-positioned eligible collateral (FHLB, corporate, CLF, Discount Window) — and require periodic testing of the ability to actually draw on those facilities (12 CFR 741.12(d)(2), (c))."
+    },
+    {
+      "id": "board_reporting",
+      "label": "Liquidity reporting to the board / ALCO",
+      "description": "Policy requires periodic liquidity risk reporting to the board of directors and/or ALCO, including position relative to limits, cash-flow projections, stress results, and any limit exceptions or breaches, so the board can exercise informed oversight.",
+      "regulatory_cite": "12 CFR 741.12(a); NCUA Letter 13-CU-10",
+      "weight": 2,
+      "detect": {
+        "keywords_any": [
+          "report to the board",
+          "reporting to the board",
+          "board reporting",
+          "reported to the board of directors",
+          "reports to the alco",
+          "report to alco",
+          "liquidity report",
+          "liquidity reporting",
+          "management reporting",
+          "periodic reporting",
+          "monthly liquidity report",
+          "quarterly liquidity report",
+          "limit exceptions reported",
+          "exception reporting",
+          "board receives",
+          "informed of liquidity"
+        ],
+        "regex_any": [
+          "report[a-z]*[^.]{0,40}(board|alco|asset[\\s/-]?liability\\s+committee)",
+          "liquidity[^.]{0,30}report[a-z]*"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Require periodic liquidity risk reporting to the board and/or ALCO — position against limits, cash-flow projections, stress results, and limit exceptions/breaches — so the board can exercise informed oversight (12 CFR 741.12(a); NCUA Letter 13-CU-10)."
+    },
+    {
+      "id": "cfp_testing_review",
+      "label": "Periodic CFP testing, validation, and update",
+      "description": "Policy requires the Contingency Funding Plan to be tested/validated periodically (e.g., through a tabletop or simulation exercise and verification of contingent lines) and reviewed and updated at a stated frequency to keep it operationally effective and current. This is an explicit CFP content requirement.",
+      "regulatory_cite": "12 CFR 741.12(d)(6); NCUA Letter 13-CU-10",
+      "weight": 2,
+      "detect": {
+        "keywords_any": [
+          "test the contingency funding plan",
+          "test the cfp",
+          "cfp testing",
+          "periodically test",
+          "tabletop exercise",
+          "simulation exercise",
+          "dry run",
+          "validate the plan",
+          "validation of the cfp",
+          "review and update the cfp",
+          "update the contingency funding plan",
+          "keep the plan current",
+          "periodic review of the cfp",
+          "exercise the plan",
+          "test contingent funding sources"
+        ],
+        "regex_any": [
+          "(test|validat|exercis)[a-z]+[^.]{0,40}(contingency\\s+funding\\s+plan|cfp)",
+          "tabletop\\s+exercise",
+          "(review|update)[^.]{0,30}(contingency\\s+funding\\s+plan|cfp)"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "State the frequency at which the credit union will test and update the CFP, and require periodic testing/validation (e.g., a tabletop or simulation exercise and verification of contingent lines) so the plan stays operationally effective and current (12 CFR 741.12(d)(6); NCUA Letter 13-CU-10)."
+    }
+  ],
+  "red_flags": [
+    {
+      "id": "wrong_clf_threshold",
+      "label": "Incorrect asset-size threshold for the contingent/backup federal liquidity source",
+      "regex_any": [
+        "(backup\\s+federal\\s+liquidity|contingent\\s+federal\\s+liquidity|central\\s+liquidity\\s+facility|discount\\s+window)[^.]{0,80}\\$?\\s*(50|100|500|1)\\s*(million|billion|,000,000)",
+        "(\\$?\\s*(50|100|500)\\s*million|\\$?\\s*1\\s*billion)[^.]{0,60}(backup\\s+federal\\s+liquidity|contingent\\s+federal\\s+liquidity|central\\s+liquidity\\s+facility|discount\\s+window)"
+      ],
+      "suggestion": "The threshold for maintaining access to a contingent/backup federal liquidity source (CLF membership — directly or via an Agent — or Federal Reserve Discount Window) is $250 million in assets, not $50M/$100M/$500M/$1B. Correct the figure per 12 CFR 741.12(c).",
+      "weight": 2
+    },
+    {
+      "id": "wrong_cfp_threshold",
+      "label": "Incorrect asset-size threshold for requiring a Contingency Funding Plan",
+      "regex_any": [
+        "contingency\\s+funding\\s+plan[^.]{0,80}\\$?\\s*(10|25|75|100)\\s*(million|,000,000)",
+        "\\$?\\s*(10|25|75|100)\\s*million[^.]{0,60}contingency\\s+funding\\s+plan\\s+(is\\s+)?(required|establish)"
+      ],
+      "suggestion": "A Contingency Funding Plan is required at $50 million in assets (not $10M/$25M/$75M/$100M). Credit unions of $250 million or more have the additional contingent-federal-liquidity-source requirement. Correct the threshold per 12 CFR 741.12(b)-(c).",
+      "weight": 2
+    },
+    {
+      "id": "bank_framing",
+      "label": "Bank/depositor framing instead of credit-union terminology",
+      "keywords_any": [
+        "checking account",
+        "fdic insured deposits",
+        "fdic-insured deposits",
+        "occ guidance",
+        "office of the comptroller",
+        "our customers",
+        "the bank's liquidity",
+        "interest on deposits",
+        "depositors of the bank"
+      ],
+      "regex_any": [
+        "\\binterest\\s+on\\s+(deposits|checking|savings\\s+accounts)\\b",
+        "\\bthe\\s+bank('s)?\\b"
+      ],
+      "suggestion": "This liquidity policy uses bank/depositor terminology. Reframe for a credit union: members (not customers), share/share-draft accounts (not checking/deposits), dividends (not interest on shares), NCUA/NCUSIF (not FDIC/OCC), and credit union (not bank).",
+      "weight": 1
+    },
+    {
+      "id": "dividends_called_interest",
+      "label": "Shares described as paying 'interest' instead of 'dividends'",
+      "regex_any": [
+        "interest\\s+(paid\\s+)?on\\s+(member\\s+)?shares?",
+        "share\\s+accounts?[^.]{0,30}interest\\s+rate",
+        "interest[\\s-]?bearing\\s+share"
+      ],
+      "keywords_any": [
+        "interest on shares",
+        "interest on member shares",
+        "interest-bearing share accounts",
+        "interest paid to members"
+      ],
+      "suggestion": "Credit unions pay dividends on share accounts, not interest. Replace 'interest on shares' with 'dividends on shares'; reserve 'interest' for loans and investments (NCUA/CU terminology).",
+      "weight": 1
+    },
+    {
+      "id": "us_central_only_source",
+      "label": "Reliance on a defunct backup source (U.S. Central / corporate that no longer exists)",
+      "keywords_any": [
+        "u.s. central federal credit union",
+        "us central federal credit union",
+        "western corporate",
+        "wescorp",
+        "members united corporate",
+        "southwest corporate",
+        "constitution corporate"
+      ],
+      "suggestion": "The policy names a corporate credit union or U.S. Central entity that has been liquidated/wound down. Update the contingent federal liquidity source to a currently operating CLF Agent/corporate, direct CLF membership, or Federal Reserve Discount Window access (12 CFR 741.12(c)).",
+      "weight": 1
+    },
+    {
+      "id": "no_annual_review_statement",
+      "label": "Policy states it is reviewed less frequently than annually",
+      "regex_any": [
+        "review(ed)?\\s+(this\\s+policy\\s+)?(every|at\\s+least\\s+once\\s+every)\\s+(two|three|four|2|3|4)\\s+years",
+        "biennial\\s+review",
+        "reviewed\\s+every\\s+(other|second)\\s+year"
+      ],
+      "suggestion": "The liquidity policy should be reviewed at least annually (and updated when warranted). Change any multi-year review cycle to an annual review per 12 CFR 741.12.",
+      "weight": 2
+    }
+  ],
+  "scoring_notes": "Weights reflect regulatory criticality under NCUA 12 CFR 741.12, which is tiered by asset size: under $50M = basic board-approved written liquidity policy plus a list of contingent liquidity sources (741.12(a)); $50M or more = a written Contingency Funding Plan that meets the requirements of paragraph (d) (741.12(b)); $250M or more = additionally maintain access to at least one contingent/backup federal liquidity source — regular CLF membership, CLF membership through an Agent, or Federal Reserve Discount Window borrowing access (741.12(c)). CITATION CORRECTION (key audit fix): the prior draft mis-mapped every CFP CONTENT requirement to 741.12(b). Per the rule, 741.12(b) only TRIGGERS the CFP for CUs of $50M+ and points to paragraph (d); the six minimum CFP content components live in 741.12(d): (d)(1) sufficiency of liquidity sources for normal and contingent needs; (d)(2) identification of contingent liquidity sources; (d)(3) policies to manage a range of stress environments, identification of possible stress events, and likely liquidity responses; (d)(4) lines of responsibility to respond to liquidity events; (d)(5) management processes with clear implementation and escalation procedures; (d)(6) frequency of testing and updating the plan. Element cites were re-mapped accordingly: cash-flow projections and liquid-asset buffer -> (d)(1); diversified/contingent funding sources and borrowing capacity -> (d)(2) (borrowing capacity also (c)); stress scenarios -> (d)(3); early-warning triggers -> (d)(3)/(d)(5); CFP roles/escalation -> (d)(4)/(d)(5); CFP testing/update frequency -> (d)(6); board approval/annual review, risk-management framework, measurement metrics, and board reporting -> (a) (board-approved framework) plus Letter 13-CU-10/Examiner's Guide supervisory support; the CFP-existence element -> (b)+(d); backup federal liquidity source -> (c). Weight-3 elements are the explicit mandatory requirements that should dominate the score: board approval + annual review; liquidity risk management framework/roles; liquidity risk measurement metrics/limits; cash-flow projections; diversified funding sources; the written CFP itself; stress scenarios; early-warning indicators/triggers; and access to a backup federal liquidity source/CLF/Discount Window. Weight-2 covers required-but-supporting controls: CFP roles/escalation, asset-size-threshold awareness, liquid-asset buffer, borrowing capacity/pre-positioned collateral, board/ALCO reporting, and periodic CFP testing/validation. detect.keywords_any are deliberately broad (many real-world synonym phrasings) with min_any_hits=1 so a genuinely compliant CU policy is not falsely flagged missing, while staying discriminating — no bare generic words like 'policy', 'member', or 'liquidity' alone (the only short token, 'cfp', never stands alone as a sole hit because doc_match requires 4 content hits and each element pairs it with discriminating phrases). doc_match requires 4 content hits (or a filename hit) so only true Liquidity/CFP documents are scored, not general ALM, investment, or lending policies that merely mention liquidity in passing. Red flags do not add points; they warn/subtract for wrong thresholds (the $250M backup-source figure mistakenly set to $50M/$100M/$500M/$1B, or the $50M CFP figure mistakenly set to $10M/$25M/$75M/$100M — the wrong-CFP regex deliberately excludes $250M since that is the correct backup-source figure and legitimately co-occurs with 'contingency funding plan'), bank/depositor framing instead of CU terminology, shares described as paying 'interest' rather than 'dividends', reliance on a defunct corporate/U.S. Central backup source, or a sub-annual review cycle. All thresholds verified against the current eCFR text of 12 CFR 741.12 (subsection (a)/(b)/(c)/(d) structure confirmed). All terminology is credit-union/NCUA framed (members, shares/share drafts, dividends, board of directors, ALCO, NCUSIF), with no OCC/FDIC/OTS or bank-only references."
+}

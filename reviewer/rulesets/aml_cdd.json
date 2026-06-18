@@ -1,0 +1,771 @@
+{
+  "area_id": "aml_cdd",
+  "area_name": "AML — Member Due Diligence & Beneficial Ownership (CDD)",
+  "abbrev": "AML/CDD",
+  "applicability": "core",
+  "regulatory_basis": [
+    "NCUA 12 CFR 748.2 (Bank Secrecy Act compliance program required of federally insured credit unions; written program approved by the board of directors)",
+    "31 CFR 1020.210(a)(2) (AML program requirements applicable to federally insured credit unions, including the ongoing customer/member due diligence element at (a)(2)(v))",
+    "31 CFR 1010.230 (Beneficial Ownership Requirements for Legal Entity Members)",
+    "FinCEN CDD Rule (Customer Due Diligence Requirements for Financial Institutions; applies to federally insured credit unions)",
+    "31 CFR 1020.220 (Member/Customer Identification Program for credit unions)",
+    "FFIEC BSA/AML Examination Manual and NCUA Examiner's Guide — Customer/Member Due Diligence and Beneficial Ownership sections"
+  ],
+  "doc_match": {
+    "filename_keywords": [
+      "cdd",
+      "due diligence",
+      "beneficial owner",
+      "beneficial ownership",
+      "member due diligence",
+      "customer due diligence",
+      "aml",
+      "bsa",
+      "edd",
+      "kyc",
+      "kym"
+    ],
+    "content_keywords": [
+      "member due diligence",
+      "customer due diligence",
+      "beneficial owner",
+      "beneficial ownership",
+      "legal entity member",
+      "legal entity customer",
+      "ongoing monitoring",
+      "member risk rating",
+      "risk rating",
+      "enhanced due diligence",
+      "nature and purpose",
+      "control prong",
+      "ownership prong",
+      "25 percent",
+      "25%",
+      "certification of beneficial",
+      "cdd rule",
+      "know your member",
+      "know your customer",
+      "high-risk member",
+      "bsa compliance officer",
+      "supervisory committee",
+      "314(b)"
+    ],
+    "min_content_hits": 4
+  },
+  "required_elements": [
+    {
+      "id": "cdd_program_scope",
+      "label": "CDD program established and integrated into the credit union's BSA/AML program",
+      "description": "Document establishes a risk-based member due diligence program as a component of the credit union's overall BSA/AML compliance program, covering the four core CDD elements (member identification/verification, beneficial ownership, understanding nature/purpose, and ongoing monitoring).",
+      "regulatory_cite": "31 CFR 1020.210(a)(2)(v); FinCEN CDD Rule; NCUA 12 CFR 748.2",
+      "weight": 3,
+      "detect": {
+        "keywords_any": [
+          "member due diligence program",
+          "customer due diligence program",
+          "cdd program",
+          "mdd program",
+          "due diligence policy",
+          "due diligence procedures",
+          "fifth pillar",
+          "fifth pillar of bsa",
+          "four core elements",
+          "core cdd elements",
+          "four pillars of cdd",
+          "risk-based due diligence",
+          "risk-based member due diligence",
+          "cdd rule",
+          "fincen cdd rule",
+          "component of the bsa/aml program",
+          "part of the credit union's bsa program",
+          "appropriate risk-based procedures for conducting ongoing customer due diligence",
+          "appropriate risk-based procedures for conducting ongoing member due diligence"
+        ],
+        "regex_any": [
+          "(?:member|customer)\\s+due\\s+diligence\\s+(?:program|policy|procedures)",
+          "cdd\\s+(?:program|rule|policy|procedures)",
+          "four\\s+(?:core\\s+)?(?:elements|pillars)\\s+of\\s+(?:cdd|member due diligence|customer due diligence)"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add an explicit statement establishing the member due diligence (CDD) program as a risk-based component of the credit union's BSA/AML program, referencing the four core elements of the FinCEN CDD Rule (member identification/verification, beneficial ownership identification/verification, understanding the nature and purpose of the member relationship, and ongoing monitoring), so examiners can confirm the CDD 'fifth pillar' is documented."
+    },
+    {
+      "id": "member_risk_rating",
+      "label": "Member risk rating methodology",
+      "description": "Describes a methodology for assigning and periodically reassessing a risk rating (e.g., low/moderate/high) to members based on factors such as products/services used (share accounts, share drafts, wires), geography, member type, occupation/business, and expected transaction activity.",
+      "regulatory_cite": "31 CFR 1020.210(a)(2)(v)(A); FFIEC BSA/AML Manual — Risk Assessment / CDD",
+      "weight": 3,
+      "detect": {
+        "keywords_any": [
+          "member risk rating",
+          "risk rating",
+          "risk-rate each member",
+          "risk rate each member",
+          "risk-rate the member",
+          "member risk profile",
+          "customer risk profile",
+          "member risk score",
+          "risk score",
+          "risk categorization",
+          "risk categorize",
+          "risk tiers",
+          "risk levels",
+          "low, moderate, and high risk",
+          "low/moderate/high",
+          "low, moderate, high",
+          "risk classification",
+          "classify members by risk",
+          "assign a risk level",
+          "assign a risk rating",
+          "assign each member a risk",
+          "risk-based scoring",
+          "risk profile is assigned",
+          "tiered risk approach"
+        ],
+        "regex_any": [
+          "(?:member|customer)\\s+risk\\s+(?:rating|profile|score|level|tier|classification)",
+          "risk[- ]?rat(?:e|ing|ed)\\s+(?:each\\s+)?(?:member|account holder)",
+          "low[\\s,/]+moderate[\\s,/]+(?:and\\s+)?high"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Define a documented member risk-rating methodology that classifies members into risk tiers (e.g., low/moderate/high) using factors such as products/services used (share accounts, share drafts, wires), geographic exposure, member/entity type, and expected transaction activity, and specify when ratings are assigned and refreshed. Without this, EDD cannot be applied consistently and the CDD program lacks an auditable basis."
+    },
+    {
+      "id": "beneficial_ownership_legal_entity",
+      "label": "Beneficial ownership collection for legal entity members",
+      "description": "Requires identification and collection of beneficial ownership information for legal entity members at account opening, including obtaining a FinCEN certification (or equivalent) from the natural person opening the share account.",
+      "regulatory_cite": "31 CFR 1010.230(b), (d)",
+      "weight": 3,
+      "detect": {
+        "keywords_any": [
+          "beneficial owner",
+          "beneficial ownership",
+          "legal entity member",
+          "legal entity customer",
+          "certification of beneficial owner",
+          "beneficial ownership certification",
+          "certification form",
+          "fincen certification",
+          "certification regarding beneficial owners",
+          "person opening the account",
+          "individual opening the account",
+          "natural person opening the account",
+          "identify and verify the beneficial owners",
+          "beneficial ownership information",
+          "collect beneficial ownership",
+          "obtain beneficial ownership",
+          "gather beneficial ownership"
+        ],
+        "regex_any": [
+          "beneficial\\s+owner(?:ship|s)?",
+          "legal\\s+entity\\s+(?:member|customer)",
+          "certif(?:y|ication|ied)[^.]{0,40}beneficial\\s+owner"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add procedures requiring collection of beneficial ownership information for all legal entity members at account opening, including obtaining the FinCEN beneficial ownership certification (or an equivalent capturing name, address, date of birth, and SSN/identifying number) from the individual opening the share account, as required by 31 CFR 1010.230."
+    },
+    {
+      "id": "ownership_prong_25pct",
+      "label": "25% ownership prong",
+      "description": "Requires identifying each individual who directly or indirectly owns 25 percent or more of the equity interests of a legal entity member.",
+      "regulatory_cite": "31 CFR 1010.230(d)(1)",
+      "weight": 3,
+      "detect": {
+        "keywords_any": [
+          "25 percent",
+          "25%",
+          "twenty-five percent",
+          "twenty five percent",
+          "ownership prong",
+          "owns 25",
+          "own 25",
+          "owns 25 percent or more",
+          "25 percent or more of the equity",
+          "equity interest",
+          "equity interests",
+          "directly or indirectly",
+          "directly or indirectly owns",
+          "ownership interest of 25",
+          "25% or more"
+        ],
+        "regex_any": [
+          "25\\s*(?:percent|%)",
+          "twenty[- ]?five\\s*percent",
+          "(?:directly|indirectly)[^.]{0,40}25\\s*(?:percent|%)"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Specify the ownership prong: the credit union must identify each individual who directly or indirectly owns 25% or more of the equity interests of a legal entity member. Omitting the 25% threshold means the policy does not meet 31 CFR 1010.230(d)(1) and examiners will cite the beneficial ownership procedures as deficient."
+    },
+    {
+      "id": "control_prong",
+      "label": "Control prong (significant managerial control)",
+      "description": "Requires identifying one individual with significant responsibility to control, manage, or direct the legal entity (e.g., CEO, CFO, managing member, general partner, president), in addition to the ownership prong.",
+      "regulatory_cite": "31 CFR 1010.230(d)(2)",
+      "weight": 3,
+      "detect": {
+        "keywords_any": [
+          "control prong",
+          "significant responsibility to control",
+          "significant responsibility to control, manage, or direct",
+          "manage, or direct",
+          "control, manage, or direct",
+          "managing member",
+          "general partner",
+          "single individual with significant",
+          "one individual with significant",
+          "control, manage",
+          "individual with significant managerial control",
+          "significant managerial control",
+          "executive officer or senior manager",
+          "senior officer",
+          "managing or directing the legal entity"
+        ],
+        "regex_any": [
+          "control\\s+prong",
+          "significant\\s+responsibility\\s+to\\s+(?:control|manage|direct)",
+          "(?:control|manage)[,]?\\s+(?:manage|or\\s+direct|and\\s+direct)"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add the control prong: in addition to the 25% owners, the credit union must identify a single individual with significant responsibility to control, manage, or direct the legal entity (e.g., CEO, CFO, COO, managing member, general partner, president, or treasurer). The control prong is mandatory under 31 CFR 1010.230(d)(2) even when no owner meets the 25% threshold."
+    },
+    {
+      "id": "bo_verification",
+      "label": "Verification of beneficial owner identity",
+      "description": "Requires verifying the identity of identified beneficial owners using risk-based procedures (consistent with the member CIP), through documentary or non-documentary methods, within a reasonable time after account opening.",
+      "regulatory_cite": "31 CFR 1010.230(b)(2); 31 CFR 1020.220 (CIP)",
+      "weight": 2,
+      "detect": {
+        "keywords_any": [
+          "verify the identity of the beneficial owner",
+          "verify beneficial owner",
+          "verify the beneficial owners",
+          "verification of beneficial owner",
+          "verify the identity of each beneficial owner",
+          "documentary or non-documentary",
+          "documentary and non-documentary",
+          "non-documentary methods",
+          "nondocumentary methods",
+          "consistent with the cip",
+          "consistent with the member identification program",
+          "consistent with our cip",
+          "risk-based verification procedures",
+          "verify each beneficial owner",
+          "identity verification of beneficial owners"
+        ],
+        "regex_any": [
+          "verif(?:y|ication|ied)[^.]{0,40}beneficial\\s+owner",
+          "(?:documentary|non[- ]?documentary)\\s+(?:methods|means|verification)"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add procedures to verify the identity of each identified beneficial owner using risk-based methods consistent with the credit union's member CIP (documentary and/or non-documentary), within a reasonable time after account opening, and to retain the verification records. 31 CFR 1010.230(b)(2) requires verification, not merely collection, of beneficial owner identities."
+    },
+    {
+      "id": "nature_purpose",
+      "label": "Understanding nature and purpose of the member relationship",
+      "description": "Requires understanding and documenting the nature and purpose of the member relationship to develop a member risk profile and expected activity baseline.",
+      "regulatory_cite": "31 CFR 1020.210(a)(2)(v)(A); FinCEN CDD Rule",
+      "weight": 2,
+      "detect": {
+        "keywords_any": [
+          "nature and purpose",
+          "nature and purpose of the member relationship",
+          "nature and purpose of the customer relationship",
+          "nature and purpose of the account",
+          "nature and purpose of the relationship",
+          "purpose of the account",
+          "purpose of the share account",
+          "purpose of the membership",
+          "expected activity",
+          "anticipated activity",
+          "expected transaction activity",
+          "expected account activity",
+          "anticipated account activity",
+          "develop a member risk profile",
+          "develop a customer risk profile",
+          "member risk profile",
+          "expected use of the account",
+          "intended use of the account"
+        ],
+        "regex_any": [
+          "nature\\s+and\\s+purpose",
+          "(?:expected|anticipated|intended)\\s+(?:transaction\\s+|account\\s+)?(?:activity|use)"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add a requirement to understand and document the nature and purpose of each member relationship (including expected/anticipated account activity) to establish the member risk profile, as required by 31 CFR 1020.210(a)(2)(v)(A). This baseline is what ongoing monitoring measures actual activity against."
+    },
+    {
+      "id": "ongoing_monitoring",
+      "label": "Ongoing monitoring and member profile updating",
+      "description": "Requires ongoing monitoring to identify and report suspicious activity and to update member information, including beneficial ownership, on a risk basis or upon trigger events.",
+      "regulatory_cite": "31 CFR 1020.210(a)(2)(v)(B); FinCEN CDD Rule",
+      "weight": 3,
+      "detect": {
+        "keywords_any": [
+          "ongoing monitoring",
+          "ongoing member due diligence",
+          "ongoing customer due diligence",
+          "continuous monitoring",
+          "monitor for suspicious",
+          "monitor member activity",
+          "monitor account activity",
+          "update member information",
+          "update customer information",
+          "update the member risk profile",
+          "update the customer risk profile",
+          "trigger event",
+          "trigger events",
+          "event-driven review",
+          "event-driven update",
+          "periodic review",
+          "periodic refresh",
+          "refresh beneficial ownership",
+          "refresh member information",
+          "maintaining and updating member information",
+          "maintaining and updating customer information"
+        ],
+        "regex_any": [
+          "ongoing\\s+(?:monitoring|member due diligence|customer due diligence)",
+          "(?:update|refresh|maintain)[^.]{0,40}(?:member|customer)\\s+(?:information|risk profile)",
+          "trigger(?:ing)?\\s+event"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add an ongoing monitoring requirement to identify and report suspicious activity and to update member information (including beneficial ownership) on a risk basis or when trigger events indicate the risk profile has changed. Ongoing monitoring is the fourth core element of the CDD Rule (31 CFR 1020.210(a)(2)(v)(B)) and a frequent exam focus."
+    },
+    {
+      "id": "edd_high_risk",
+      "label": "Enhanced due diligence (EDD) for high-risk members",
+      "description": "Defines enhanced due diligence procedures for higher-risk members, including additional information gathering, senior management or supervisory committee notification/approval, and more frequent review.",
+      "regulatory_cite": "31 CFR 1020.210(a)(2)(v); FFIEC BSA/AML Manual — Enhanced Due Diligence",
+      "weight": 3,
+      "detect": {
+        "keywords_any": [
+          "enhanced due diligence",
+          "edd procedures",
+          "high-risk member",
+          "high risk member",
+          "high-risk members",
+          "higher-risk member",
+          "higher-risk members",
+          "higher-risk",
+          "additional due diligence",
+          "senior management approval",
+          "management approval to open",
+          "supervisory committee",
+          "more frequent review",
+          "more frequent monitoring",
+          "heightened scrutiny",
+          "heightened due diligence",
+          "enhanced monitoring",
+          "enhanced scrutiny",
+          "additional information for high-risk",
+          "source of funds for high-risk"
+        ],
+        "regex_any": [
+          "enhanced\\s+due\\s+diligence",
+          "\\bedd\\b",
+          "high(?:er)?[- ]?risk\\s+member"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Define enhanced due diligence (EDD) procedures for high-risk members that go beyond standard CDD — e.g., additional identifying/source-of-funds information, senior management or supervisory committee notification/approval to open or continue the relationship, and more frequent account reviews. Examiners expect EDD to be commensurate with the member's assessed risk."
+    },
+    {
+      "id": "edd_categories",
+      "label": "EDD high-risk categories enumerated (MSB, NRA, PEP, high-risk geography)",
+      "description": "Enumerates specific higher-risk member categories warranting EDD, such as money services businesses, non-resident aliens, politically exposed persons, cash-intensive businesses, and high-risk jurisdictions.",
+      "regulatory_cite": "FFIEC BSA/AML Manual — Higher-Risk Customers and Entities",
+      "weight": 2,
+      "detect": {
+        "keywords_any": [
+          "money services business",
+          "money service business",
+          "msb",
+          "msbs",
+          "non-resident alien",
+          "nonresident alien",
+          "non resident alien",
+          "nra",
+          "politically exposed person",
+          "politically exposed persons",
+          "pep",
+          "peps",
+          "senior foreign political figure",
+          "cash-intensive",
+          "cash intensive business",
+          "cash-intensive business",
+          "high-risk jurisdiction",
+          "high risk jurisdiction",
+          "high-risk geograph",
+          "high-risk countries",
+          "marijuana-related",
+          "marijuana related business",
+          "cannabis-related",
+          "private atm",
+          "privately owned atm",
+          "foreign correspondent",
+          "third-party payment processor"
+        ],
+        "regex_any": [
+          "money\\s+services?\\s+business(?:es)?",
+          "\\bmsbs?\\b",
+          "politically\\s+exposed\\s+persons?",
+          "\\bpeps?\\b",
+          "non[- ]?resident\\s+aliens?"
+        ],
+        "min_any_hits": 2
+      },
+      "suggestion_if_missing": "Enumerate the specific higher-risk categories that trigger EDD — e.g., money services businesses (MSBs), non-resident aliens (NRAs), politically exposed persons (PEPs)/senior foreign political figures, cash-intensive and marijuana/cannabis-related businesses, third-party payment processors, and high-risk geographies/jurisdictions — so front-line staff can consistently identify members requiring enhanced scrutiny."
+    },
+    {
+      "id": "bsa_officer_responsibility",
+      "label": "Designated BSA Compliance Officer accountable for CDD",
+      "description": "Names or designates a BSA Compliance Officer (or equivalent) with responsibility and authority for coordinating and monitoring day-to-day compliance with the CDD/beneficial ownership program; under NCUA rules the board of directors designates this individual.",
+      "regulatory_cite": "31 CFR 1020.210(a)(2)(iii); NCUA 12 CFR 748.2(c)(3)",
+      "weight": 2,
+      "detect": {
+        "keywords_any": [
+          "bsa compliance officer",
+          "bsa officer",
+          "bsa/aml officer",
+          "bsa/aml compliance officer",
+          "aml/cft officer",
+          "bsa compliance professional",
+          "designated bsa",
+          "board-designated bsa officer",
+          "compliance officer responsible for bsa",
+          "aml officer",
+          "bsa compliance manager",
+          "responsible for the bsa",
+          "responsibility for bsa/aml compliance",
+          "day-to-day compliance",
+          "coordinate day-to-day compliance",
+          "coordinating and monitoring day-to-day",
+          "designated by the board of directors"
+        ],
+        "regex_any": [
+          "bsa(?:/aml)?\\s+(?:compliance\\s+)?officer",
+          "designat(?:e|ed|ion)[^.]{0,40}bsa",
+          "responsib(?:le|ility)[^.]{0,30}bsa"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Designate a BSA Compliance Officer (by title), appointed by the board of directors, with the authority and responsibility to coordinate and monitor day-to-day compliance with the CDD and beneficial ownership program, including monitoring, updating, and reporting. A designated, accountable individual responsible for day-to-day BSA compliance is required under 31 CFR 1020.210(a)(2)(iii) and NCUA 12 CFR 748.2(c)(3)."
+    },
+    {
+      "id": "recordkeeping_retention",
+      "label": "Recordkeeping and 5-year retention of CDD/BO records",
+      "description": "Requires retention of beneficial ownership identification and verification records (and supporting CDD documentation) for at least five years after the share account is closed.",
+      "regulatory_cite": "31 CFR 1010.230(i)(2); 31 CFR 1010.430",
+      "weight": 2,
+      "detect": {
+        "keywords_any": [
+          "retain",
+          "retain for at least five years",
+          "retention",
+          "record retention",
+          "records retention",
+          "recordkeeping",
+          "five years",
+          "5 years",
+          "at least five years",
+          "no less than five years",
+          "minimum of five years",
+          "maintain records",
+          "maintain the records",
+          "records of beneficial ownership",
+          "after the account is closed",
+          "following account closure"
+        ],
+        "regex_any": [
+          "(?:retain|retention|maintain|keep)[^.]{0,60}(?:five|5)\\s*years",
+          "(?:five|5)\\s*years[^.]{0,40}(?:after|following)?\\s*(?:the\\s*)?(?:account|relationship|membership)",
+          "(?:at least|no less than|minimum of)\\s+(?:five|5)\\s*years"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add a recordkeeping requirement to retain beneficial ownership identification/verification records and supporting CDD documentation for at least five years after the share account is closed, per 31 CFR 1010.230(i)(2). Specify retention of the certification form and any reliance records."
+    },
+    {
+      "id": "exemptions_legal_entity",
+      "label": "Legal entity definition and exclusions/exemptions",
+      "description": "Defines what constitutes a 'legal entity member/customer' and identifies excluded entities (e.g., certain regulated financial institutions, publicly traded companies) and lower-risk exemptions for which beneficial ownership need not be collected.",
+      "regulatory_cite": "31 CFR 1010.230(e), (h)",
+      "weight": 1,
+      "detect": {
+        "keywords_any": [
+          "legal entity member",
+          "legal entity customer",
+          "definition of legal entity",
+          "what constitutes a legal entity",
+          "excluded from the definition",
+          "excluded from the definition of legal entity",
+          "publicly traded",
+          "publicly traded company",
+          "regulated financial institution",
+          "sole proprietor",
+          "sole proprietorship",
+          "unincorporated association",
+          "not a legal entity",
+          "entities excluded",
+          "exempt from beneficial ownership",
+          "beneficial ownership exemption",
+          "exemptions to beneficial ownership"
+        ],
+        "regex_any": [
+          "legal\\s+entity\\s+(?:member|customer)",
+          "exclud(?:e|ed|ing)[^.]{0,40}(?:legal entity|beneficial ownership)",
+          "exempt(?:ion)?[^.]{0,40}beneficial\\s+ownership"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Define 'legal entity member' and document the exclusions and exemptions under 31 CFR 1010.230(e)/(h) — e.g., publicly traded companies, certain regulated financial institutions, and sole proprietorships/unincorporated associations that are not legal entities — so staff apply beneficial ownership collection only where required and consistently."
+    },
+    {
+      "id": "info_sharing_314",
+      "label": "314(b) information sharing (and 314(a) responses)",
+      "description": "Addresses voluntary 314(b) information sharing among financial institutions (including other credit unions) and/or mandatory 314(a) FinCEN information requests in support of CDD/investigations.",
+      "regulatory_cite": "31 CFR 1010.540 (314(b)); 31 CFR 1010.520 (314(a))",
+      "weight": 1,
+      "detect": {
+        "keywords_any": [
+          "314(b)",
+          "314b",
+          "section 314(b)",
+          "voluntary information sharing",
+          "314(a)",
+          "314a",
+          "section 314(a)",
+          "fincen 314",
+          "information sharing among financial institutions",
+          "fincen information request",
+          "fincen 314(a) request"
+        ],
+        "regex_any": [
+          "314\\s*\\(?\\s*[ab]\\s*\\)?",
+          "information\\s+sharing[^.]{0,40}(?:financial institutions|fincen)"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add a provision addressing 314(b) voluntary information sharing (and 314(a) mandatory FinCEN request handling) so the credit union can share and obtain information to identify and report money laundering/terrorist financing in support of its CDD and suspicious activity processes."
+    },
+    {
+      "id": "cip_member_identification",
+      "label": "Member identification (CIP) tie-in",
+      "description": "References or incorporates the Member/Customer Identification Program (collection and verification of name, date of birth, address, and identification number) as the foundation of CDD for natural-person members.",
+      "regulatory_cite": "31 CFR 1020.220",
+      "weight": 2,
+      "detect": {
+        "keywords_any": [
+          "member identification program",
+          "customer identification program",
+          "cip",
+          "cip procedures",
+          "name, date of birth, address",
+          "name, address, date of birth",
+          "identifying number",
+          "identification number",
+          "verify the identity of each member",
+          "verify the identity of the member",
+          "true name",
+          "taxpayer identification number",
+          "social security number",
+          "tin or ssn",
+          "identify and verify the identity"
+        ],
+        "regex_any": [
+          "(?:member|customer)\\s+identification\\s+program",
+          "\\bcip\\b",
+          "verify\\s+the\\s+identity\\s+of\\s+(?:each\\s+)?(?:member|account holder)"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Reference the Member/Customer Identification Program (CIP) as the foundation of CDD — collecting and verifying name, date of birth, residential/physical address, and identification (SSN/TIN) number for each member — so the due diligence procedures build on a documented identification baseline per 31 CFR 1020.220."
+    },
+    {
+      "id": "ofac_sanctions_screening",
+      "label": "OFAC sanctions screening at onboarding and ongoing",
+      "description": "Requires screening members (and beneficial owners) against OFAC's SDN and sanctions lists at account opening and on an ongoing basis, with procedures for blocking/rejecting and reporting matches.",
+      "regulatory_cite": "31 CFR Part 501 (OFAC reporting); 31 CFR Chapter V (OFAC sanctions programs)",
+      "weight": 2,
+      "detect": {
+        "keywords_any": [
+          "ofac",
+          "office of foreign assets control",
+          "specially designated nationals",
+          "sdn list",
+          "sdn and blocked persons",
+          "sanctions screening",
+          "sanctions list",
+          "sanctions lists",
+          "screen against ofac",
+          "screen members against ofac",
+          "blocked persons",
+          "blocked persons list",
+          "watch list screening",
+          "watchlist screening",
+          "consolidated sanctions list"
+        ],
+        "regex_any": [
+          "\\bofac\\b",
+          "office\\s+of\\s+foreign\\s+assets\\s+control",
+          "specially\\s+designated\\s+nationals",
+          "sanctions\\s+(?:list|screening)"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add OFAC sanctions screening procedures: screen members and beneficial owners against OFAC's SDN and consolidated sanctions lists at onboarding and on an ongoing basis (including list updates), and define how potential matches are reviewed, blocked or rejected, and reported to OFAC within the required timeframes."
+    },
+    {
+      "id": "sar_referral_linkage",
+      "label": "Linkage from monitoring to SAR investigation/filing",
+      "description": "Connects ongoing monitoring and EDD findings to the suspicious activity referral and SAR decisioning process.",
+      "regulatory_cite": "31 CFR 1020.320 (SAR)",
+      "weight": 1,
+      "detect": {
+        "keywords_any": [
+          "suspicious activity report",
+          "refer for investigation",
+          "sar referral",
+          "file a sar",
+          "filing a sar",
+          "suspicious activity referral",
+          "report suspicious activity",
+          "escalate suspicious activity",
+          "investigation and reporting of suspicious",
+          "suspicious activity monitoring",
+          "internal sar referral"
+        ],
+        "regex_any": [
+          "suspicious\\s+activity\\s+report",
+          "\\bsar\\b[^.]{0,40}(?:refer|file|filing|investigation)",
+          "refer(?:ral)?[^.]{0,40}suspicious\\s+activity"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Describe how ongoing monitoring and EDD findings feed the suspicious activity investigation and SAR decisioning process, so unusual activity detected through CDD is escalated, investigated, and reported when appropriate under 31 CFR 1020.320."
+    }
+  ],
+  "red_flags": [
+    {
+      "id": "wrong_ctr_threshold",
+      "label": "Incorrect CTR threshold (must be currency transactions over $10,000 in one business day)",
+      "suggestion": "Correct the CTR threshold to currency transactions in excess of $10,000 (cash in or out, aggregated per member per business day). A threshold other than $10,000 (e.g., $5,000 or $15,000) is incorrect under 31 CFR 1010.311 and will be cited.",
+      "weight": 2,
+      "keywords_any": [
+        "currency transaction report",
+        "ctr"
+      ],
+      "regex_any": [
+        "ctr[^.]{0,40}\\$\\s?(?:5,?000|15,?000|20,?000|25,?000)",
+        "(?:in excess of|exceeding|greater than|over)\\s*\\$\\s?(?:5,?000|15,?000|20,?000|25,?000)[^.]{0,40}(?:currency transaction|ctr)",
+        "currency transaction report[^.]{0,50}\\$\\s?(?:5,?000|15,?000)"
+      ]
+    },
+    {
+      "id": "wrong_ofac_deadline",
+      "label": "Incorrect OFAC blocked/rejected report deadline (must be 10 business days)",
+      "suggestion": "OFAC blocked and rejected transaction reports are due within 10 business days of the blocking/rejection (31 CFR 501.603/501.604). Any other deadline (e.g., 30 days, 15 days) misstates the rule and should be corrected.",
+      "weight": 2,
+      "keywords_any": [
+        "ofac",
+        "blocked",
+        "office of foreign assets control"
+      ],
+      "regex_any": [
+        "ofac[^.]{0,60}(?:15|20|30|45|60)\\s*(?:business\\s*)?days",
+        "blocked[^.]{0,40}within\\s*(?:15|20|30|45|60)\\s*(?:business\\s*)?days",
+        "report[^.]{0,40}ofac[^.]{0,40}(?:15|20|30|45|60)\\s*days"
+      ]
+    },
+    {
+      "id": "wrong_bo_threshold",
+      "label": "Incorrect beneficial ownership ownership threshold (must be 25%)",
+      "suggestion": "The ownership prong threshold is 25% under 31 CFR 1010.230(d)(1). A different percentage (e.g., 10%, 20%, 50%) is incorrect and would cause the credit union to under- or over-collect beneficial ownership information.",
+      "weight": 3,
+      "keywords_any": [
+        "beneficial owner",
+        "ownership prong",
+        "equity interest"
+      ],
+      "regex_any": [
+        "(?:owns?|holding|holds)\\s*(?:10|20|50)\\s*(?:percent|%)[^.]{0,40}(?:equity|ownership|beneficial|legal entity)",
+        "beneficial owner[^.]{0,60}(?:10|20|50)\\s*(?:percent|%)",
+        "(?:10|20|50)\\s*%\\s*or\\s*more[^.]{0,30}(?:equity|ownership)"
+      ]
+    },
+    {
+      "id": "short_retention",
+      "label": "Record retention period under the 5-year minimum",
+      "suggestion": "BSA recordkeeping (including beneficial ownership records) requires retention for at least five years (31 CFR 1010.230(i)(2); 31 CFR 1010.430). A retention period under five years (e.g., 2 or 3 years) is non-compliant and must be lengthened.",
+      "weight": 2,
+      "keywords_any": [
+        "retention",
+        "retain",
+        "recordkeeping",
+        "maintain records"
+      ],
+      "regex_any": [
+        "(?:retain|retention|maintain|keep)[^.]{0,40}(?:one|two|three|four|1|2|3|4)\\s*years",
+        "(?:1|2|3|4)\\s*year[s]?[^.]{0,40}(?:retention|retain|after\\s*(?:the\\s*)?account)"
+      ]
+    },
+    {
+      "id": "wrong_sar_deadline",
+      "label": "Incorrect SAR filing deadline (must be 30 calendar days, or 60 if no suspect identified)",
+      "suggestion": "SARs must be filed within 30 calendar days of initial detection of facts (extendable to 60 days if no suspect is identified) per 31 CFR 1020.320. A different deadline (e.g., 10, 15, or 90 days) is incorrect.",
+      "weight": 1,
+      "keywords_any": [
+        "suspicious activity report",
+        "sar",
+        "file a sar"
+      ],
+      "regex_any": [
+        "sar[^.]{0,40}within\\s*(?:10|15|20|45|90)\\s*(?:calendar\\s*)?days",
+        "suspicious activity report[^.]{0,50}(?:10|15|20|45|90)\\s*days",
+        "file[^.]{0,30}within\\s*(?:10|15|90)\\s*days[^.]{0,30}suspicious"
+      ]
+    },
+    {
+      "id": "wrong_travel_rule",
+      "label": "Incorrect Travel/Recordkeeping Rule threshold (must be $3,000)",
+      "suggestion": "The funds-transfer Recordkeeping and Travel Rule threshold is $3,000 (31 CFR 1010.410(e)/(f)). A threshold other than $3,000 (e.g., $1,000 or $10,000) misstates the rule and should be corrected.",
+      "weight": 1,
+      "keywords_any": [
+        "travel rule",
+        "funds transfer",
+        "recordkeeping rule",
+        "transmittal of funds"
+      ],
+      "regex_any": [
+        "travel rule[^.]{0,40}\\$\\s?(?:1,?000|2,?000|5,?000|10,?000)",
+        "(?:funds transfer|transmittal)[^.]{0,40}\\$\\s?(?:1,?000|5,?000|10,?000)[^.]{0,30}(?:travel|recordkeeping)"
+      ]
+    },
+    {
+      "id": "outdated_no_beneficial_ownership",
+      "label": "Policy predates / omits the FinCEN Beneficial Ownership Rule (compliance date May 2018)",
+      "suggestion": "If the document discusses CDD/KYC but contains no beneficial ownership requirement for legal entity members, it likely predates the FinCEN CDD Rule (compliance date May 11, 2018) and must be updated to add the ownership (25%) and control prongs and the certification requirement.",
+      "weight": 2,
+      "keywords_any": [
+        "know your member",
+        "know your customer",
+        "customer due diligence",
+        "member due diligence",
+        "kyc"
+      ],
+      "regex_any": [
+        "effective\\s*(?:date)?[^.]{0,20}(?:201[0-7]|200\\d)",
+        "last\\s*(?:revised|updated|reviewed)[^.]{0,20}(?:201[0-7]|200\\d)"
+      ]
+    }
+  ],
+  "scoring_notes": "Score is the weighted fraction of required_elements detected (weight 3 = legally required/critical, 2 = important, 1 = supporting). The four core CDD elements (member/CIP identification, beneficial ownership, nature and purpose, ongoing monitoring) plus both beneficial ownership prongs (ownership 25% and control) and EDD are the weight-3 items and should dominate the result. Each red flag present (a wrong threshold/deadline/retention value, or an apparently pre-2018 policy lacking beneficial ownership) is a 'present but wrong' finding that is more serious than a missing optional element; surface it separately as an examiner finding rather than silently lowering the completeness percentage. CU framing: this area applies to federally insured credit unions under NCUA 12 CFR 748.2 (written program approved by the board of directors), which requires the BSA compliance program and incorporates the FinCEN CDD Rule (31 CFR 1020.210/1010.230); detection and suggestions use 'member', 'share account', 'share draft', 'dividend', 'supervisory committee', 'board of directors', and 'credit union' rather than bank/deposit/checking/OCC/FDIC framing, while still matching how real CU policies word things (some say 'customer'/'account holder'). The FinCEN 31 CFR cites are retained because they genuinely govern CDD for FICUs; bank-only parentheticals were removed from the regulatory_basis and NCUA 12 CFR 748.2 leads the basis as the CU-specific anchor. ADVERSARIAL CORRECTIONS APPLIED IN THIS AUDIT: (1) bsa_officer_responsibility citation corrected from the fabricated/wrong '12 CFR 748.2(b)(2)' to the actual designate-an-individual provision '12 CFR 748.2(c)(3)' (the day-to-day-compliance designation is at 748.2(c)(3); the board-approval requirement is at 748.2(c)) and the suggestion text updated accordingly; (2) recordkeeping_retention citation tightened from bare '1010.230(i)' to the precise '1010.230(i)(2)' (five-years-after-account-closed) in both the element cite and the short_retention red-flag suggestion; (3) wrong_bo_threshold regex tightened — the leading 'of' alternative was removed (it could fire on innocuous phrasings like 'of 50 members ... ownership') and narrowed to ownership-verb stems (owns/holding/holds), verified to fire on 'owns 50% of the equity' but NOT on the correct 'owns 25% of the equity' nor on 'quorum of 50 members'; (4) 'supervisory committee' added to doc_match content_keywords and to edd_high_risk/aml-officer detection for CU framing; (5) edd_high_risk reframed to senior management OR supervisory committee notification/approval. Detection breadth: each required element carries realistic lowercase CU-worded synonym/variant phrases plus valid Python regex_any for stem/spacing variants, with min_any_hits=1 (except edd_categories at 2, since a single high-risk-category word is weak evidence the categories are enumerated) so a compliant CU policy is not falsely flagged 'missing'; no bare generic words ('policy','member','account','procedure','credit union') are used as standalone detectors and doc_match holds min_content_hits at 4 to stay discriminating. Threshold verification (all confirmed against current eCFR/FinCEN/NCUA sources): CTR over $10,000 (31 CFR 1010.311); OFAC blocked/rejected reports within 10 business days (31 CFR 501.603/501.604); beneficial ownership 25% ownership prong + single-individual control prong (31 CFR 1010.230(d)(1)/(d)(2)); 5-year retention (31 CFR 1010.230(i)(2)/1010.430); SAR 30 calendar days, 60 if no suspect (31 CFR 1020.320); Travel Rule $3,000 (31 CFR 1010.410(e)/(f)); ongoing CDD elements at 1020.210(a)(2)(v)(A) (nature and purpose) and (a)(2)(v)(B) (ongoing monitoring); CDD Rule compliance date May 11, 2018. All red_flags catch WRONG values only and were verified not to fire on the correct thresholds."
+}

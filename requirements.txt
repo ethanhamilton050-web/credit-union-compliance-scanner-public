@@ -1,0 +1,20 @@
+# CU Compliance Scan — offline dependencies (no network libraries by design).
+#
+# Requires Python 3.9+ (3.11 recommended). On Windows, install from python.org and
+# tick "Add Python to PATH", then:  pip install -r requirements.txt
+#
+# Core (required) — reading, scoring, annotating, reporting:
+pdfplumber>=0.11      # digital PDF text extraction
+pypdf>=4.0            # prepend review cover to PDFs
+reportlab>=4.0        # build the red review cover pages
+python-docx>=1.1      # read + annotate .docx
+openpyxl>=3.1         # summary workbook
+Pillow>=10.0          # image handling (also used by OCR preprocessing)
+
+# OCR (OPTIONAL) — only needed to read SCANNED / image-only PDFs. The tool runs
+# fine without these on digital PDFs and .docx. They also require the native
+# Tesseract and poppler binaries to be installed on the machine:
+#   Windows: install "Tesseract-OCR" and "poppler"; paths are set in reviewer/config.py
+#   (or via the CUCS_TESSERACT_PATH / CUCS_POPPLER_PATH environment variables).
+pytesseract>=0.3.10   # OCR engine wrapper       (optional)
+pdf2image>=1.17       # rasterize PDF pages       (optional)

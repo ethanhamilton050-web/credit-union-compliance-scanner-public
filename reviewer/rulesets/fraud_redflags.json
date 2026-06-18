@@ -1,0 +1,761 @@
+{
+  "area_id": "fraud_redflags",
+  "area_name": "Identity Theft Prevention (Red Flags Rule)",
+  "abbrev": "RedFlags",
+  "applicability": "core",
+  "regulatory_basis": [
+    "NCUA 12 CFR Part 717, Subpart J (Identity Theft Red Flags) and Appendix J (Interagency Guidelines on Identity Theft Detection, Prevention, and Mitigation)",
+    "12 CFR 717.90 (Duties regarding the detection, prevention, and mitigation of identity theft)",
+    "12 CFR 717.91 (Duties of card issuers regarding changes of address)",
+    "12 CFR 717.82, Subpart I (Duties of users of consumer reports regarding address discrepancies)",
+    "FACT Act of 2003, Sections 114 and 315, amending the FCRA",
+    "Fair Credit Reporting Act (FCRA), 15 U.S.C. 1681 et seq."
+  ],
+  "doc_match": {
+    "filename_keywords": [
+      "red flag",
+      "redflag",
+      "red_flag",
+      "red-flag",
+      "identity theft",
+      "identity-theft",
+      "identity_theft",
+      "id theft",
+      "idtheft",
+      "id-theft",
+      "itpp",
+      "itp program",
+      "fact act",
+      "section 114",
+      "717"
+    ],
+    "content_keywords": [
+      "red flag",
+      "red flags rule",
+      "identity theft prevention program",
+      "identity theft program",
+      "identity theft",
+      "covered account",
+      "address discrepancy",
+      "change of address",
+      "section 114",
+      "fact act",
+      "12 cfr 717",
+      "part 717",
+      "appendix j",
+      "card issuer",
+      "consumer reporting agency",
+      "credit reporting agency",
+      "fcra"
+    ],
+    "min_content_hits": 3
+  },
+  "required_elements": [
+    {
+      "id": "written_program_board_approval",
+      "label": "Written Program approved by the Board of Directors",
+      "description": "The Identity Theft Prevention Program must be in writing and have its initial version approved by the board of directors or an appropriate committee of the board (or, if there is no board, a designated senior management employee).",
+      "regulatory_cite": "12 CFR 717.90(d)(1) and (e)(1)",
+      "weight": 3,
+      "detect": {
+        "keywords_any": [
+          "board of directors",
+          "board approval",
+          "approved by the board",
+          "approved by the board of directors",
+          "board approved",
+          "board-approved",
+          "approved this program",
+          "approved this identity theft prevention program",
+          "approved by an appropriate committee of the board",
+          "appropriate committee of the board",
+          "designated senior management employee",
+          "designated employee at the level of senior management",
+          "written identity theft prevention program",
+          "this written program",
+          "this program is in writing",
+          "initial approval of the program",
+          "initially approved by the board",
+          "adopted by the board of directors",
+          "adopted by the board",
+          "the board has adopted",
+          "ratified by the board"
+        ],
+        "regex_any": [
+          "board\\s+(of\\s+directors\\s+)?(has\\s+)?(approv|adopt|ratif)",
+          "(approv|adopt|ratif)\\w*\\s+by\\s+the\\s+board",
+          "(approv|adopt)\\w*\\s+by\\s+(an\\s+)?(appropriate\\s+)?committee\\s+of\\s+the\\s+board"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add an explicit statement that the written Identity Theft Prevention Program was initially approved (or adopted) by the board of directors (or an appropriate board committee, or a designated senior management employee where there is no board), with a dated approval/signature block, as required by 12 CFR 717.90(e)(1). Note: under 717.90(e)(1) the approving body is the board, a board committee, or designated senior management — not the supervisory committee."
+    },
+    {
+      "id": "covered_accounts_defined",
+      "label": "Identification of covered accounts",
+      "description": "The Program must define and identify the covered accounts the credit union offers or maintains based on a risk assessment, and periodically reassess which accounts are covered.",
+      "regulatory_cite": "12 CFR 717.90(c) and (d)(1)",
+      "weight": 3,
+      "detect": {
+        "keywords_any": [
+          "covered account",
+          "covered accounts",
+          "accounts covered by this program",
+          "accounts covered under this program",
+          "define covered accounts",
+          "definition of covered account",
+          "identify covered accounts",
+          "identification of covered accounts",
+          "determine covered accounts",
+          "consumer account designed to permit multiple payments",
+          "account designed to permit multiple payments or transactions",
+          "reasonably foreseeable risk",
+          "reasonably foreseeable risk of identity theft",
+          "periodically determine",
+          "periodically reassess covered accounts",
+          "share draft account",
+          "share draft accounts",
+          "share account",
+          "share accounts",
+          "member share accounts",
+          "share savings account",
+          "loans and lines of credit",
+          "lines of credit",
+          "credit card accounts"
+        ],
+        "regex_any": [
+          "covered\\s+account",
+          "reasonably\\s+foreseeable\\s+risk",
+          "(identif|defin|determin|reassess)\\w*\\s+(the\\s+)?covered\\s+accounts?",
+          "share\\s+(draft|savings|account)"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add a section that defines 'covered account' and lists the consumer and other accounts the credit union has determined are covered (e.g., share draft accounts, share/savings accounts, credit cards, loans, lines of credit), plus a periodic risk reassessment of which accounts are covered, per 12 CFR 717.90(c)."
+    },
+    {
+      "id": "rf_cat_alerts",
+      "label": "Red Flag category: alerts, notifications, or warnings from a consumer reporting agency",
+      "description": "The Program must identify relevant red flags in the category of alerts/notifications/warnings from a consumer reporting agency (fraud alerts, active-duty alerts, credit freezes, notices of address discrepancy, patterns of unusual credit activity).",
+      "regulatory_cite": "12 CFR 717.90(d)(2)(i); Appendix J, Supplement A, Category 1",
+      "weight": 2,
+      "detect": {
+        "keywords_any": [
+          "fraud alert",
+          "fraud alerts",
+          "active duty alert",
+          "active-duty alert",
+          "active duty military alert",
+          "credit freeze",
+          "freeze on a consumer report",
+          "freeze on the consumer's credit report",
+          "notice of address discrepancy",
+          "address discrepancy",
+          "consumer reporting agency",
+          "credit reporting agency",
+          "consumer report",
+          "credit report",
+          "unusual credit activity",
+          "pattern of activity inconsistent with the history",
+          "alerts notifications or warnings",
+          "alerts, notifications, or warnings from a consumer reporting agency"
+        ],
+        "regex_any": [
+          "fraud\\s+or\\s+active\\s*[\\s-]*duty\\s+alert",
+          "alert\\w*\\W+notification\\w*\\W+or\\W+warning",
+          "(fraud|active\\s*[\\s-]*duty)\\s+alert",
+          "consumer\\s+report(ing)?\\s+(agenc|report)"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add red flags drawn from consumer-reporting-agency alerts/notifications/warnings (fraud alerts, active-duty alerts, credit freezes, notices of address discrepancy, and patterns of unusual credit activity), per Appendix J, Supplement A, Category 1."
+    },
+    {
+      "id": "rf_cat_suspicious_documents",
+      "label": "Red Flag category: presentation of suspicious documents",
+      "description": "The Program must identify red flags involving suspicious documents (identification that appears altered or forged, a photograph or physical description inconsistent with the member, or an application that appears altered, destroyed, or reassembled).",
+      "regulatory_cite": "12 CFR 717.90(d)(2)(i); Appendix J, Supplement A, Category 2",
+      "weight": 2,
+      "detect": {
+        "keywords_any": [
+          "suspicious documents",
+          "suspicious document",
+          "presentation of suspicious documents",
+          "altered or forged",
+          "appears to have been altered",
+          "appears to be altered or forged",
+          "appears forged",
+          "identification document",
+          "identification documents",
+          "photograph or physical description",
+          "physical description",
+          "photograph on the identification",
+          "appears destroyed or reassembled",
+          "destroyed or reassembled",
+          "inconsistent with the appearance",
+          "inconsistent with the member's appearance",
+          "inconsistent with the appearance of the member",
+          "application appears to have been altered"
+        ],
+        "regex_any": [
+          "alter\\w*\\s+or\\s+forg\\w*",
+          "suspicious\\s+document",
+          "(photograph|physical\\s+description)\\s+(is\\s+)?(not\\s+)?(inconsistent|consistent)",
+          "destroyed\\s+or\\s+reassembled"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add red flags for suspicious documents (identification that appears altered or forged, a photograph or physical description inconsistent with the member's appearance, or an application that appears altered, destroyed, or reassembled), per Appendix J, Supplement A, Category 2."
+    },
+    {
+      "id": "rf_cat_suspicious_pii",
+      "label": "Red Flag category: suspicious personal identifying information (PII)",
+      "description": "The Program must identify red flags involving suspicious PII, such as identifying information inconsistent with external sources, an SSN that is invalid or used by another person, a fictitious or mail-drop address or invalid phone, or a member who cannot provide required identifying information.",
+      "regulatory_cite": "12 CFR 717.90(d)(2)(i); Appendix J, Supplement A, Category 3",
+      "weight": 2,
+      "detect": {
+        "keywords_any": [
+          "personal identifying information",
+          "personally identifiable information",
+          "suspicious personal identifying information",
+          "identifying information",
+          "social security number",
+          "ssn is invalid",
+          "invalid social security number",
+          "ssn used by another",
+          "inconsistent with external",
+          "inconsistent with external information sources",
+          "inconsistent with other sources of information",
+          "fictitious address",
+          "mail drop",
+          "mail-drop address",
+          "invalid phone number",
+          "invalid telephone number",
+          "fails to provide all required identifying information",
+          "cannot provide identifying information",
+          "associated with known fraudulent activity",
+          "address or phone number associated with fraud"
+        ],
+        "regex_any": [
+          "personal\\w*\\s+identif\\w+\\s+information",
+          "social\\s+security\\s+number",
+          "(ssn|social\\s+security\\s+number)\\s+(is\\s+)?(invalid|used\\s+by)",
+          "inconsistent\\s+with\\s+(external|other)\\s+(information\\s+)?sources?"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add red flags for suspicious personal identifying information (PII inconsistent with external sources or other information on file, an SSN that is invalid or used by another member, a fictitious/mail-drop address or invalid phone, or a member who cannot provide required identifying information), per Appendix J, Supplement A, Category 3."
+    },
+    {
+      "id": "rf_cat_unusual_use",
+      "label": "Red Flag category: unusual use of, or suspicious activity related to, a covered account",
+      "description": "The Program must identify red flags involving unusual or suspicious account use (activity inconsistent with established patterns, mail repeatedly returned undeliverable while transactions continue, a new account used in patterns associated with fraud, or a member reporting non-receipt of statements).",
+      "regulatory_cite": "12 CFR 717.90(d)(2)(i); Appendix J, Supplement A, Category 4",
+      "weight": 2,
+      "detect": {
+        "keywords_any": [
+          "unusual use",
+          "unusual use of a covered account",
+          "unusual account activity",
+          "suspicious account activity",
+          "suspicious activity related to a covered account",
+          "inconsistent with established patterns",
+          "inconsistent with established patterns of activity",
+          "shortly after notice of a change of address",
+          "shortly after a change of address",
+          "mail sent to the member is returned",
+          "mail sent to the account holder is returned",
+          "mail repeatedly returned as undeliverable",
+          "returned as undeliverable",
+          "account is used in a manner consistent with fraud",
+          "not receiving account statements",
+          "member is not receiving account statements",
+          "non-receipt of account statements",
+          "commonly associated with known fraud",
+          "new account is used in a manner commonly associated with fraud"
+        ],
+        "regex_any": [
+          "unusual\\s+use",
+          "inconsistent\\s+with\\s+(the\\s+)?(member|account\\s+holder)'?s?\\s+(established|historical)\\s+pattern",
+          "mail\\s+(sent\\s+to\\s+the\\s+(member|account\\s+holder)\\s+)?(is\\s+|repeatedly\\s+)?returned",
+          "(not\\s+receiving|non[\\s-]?receipt\\s+of)\\s+(account\\s+)?statements?"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add red flags for unusual or suspicious account use (activity inconsistent with established patterns, mail repeatedly returned undeliverable while transactions continue, a new account used in patterns associated with fraud, or a member reporting non-receipt of statements), per Appendix J, Supplement A, Category 4."
+    },
+    {
+      "id": "rf_cat_notices",
+      "label": "Red Flag category: notice from members, victims, law enforcement, or others",
+      "description": "The Program must identify red flags arising from notices of possible identity theft from members, identity theft victims, law enforcement authorities, or other persons.",
+      "regulatory_cite": "12 CFR 717.90(d)(2)(i); Appendix J, Supplement A, Category 5",
+      "weight": 2,
+      "detect": {
+        "keywords_any": [
+          "law enforcement",
+          "law enforcement authorities",
+          "identity theft victim",
+          "victim of identity theft",
+          "notice from a member",
+          "notice from members",
+          "notice from a member, victim, or law enforcement",
+          "fraudulent account was opened",
+          "fraudulent account opened for a person engaged in identity theft",
+          "notified by a member",
+          "notified by an account holder",
+          "report of possible identity theft",
+          "notice of possible identity theft",
+          "notified by a victim",
+          "notice from other persons"
+        ],
+        "regex_any": [
+          "notice\\s+from\\s+(members?|account\\s+holders?|victims?|law\\s+enforcement)",
+          "law\\s+enforcement\\s+authorit",
+          "(victim|notified)\\s+(of|by)\\s+(a\\s+)?(member|identity\\s+theft|account\\s+holder)"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add red flags based on notices received from members, identity theft victims, law enforcement authorities, or other third parties indicating possible identity theft in connection with covered accounts, per Appendix J, Supplement A, Category 5."
+    },
+    {
+      "id": "detection_procedures",
+      "label": "Procedures to detect red flags",
+      "description": "The Program must include reasonable policies and procedures to detect the identified red flags (e.g., obtaining and verifying identifying information at account opening consistent with the member identification program/CIP, authenticating members, monitoring transactions, and verifying the validity of change-of-address requests).",
+      "regulatory_cite": "12 CFR 717.90(d)(2)(ii)",
+      "weight": 3,
+      "detect": {
+        "keywords_any": [
+          "detect red flags",
+          "detect the red flags",
+          "detection of red flags",
+          "procedures to detect",
+          "procedures for detecting red flags",
+          "policies and procedures to detect",
+          "obtaining identifying information",
+          "obtaining and verifying identifying information",
+          "verify the identity of the member",
+          "authenticating members",
+          "authenticate the member",
+          "verify the identity",
+          "verifying member identity",
+          "monitoring transactions",
+          "monitor transactions",
+          "member identification program",
+          "customer identification program",
+          "cip",
+          "verifying the validity",
+          "verifying the validity of change of address requests"
+        ],
+        "regex_any": [
+          "detect\\w*\\s+(the\\s+)?red\\s+flags?",
+          "procedures?\\s+(to|for)\\s+detect",
+          "(authenticat|verif)\\w*\\s+(the\\s+)?(member|members|identity|account\\s+holder)",
+          "monitor\\w*\\s+transactions?"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add a 'Detection' section describing how each red flag is detected (verifying identity at account opening consistent with the member identification program/CIP, authenticating members for account access, monitoring transactions, and verifying the validity of change-of-address requests), per 12 CFR 717.90(d)(2)(ii)."
+    },
+    {
+      "id": "response_procedures",
+      "label": "Appropriate responses to detected red flags (prevent and mitigate)",
+      "description": "The Program must provide for appropriate responses, commensurate with the degree of risk, to detected red flags in order to prevent and mitigate identity theft (e.g., monitor, contact the member, change credentials, close/reopen the account, decline to open, notify law enforcement, file a SAR, or determine no response is warranted).",
+      "regulatory_cite": "12 CFR 717.90(d)(2)(iii); Appendix J, Supplement A",
+      "weight": 3,
+      "detect": {
+        "keywords_any": [
+          "respond appropriately",
+          "respond to red flags",
+          "appropriate response",
+          "appropriate responses",
+          "commensurate with the degree of risk",
+          "prevent and mitigate",
+          "prevent and mitigate identity theft",
+          "mitigate identity theft",
+          "close the account",
+          "close and reopen the account",
+          "reopen the account",
+          "decline to open",
+          "decline to open the account",
+          "do not open a new account",
+          "notify law enforcement",
+          "notify the member",
+          "file a suspicious activity report",
+          "file a sar",
+          "change passwords or account numbers",
+          "change the account number",
+          "contact the member",
+          "monitor the account",
+          "no response is warranted",
+          "determine that no response is warranted"
+        ],
+        "regex_any": [
+          "prevent\\s+and\\s+mitigate",
+          "appropriate\\s+response\\w*",
+          "commensurate\\s+with\\s+(the\\s+)?(degree\\s+of\\s+)?risk",
+          "(close|reopen|decline\\s+to\\s+open)\\s+(and\\s+reopen\\s+)?(the\\s+)?(account|new\\s+account)"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add a 'Response' section listing graduated responses commensurate with the degree of risk (monitor, contact the member, change passwords/account numbers, close and reopen the account, decline to open, notify law enforcement, file a SAR, or determine no response is warranted), per 12 CFR 717.90(d)(2)(iii)."
+    },
+    {
+      "id": "periodic_update",
+      "label": "Periodic updating of the Program",
+      "description": "The Program must be updated periodically to reflect changes in risks to members and to the safety and soundness of the credit union from identity theft (new account types, changing methods of identity theft, prior incidents, and service-provider changes).",
+      "regulatory_cite": "12 CFR 717.90(d)(2)(iv)",
+      "weight": 2,
+      "detect": {
+        "keywords_any": [
+          "update the program",
+          "update this program",
+          "updated periodically",
+          "periodically update",
+          "periodically updated",
+          "the program will be updated periodically",
+          "reviewed and updated periodically",
+          "reviewed at least annually",
+          "reviewed each year",
+          "reviewed no less than annually",
+          "reviewed on a yearly basis",
+          "reviewed every 12 months",
+          "reviewed at least once per year",
+          "reviewed on an annual basis",
+          "annual review of the program",
+          "review the program annually",
+          "reflect changes in risk",
+          "reflect changes in risks to members",
+          "changes in the methods of identity theft",
+          "changing methods of identity theft",
+          "reassess the program"
+        ],
+        "regex_any": [
+          "(updat|review)\\w*\\s+(the\\s+program\\s+)?(periodically|annually|each\\s+year|every\\s+(12\\s+months|year))",
+          "periodic\\w*\\s+(updat|review)",
+          "review\\w*\\s+(the\\s+program\\s+)?(at\\s+least\\s+)?(annual|yearly|once\\s+per\\s+year|once\\s+a\\s+year|no\\s+less\\s+than\\s+annual)"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add a 'Program Updates' section committing to periodically (at least annually) update the Program to reflect changes in identity-theft risks (new/changed account offerings, evolving fraud methods, prior incidents, and service-provider changes), per 12 CFR 717.90(d)(2)(iv)."
+    },
+    {
+      "id": "address_discrepancy",
+      "label": "Handling of CRA notices of address discrepancy",
+      "description": "If the credit union receives a notice of address discrepancy from a consumer reporting agency, it must have reasonable policies and procedures to form a reasonable belief that the consumer report relates to the consumer and, in certain circumstances, to furnish a confirmed address back to the CRA.",
+      "regulatory_cite": "12 CFR 717.82 (Subpart I); FACT Act Section 315",
+      "weight": 2,
+      "detect": {
+        "keywords_any": [
+          "notice of address discrepancy",
+          "address discrepancy",
+          "address discrepancies",
+          "reasonable belief",
+          "reasonable belief that the consumer report relates",
+          "form a reasonable belief",
+          "confirmed address",
+          "furnish an address",
+          "furnish a confirmed address",
+          "furnish the confirmed address to the consumer reporting agency",
+          "reconcile the address",
+          "reconcile the discrepancy",
+          "substantial difference",
+          "substantial difference between the address",
+          "consumer report relates to the consumer"
+        ],
+        "regex_any": [
+          "notice\\s+of\\s+address\\s+discrepanc",
+          "address\\s+discrepanc",
+          "reasonable\\s+belief\\s+that\\s+the\\s+consumer\\s+report",
+          "furnish\\w*\\s+(a\\s+|the\\s+)?confirmed\\s+address"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add procedures for handling a CRA notice of address discrepancy: form a reasonable belief that the consumer report relates to the member (reconciling the address) and furnish a confirmed address back to the CRA when required, per 12 CFR 717.82 (FACT Act Section 315)."
+    },
+    {
+      "id": "change_of_address_card",
+      "label": "Change-of-address validation for debit/credit card reissuance",
+      "description": "Card issuers must establish procedures to assess the validity of a change of address when, within a short period (at least the first 30 days after the notification), a request for an additional or replacement card follows; the card must not be issued until the address is validated or the member is notified at the former address.",
+      "regulatory_cite": "12 CFR 717.91",
+      "weight": 2,
+      "detect": {
+        "keywords_any": [
+          "change of address",
+          "change-of-address request",
+          "additional or replacement card",
+          "additional or replacement debit or credit card",
+          "replacement card",
+          "replacement debit card",
+          "replacement credit card",
+          "validate the change of address",
+          "assess the validity of the change of address",
+          "assess the validity of a change of address",
+          "notification at the former address",
+          "notify the member at the former address",
+          "notice to the cardholder at the former address",
+          "card issuer",
+          "reissue the card",
+          "before issuing the card",
+          "first 30 days",
+          "within the first 30 days after the change of address",
+          "30 days of the change of address"
+        ],
+        "regex_any": [
+          "additional\\s+or\\s+replacement\\s+(debit\\s+or\\s+credit\\s+)?card",
+          "(first\\s+)?30\\s*[-\\s]?days?\\s+(after|of)\\s+(a\\s+|the\\s+)?(notice\\s+of\\s+)?change\\s+of\\s+address",
+          "(validat|assess)\\w*\\s+(the\\s+)?(validity\\s+of\\s+(a\\s+|the\\s+)?)?change\\s+of\\s+address",
+          "(notify|notice)\\w*\\s+(the\\s+)?(member|cardholder)\\s+at\\s+the\\s+former\\s+address"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add card-issuer procedures: when a request for an additional or replacement debit/credit card follows a change-of-address request within a short window (at least the first 30 days after the change-of-address notification), validate the new address (or notify the member at the former address) before issuing the card, per 12 CFR 717.91."
+    },
+    {
+      "id": "board_admin_oversight_reporting",
+      "label": "Administration: board/management oversight and at-least-annual report",
+      "description": "The Program must be administered with involvement of the board or senior management in oversight, development, implementation and administration (717.90(e)(2)); separately, under Appendix J, Supplement A, Section VI, staff responsible for the Program must report at least annually to the board (or an appropriate committee or a designated senior management employee) on compliance with the rule and the Program's effectiveness.",
+      "regulatory_cite": "12 CFR 717.90(e)(2) (oversight); Appendix J, Supplement A, Section VI (at-least-annual report)",
+      "weight": 3,
+      "detect": {
+        "keywords_any": [
+          "oversight of the program",
+          "board oversight of the program",
+          "senior management",
+          "oversight, development, implementation and administration",
+          "responsible for implementation",
+          "responsible for the development and implementation",
+          "report to the board",
+          "report to the board of directors",
+          "annual report to the board",
+          "at least annually",
+          "report at least annually",
+          "reported to the board at least annually",
+          "reported to the board on a yearly basis",
+          "reported to the board each year",
+          "reported no less than annually",
+          "program administrator",
+          "designated employee at the level of senior management",
+          "effectiveness of the program",
+          "report on the effectiveness of the program"
+        ],
+        "regex_any": [
+          "report\\w*\\s+(to\\s+the\\s+board\\s+)?(at\\s+least\\s+)?(annual|yearly|each\\s+year|no\\s+less\\s+than\\s+annual)",
+          "oversight\\s+of\\s+the\\s+program",
+          "(annual|yearly)\\s+report\\s+(to\\s+the\\s+board)"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add an 'Administration/Oversight' section involving the board (or a board committee or designated senior management) in oversight, development, implementation and administration of the Program (12 CFR 717.90(e)(2)), and requiring a written report at least annually to the board (or an appropriate committee or designated senior-management employee) on compliance with the rule, the Program's effectiveness, service-provider arrangements, significant incidents, and recommended changes (Appendix J, Supplement A, Section VI). Do not cite the at-least-annual report to a numbered 717.90(e) subsection — it is sourced to Appendix J."
+    },
+    {
+      "id": "service_provider_oversight",
+      "label": "Oversight of service provider arrangements",
+      "description": "When an activity involving covered accounts is performed by a service provider, the credit union must exercise appropriate and effective oversight to ensure the provider conducts the activity under reasonable policies designed to detect, prevent, and mitigate identity theft.",
+      "regulatory_cite": "12 CFR 717.90(e)(4); Appendix J, Supplement A, Section VI(c)",
+      "weight": 2,
+      "detect": {
+        "keywords_any": [
+          "service provider",
+          "service providers",
+          "third party service provider",
+          "third-party service provider",
+          "vendor arrangement",
+          "vendor oversight",
+          "perform an activity in connection with covered accounts",
+          "performs an activity in connection with one or more covered accounts",
+          "contractually require",
+          "contractually require the service provider",
+          "outsourced activity",
+          "oversight of service provider arrangements",
+          "require the service provider to have policies"
+        ],
+        "regex_any": [
+          "service\\s+provider",
+          "third[\\s-]?part(y|ies)\\s+(service\\s+provider|vendor|arrangement)",
+          "vendor\\s+(arrangement|oversight)",
+          "contractual\\w*\\s+requir\\w*"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add a 'Service Providers' section requiring that any third party performing activities involving covered accounts do so under policies reasonably designed to detect, prevent, and mitigate identity theft (e.g., by contract requiring the provider to report red flags), per 12 CFR 717.90(e)(4)."
+    },
+    {
+      "id": "staff_training",
+      "label": "Staff training on the Program",
+      "description": "Relevant staff must be trained, as necessary, to effectively implement the Identity Theft Prevention Program.",
+      "regulatory_cite": "12 CFR 717.90(e)(3); Appendix J, Supplement A, Section VI(b)",
+      "weight": 2,
+      "detect": {
+        "keywords_any": [
+          "train relevant staff",
+          "train relevant staff, as necessary",
+          "staff training",
+          "employee training",
+          "train staff",
+          "train employees",
+          "employees are trained",
+          "staff are trained",
+          "personnel are trained",
+          "as necessary to effectively implement",
+          "training on the program",
+          "training on the identity theft prevention program",
+          "red flag training",
+          "red flags training",
+          "identity theft training",
+          "trained to recognize red flags"
+        ],
+        "regex_any": [
+          "train\\w*\\s+(relevant\\s+)?(staff|employees|personnel)",
+          "(staff|employee|personnel)\\s+(are\\s+)?train\\w*",
+          "training\\s+on\\s+the\\s+(program|identity\\s+theft)"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add a 'Training' section requiring that relevant staff be trained, as necessary, to effectively implement the Program (recognizing red flags, applying detection procedures, and responding appropriately), per 12 CFR 717.90(e)(3) and Appendix J."
+    },
+    {
+      "id": "sar_referral_linkage",
+      "label": "Linkage to SAR filing / fraud referral",
+      "description": "The Program should connect identity-theft detection to the credit union's BSA Suspicious Activity Report process or internal fraud-referral channel as one of the appropriate responses.",
+      "regulatory_cite": "12 CFR 717.90(d)(2)(iii); NCUA 12 CFR Part 748 / 31 CFR 1020.320 (SAR)",
+      "weight": 1,
+      "detect": {
+        "keywords_any": [
+          "suspicious activity report",
+          "file a sar",
+          "file a suspicious activity report",
+          "bsa officer",
+          "bsa compliance officer",
+          "bsa/aml officer",
+          "fraud department",
+          "fraud referral",
+          "refer to law enforcement",
+          "refer to the bsa officer",
+          "fincen sar",
+          "sar filing"
+        ],
+        "regex_any": [
+          "suspicious\\s+activity\\s+report",
+          "file\\s+a\\s+sar\\b",
+          "bsa\\s*/?\\s*(aml\\s+)?(compliance\\s+)?officer"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Reference the credit union's SAR/fraud-referral process as a response to confirmed or suspected identity theft, coordinating the Red Flags response with the credit union's BSA Suspicious Activity Report obligations under NCUA 12 CFR Part 748 (which incorporates 31 CFR 1020.320)."
+    }
+  ],
+  "red_flags": [
+    {
+      "id": "stale_reg_citation_non_ncua",
+      "label": "Cites the FTC/banking-agency Red Flags rule (16 CFR 681 / 12 CFR 222) instead of NCUA's rule",
+      "suggestion": "For a federally insured credit union, cite NCUA's rule at 12 CFR Part 717, Subpart J and Appendix J. References to 16 CFR 681 (FTC) or Regulation V at 12 CFR 222 (FRB) suggest the policy was copied from a non-CU template and may not reflect the NCUA-supervised framework.",
+      "weight": 1,
+      "keywords_any": [
+        "16 cfr 681",
+        "12 cfr 222",
+        "regulation v red flags",
+        "ftc red flags rule",
+        "occ red flags",
+        "fdic red flags",
+        "ots red flags"
+      ],
+      "regex_any": [
+        "16\\s*c\\.?f\\.?r\\.?\\s*(part\\s*)?681",
+        "12\\s*c\\.?f\\.?r\\.?\\s*(part\\s*)?222",
+        "(occ|fdic|ots)\\s+red\\s+flags?"
+      ]
+    },
+    {
+      "id": "bank_only_framing",
+      "label": "Document uses bank/customer framing instead of credit-union/member framing",
+      "suggestion": "This Program is for a federally insured credit union supervised by the NCUA. Recurring use of 'bank', 'banking customer', 'checking/deposit account', or references to the OCC/FDIC/OTS indicates the policy was adapted from a bank template; reframe to credit-union terms ('member', 'share draft account', 'share account', 'board of directors') and the NCUA framework.",
+      "weight": 1,
+      "keywords_any": [
+        "our bank",
+        "the bank's",
+        "bank's customers",
+        "banking customer",
+        "checking account",
+        "deposit account",
+        "office of the comptroller of the currency",
+        "fdic-insured",
+        "fdic insured"
+      ],
+      "regex_any": [
+        "\\b(our|the)\\s+bank('?s)?\\b",
+        "office\\s+of\\s+the\\s+comptroller",
+        "fdic[\\s-]?insured"
+      ]
+    },
+    {
+      "id": "wrong_card_validation_window",
+      "label": "Change-of-address card validation window stated as longer than the rule's 30-day floor",
+      "suggestion": "The card-issuer rule (12 CFR 717.91) requires validating an address change when a request for an additional/replacement card follows during at least the first 30 days after the change-of-address notification. A materially longer trigger window (e.g., 45/60/90 days) misstates the control as weaker than the regulation; confirm the policy covers at least the first 30 days.",
+      "weight": 2,
+      "keywords_any": [
+        "within 45 days of a change of address",
+        "within 60 days of a change of address",
+        "within 90 days of a change of address",
+        "first 60 days after",
+        "first 90 days after"
+      ],
+      "regex_any": [
+        "(45|60|90)\\s*[-\\s]?days?\\s+(of|after)\\s+(a\\s+)?(notice\\s+of\\s+)?change\\s+of\\s+address",
+        "first\\s+(45|60|90)\\s*[-\\s]?days?\\s+after"
+      ]
+    },
+    {
+      "id": "no_periodic_update_stated",
+      "label": "Program states it is static / one-time with no periodic update commitment",
+      "suggestion": "An Identity Theft Prevention Program must be updated periodically per 12 CFR 717.90(d)(2)(iv). Language describing the Program as final or not subject to ongoing review contradicts the rule; add a periodic (at least annual) review and update commitment.",
+      "weight": 2,
+      "keywords_any": [
+        "does not require updating",
+        "no further review",
+        "one-time program",
+        "will not be updated",
+        "not subject to periodic review",
+        "no annual review is required"
+      ],
+      "regex_any": [
+        "no\\s+(further\\s+)?(review|updat\\w+)\\s+(is\\s+)?(required|necessary)",
+        "(one[\\s-]?time|static)\\s+program"
+      ]
+    },
+    {
+      "id": "annual_report_omitted_or_weaker",
+      "label": "Reporting cadence to the board described as less frequent than annual",
+      "suggestion": "Appendix J, Supplement A, Section VI requires staff to report to the board (or an appropriate committee or designated senior-management employee) at least annually on compliance with 12 CFR 717.90. Cadences such as 'every two/three years', 'biennial', or 'as needed' do not meet the at-least-annual standard; correct the reporting frequency.",
+      "weight": 2,
+      "keywords_any": [
+        "report every two years",
+        "report every three years",
+        "biennial report",
+        "triennial report",
+        "reported as needed to the board",
+        "report to the board every other year"
+      ],
+      "regex_any": [
+        "report\\w*\\s+(to\\s+the\\s+board\\s+)?(every\\s+(two|three|2|3|other)\\s+years?|bienniall?y?|trienniall?y?)"
+      ]
+    },
+    {
+      "id": "wrong_sar_filing_deadline",
+      "label": "States a SAR filing deadline other than 30 days as a Red Flags response",
+      "suggestion": "When the Program references the SAR process as a response, the SAR must be filed within 30 calendar days of initial detection of facts that may constitute a basis for filing (60 days if no suspect is identified). Deadlines such as 10, 15, 45, or 90 days misstate the SAR rule (NCUA 12 CFR Part 748 / 31 CFR 1020.320); correct to 30 days.",
+      "weight": 1,
+      "keywords_any": [
+        "sar within 10 days",
+        "sar within 15 days",
+        "sar within 45 days",
+        "sar within 90 days",
+        "file a sar within 90 days of detection"
+      ],
+      "regex_any": [
+        "s\\.?a\\.?r\\.?\\s+within\\s+(10|15|45|90)\\s+days",
+        "suspicious\\s+activity\\s+report\\s+within\\s+(10|15|45|90)\\s+days"
+      ]
+    }
+  ],
+  "scoring_notes": "Verified against the current eCFR/Cornell LII text of 12 CFR 717.90, 717.91, and 717.82 (Subpart I). Citation structure confirmed accurate: the four mandatory Program elements are at 717.90(d)(2)(i)=identify/incorporate relevant Red Flags, (ii)=detect, (iii)=respond to prevent and mitigate, (iv)=update periodically; administration duties at 717.90(e)(1)=initial board (or board-committee / designated senior management) approval, (e)(2)=board/senior-management involvement in oversight/development/implementation/administration, (e)(3)=train staff, (e)(4)=oversight of service-provider arrangements. The at-least-annual report to the board is sourced ONLY to Appendix J, Supplement A, Section VI (Reports), NOT to any numbered 717.90(e) subsection — the board_admin_oversight_reporting element therefore cites (e)(2) for oversight and Appendix J Section VI for the annual report separately. 717.91 confirmed to use 'during at least the first 30 days' as the floor (so the wrong_card_validation_window red flag fires only on materially LONGER windows of 45/60/90 days, not on the correct 30). Address-discrepancy duties are in Subpart I at 717.82 (FACT Act Section 315), not in Subpart J. CORRECTIONS APPLIED versus the draft: (1) removed 'approved by the supervisory committee' / 'approved by an appropriate committee of the supervisory committee' as a board-approval synonym in written_program_board_approval — under 717.90(e)(1) the approving body is the board, a board committee, or designated senior management, NOT the supervisory committee, so accepting that phrasing would have falsely credited a non-compliant approval; the suggestion now flags this explicitly. (2) Tightened the service_provider_oversight regex so bare 'third party'/'third-party' no longer fires on any document — it now requires 'third party' to be followed by service provider / vendor / arrangement, removing an over-match. (3) Removed bare 'customer'/'customers' framing from rf_cat_unusual_use and rf_cat_notices regex/keywords where it was the primary term (kept the permissible 'account holder' variant) to keep detection CU-framed; 'customer identification program'/'CIP' is retained in detection_procedures only because CIP is the actual BSA term CUs use even though the CU-preferred phrasing is 'member identification program' (now listed first). (4) Re-anchored the SAR linkage citation and the wrong_sar_filing_deadline red flag to NCUA 12 CFR Part 748 (which incorporates 31 CFR 1020.320) rather than citing the Treasury rule alone, since Part 748 is the NCUA SAR authority for credit unions. (5) Made the bank_only_framing red flag tolerant of 'fdic insured' (no hyphen) and removed the bare token 'occ' from keywords_any (it was prone to substring noise) while keeping 'office of the comptroller of the currency' and the OCC-in-context regex. (6) wrong_sar_filing_deadline keyword list de-duplicated (the original listed a contradictory 'file a sar within 60 days of detection' which is actually a CORRECT no-suspect-identified deadline and would have flagged a compliant statement — replaced with 'within 90 days of detection'). All regex were validated as Python-compatible (escaped backslashes, balanced groups, valid alternation). Each element keeps min_any_hits=1 so any single realistic CU-policy phrasing (share draft account, share/savings account, member, the permissible 'account holder' variant, and annual-review variants such as 'reviewed at least annually'/'reviewed each year'/'reviewed every 12 months') marks the element present and avoids false-missing on a compliant CU policy. Bare generic single words ('policy','member','account','procedure','credit union','sar','forged','training','third party') are intentionally excluded from firing alone so the area does not match near-any document and doc_match stays discriminating (min_content_hits=3 across red-flags-specific terms). Weighting by regulatory criticality: weight-3 = the load-bearing requirements an examiner cites first (board-approved/adopted written Program, identification of covered accounts, detection procedures, response procedures, and administration/oversight with the at-least-annual board report) — a document missing any should fail regardless of lower-weight coverage. The five Appendix J red-flag categories plus address-discrepancy (717.82) and card-issuer change-of-address (717.91) controls are weight-2; SAR linkage is weight-1 supporting context. 16 required_elements, within the 10-16 target, covering all four (d)(2) Program elements, all five Appendix J red-flag categories, both FACT Act Section 114/315 address controls, and all four (e) administration duties."
+}

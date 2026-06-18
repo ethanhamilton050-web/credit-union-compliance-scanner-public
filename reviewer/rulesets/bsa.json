@@ -1,0 +1,887 @@
+{
+  "area_id": "bsa",
+  "area_name": "Bank Secrecy Act (BSA) / Anti-Money Laundering Program",
+  "abbrev": "BSA",
+  "applicability": "core",
+  "regulatory_basis": [
+    "12 CFR 748.2 (NCUA procedures for monitoring Bank Secrecy Act compliance)",
+    "12 CFR Part 748 (NCUA security program, report of crime/catastrophic act/cyber incident, and BSA compliance)",
+    "31 CFR Chapter X (FinCEN BSA/AML regulations applicable to credit unions)",
+    "31 USC 5311 et seq. (Bank Secrecy Act)",
+    "31 CFR Part 1020 (FinCEN rules for banks, which by definition at 31 CFR 1010.100(d) include credit unions)",
+    "31 CFR 1010.430 and 31 CFR 1020.320(d) (BSA recordkeeping and SAR retention)",
+    "31 CFR Part 501 (OFAC Reporting, Procedures and Penalties)",
+    "FFIEC BSA/AML Examination Manual",
+    "NCUA Examiner's Guide – BSA/AML and NCUA Letters to Credit Unions on BSA/AML"
+  ],
+  "doc_match": {
+    "filename_keywords": [
+      "bsa",
+      "aml",
+      "bsa-aml",
+      "bsa_aml",
+      "bank secrecy",
+      "anti-money",
+      "anti money",
+      "currency transaction",
+      "suspicious activity",
+      "sar",
+      "ctr",
+      "fincen",
+      "ofac"
+    ],
+    "content_keywords": [
+      "bank secrecy act",
+      "anti-money laundering",
+      "anti money laundering",
+      "bsa compliance officer",
+      "bsa/aml compliance officer",
+      "aml/cft officer",
+      "suspicious activity report",
+      "currency transaction report",
+      "31 cfr",
+      "12 cfr 748",
+      "748.2",
+      "fincen",
+      "money laundering",
+      "314(a)",
+      "ofac",
+      "beneficial owner",
+      "member due diligence",
+      "customer due diligence",
+      "member identification program",
+      "credit union's board of directors",
+      "supervisory committee"
+    ],
+    "min_content_hits": 3
+  },
+  "required_elements": [
+    {
+      "id": "bsa_officer",
+      "label": "Designated BSA/AML Compliance Officer",
+      "description": "A specific individual is designated as the credit union's BSA/AML (AML/CFT) Compliance Officer responsible for coordinating and monitoring day-to-day BSA compliance, with defined authority, independence, and resources to administer the program.",
+      "regulatory_cite": "12 CFR 748.2(c)(3); FFIEC BSA/AML Manual",
+      "weight": 3,
+      "detect": {
+        "keywords_any": [
+          "bsa compliance officer",
+          "bsa officer",
+          "bsa/aml compliance officer",
+          "bsa/aml officer",
+          "bsa-aml compliance officer",
+          "aml compliance officer",
+          "aml officer",
+          "aml/cft officer",
+          "aml/cft compliance officer",
+          "designated compliance officer",
+          "designated bsa officer",
+          "designated bsa compliance officer",
+          "compliance officer responsible for bsa",
+          "responsible for the bsa program",
+          "responsible for administering the bsa",
+          "responsible for coordinating and monitoring day-to-day",
+          "appoint a bsa officer",
+          "appointment of a bsa officer",
+          "designate a bsa officer",
+          "designate an individual responsible",
+          "designation of the bsa compliance officer",
+          "bsa coordinator",
+          "bsa/aml coordinator",
+          "individual designated to administer",
+          "officer charged with bsa compliance"
+        ],
+        "regex_any": [
+          "bsa[\\s/-]*(aml)?[\\s/-]*compliance\\s+officer",
+          "aml/cft\\s+(compliance\\s+)?officer",
+          "(designat|appoint)\\w*[^.]{0,40}bsa[^.]{0,20}officer"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Designate a qualified BSA/AML Compliance Officer by title and document their authority, independence, and resources to coordinate and monitor the credit union's day-to-day BSA/AML program, as required by 12 CFR 748.2(c)(3)."
+    },
+    {
+      "id": "board_approval",
+      "label": "Board-approved, written BSA program reflected in the minutes",
+      "description": "The BSA program is in writing, approved by the credit union's board of directors, and reflected in the credit union's minutes.",
+      "regulatory_cite": "12 CFR 748.2(b)",
+      "weight": 3,
+      "detect": {
+        "keywords_any": [
+          "board of directors",
+          "board-approved",
+          "board approved",
+          "approved by the board",
+          "approved by the credit union's board",
+          "approved by the board of directors",
+          "board approval",
+          "approval of the board",
+          "board has approved",
+          "board has adopted",
+          "adopted by the board",
+          "reflected in the credit union's minutes",
+          "reflected in the minutes",
+          "documented in the board minutes",
+          "recorded in the board minutes",
+          "noted in the minutes",
+          "board minutes",
+          "written bsa program",
+          "written bsa/aml program",
+          "written program approved",
+          "reviewed and approved by the board"
+        ],
+        "regex_any": [
+          "board\\s+(of\\s+directors\\s+)?(has\\s+)?(approv|adopt)\\w*",
+          "(approv|adopt)\\w*\\s+by\\s+the\\s+(credit\\s+union'?s?\\s+)?board",
+          "reflected\\s+in\\s+the[^.]{0,20}minutes"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "State that this written BSA program is approved by the credit union's board of directors and reflected in the credit union's minutes, per 12 CFR 748.2(b)."
+    },
+    {
+      "id": "internal_controls",
+      "label": "System of internal controls",
+      "description": "A system of internal controls (policies, procedures, and processes) designed to assure ongoing BSA compliance and to identify, monitor, and control money-laundering and terrorist-financing risk at the credit union.",
+      "regulatory_cite": "12 CFR 748.2(c)(1); 31 CFR 1020.210",
+      "weight": 3,
+      "detect": {
+        "keywords_any": [
+          "internal controls",
+          "system of internal control",
+          "system of internal controls",
+          "policies, procedures",
+          "policies and procedures",
+          "policies, procedures, and processes",
+          "controls to assure compliance",
+          "controls to assure ongoing compliance",
+          "controls to ensure compliance",
+          "controls designed to",
+          "transaction monitoring",
+          "monitor member transactions",
+          "monitor member activity",
+          "monitor transactions",
+          "ongoing compliance",
+          "assure ongoing compliance",
+          "ensure ongoing compliance",
+          "monitoring processes",
+          "monitoring systems",
+          "detect and control",
+          "identify, monitor, and control"
+        ],
+        "regex_any": [
+          "internal\\s+controls?",
+          "system\\s+of\\s+internal\\s+control",
+          "policies\\s*,?\\s+(and\\s+)?procedures"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add a system of internal controls (policies, procedures, and monitoring processes) designed to assure ongoing BSA compliance and to identify, monitor, and control ML/TF risk, as required by 12 CFR 748.2(c)(1)."
+    },
+    {
+      "id": "independent_testing",
+      "label": "Independent testing / audit",
+      "description": "Periodic independent testing of the BSA program conducted by credit union personnel or outside parties – e.g., internal audit, the supervisory committee, or a qualified outside party not involved in the day-to-day BSA functions of the credit union.",
+      "regulatory_cite": "12 CFR 748.2(c)(2)",
+      "weight": 3,
+      "detect": {
+        "keywords_any": [
+          "independent testing",
+          "independent test",
+          "independent audit",
+          "independent review",
+          "independently tested",
+          "bsa audit",
+          "bsa/aml audit",
+          "aml audit",
+          "tested by",
+          "tested independently",
+          "audited independently",
+          "qualified outside party",
+          "qualified third party",
+          "outside parties",
+          "third-party audit",
+          "third party audit",
+          "external audit",
+          "outside auditor",
+          "supervisory committee audit",
+          "supervisory committee review",
+          "reviewed by the supervisory committee",
+          "internal audit function",
+          "periodic independent testing"
+        ],
+        "regex_any": [
+          "independent\\w*\\s+(test|audit|review)",
+          "supervisory\\s+committee[^.]{0,40}(audit|test|review)"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Require periodic independent testing of the BSA program, conducted by credit union personnel or outside parties (such as internal audit, the supervisory committee, or a qualified third party independent of day-to-day BSA functions), per 12 CFR 748.2(c)(2)."
+    },
+    {
+      "id": "training",
+      "label": "Ongoing BSA/AML training",
+      "description": "Ongoing training is provided to appropriate credit union personnel (and the board) covering BSA/AML responsibilities, with frequency and recordkeeping of attendance.",
+      "regulatory_cite": "12 CFR 748.2(c)(4)",
+      "weight": 3,
+      "detect": {
+        "keywords_any": [
+          "ongoing training",
+          "bsa training",
+          "bsa/aml training",
+          "aml training",
+          "aml/cft training",
+          "annual training",
+          "annual bsa training",
+          "training program",
+          "training is provided",
+          "training will be provided",
+          "train employees",
+          "train staff",
+          "train personnel",
+          "staff training",
+          "employee training",
+          "training of personnel",
+          "training of appropriate personnel",
+          "training for appropriate staff",
+          "training for appropriate personnel",
+          "board training",
+          "training for the board",
+          "periodic training",
+          "recurring training",
+          "training records",
+          "attendance records"
+        ],
+        "regex_any": [
+          "(bsa|aml|aml/cft|ongoing|annual|periodic|recurring)\\s+training",
+          "train\\w*\\s+(employees|staff|personnel|appropriate)"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add an ongoing training program for appropriate credit union personnel and the board on BSA/AML obligations, specifying frequency and retention of training records, per 12 CFR 748.2(c)(4)."
+    },
+    {
+      "id": "risk_assessment",
+      "label": "BSA/AML risk assessment",
+      "description": "A documented, periodically updated risk assessment of the credit union's products, services, members, geographies, and delivery channels that drives the scope of the BSA program.",
+      "regulatory_cite": "FFIEC BSA/AML Manual; 31 CFR 1020.210",
+      "weight": 2,
+      "detect": {
+        "keywords_any": [
+          "risk assessment",
+          "bsa risk assessment",
+          "bsa/aml risk assessment",
+          "aml risk assessment",
+          "money laundering risk assessment",
+          "risk-based approach",
+          "risk based approach",
+          "money laundering risk",
+          "ml/tf risk",
+          "assess the risk",
+          "assess money laundering risk",
+          "assessment of risk",
+          "inherent risk",
+          "residual risk",
+          "risk profile",
+          "member risk rating",
+          "risk rating of members",
+          "products, services, members",
+          "high-risk members",
+          "high risk members",
+          "high-risk products"
+        ],
+        "regex_any": [
+          "risk\\s+assessment",
+          "risk[\\s-]+based\\s+approach",
+          "ml/tf\\s+risk"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add a documented, periodically updated BSA/AML risk assessment covering the credit union's products, services, members, geographies, and channels that drives program scope, consistent with the FFIEC BSA/AML Manual."
+    },
+    {
+      "id": "cip_cdd",
+      "label": "Member Identification Program (CIP/MIP), Member Due Diligence & beneficial ownership",
+      "description": "Member (Customer) Identification Program, ongoing member due diligence, and beneficial-ownership identification for legal entity members at account opening (and on a risk basis thereafter).",
+      "regulatory_cite": "31 CFR 1020.220 (CIP); 31 CFR 1010.230 (beneficial ownership)",
+      "weight": 3,
+      "detect": {
+        "keywords_any": [
+          "member identification program",
+          "customer identification program",
+          "member id program",
+          "cip",
+          "mip",
+          "member due diligence",
+          "customer due diligence",
+          "cdd",
+          "enhanced due diligence",
+          "edd",
+          "beneficial owner",
+          "beneficial ownership",
+          "ownership prong",
+          "control prong",
+          "know your member",
+          "know your customer",
+          "kyc",
+          "legal entity member",
+          "legal entity customer",
+          "verify the identity",
+          "verify member identity",
+          "verify the member's identity",
+          "identify and verify",
+          "account holder identity"
+        ],
+        "regex_any": [
+          "(member|customer)\\s+(identification|due\\s+diligence)",
+          "beneficial\\s+owner\\w*",
+          "(ownership|control)\\s+prong"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add a Member (Customer) Identification Program, ongoing member due diligence, and beneficial-ownership identification for legal entity members at account opening, per 31 CFR 1020.220 and 31 CFR 1010.230."
+    },
+    {
+      "id": "sar_filing",
+      "label": "SAR filing process",
+      "description": "Procedures for detecting, investigating, and filing Suspicious Activity Reports within 30 calendar days of initial detection, including the reporting thresholds: any amount involving insider abuse; $5,000 or more when a suspect can be identified; and $25,000 or more regardless of whether a suspect can be identified.",
+      "regulatory_cite": "31 CFR 1020.320",
+      "weight": 3,
+      "detect": {
+        "keywords_any": [
+          "suspicious activity report",
+          "sar filing",
+          "sar reporting",
+          "file a sar",
+          "filing a sar",
+          "file a suspicious activity report",
+          "filing of sars",
+          "suspicious activity reporting",
+          "report suspicious activity",
+          "reporting suspicious activity",
+          "detect suspicious activity",
+          "detection of suspicious",
+          "identify suspicious activity",
+          "investigate suspicious activity",
+          "30 calendar days",
+          "within 30 days",
+          "within 30 calendar days",
+          "thirty calendar days",
+          "initial detection",
+          "date of initial detection",
+          "no later than 30 days"
+        ],
+        "regex_any": [
+          "30\\s+(calendar\\s+)?days",
+          "thirty\\s+(calendar\\s+)?days",
+          "suspicious\\s+activity\\s+report"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add SAR procedures covering detection, investigation, and filing within 30 calendar days of initial detection (extendable to no more than 60 days when no suspect is identified), and state the reporting thresholds ($5,000 or more with an identifiable suspect; $25,000 or more regardless of suspect; any amount for insider abuse), per 31 CFR 1020.320."
+    },
+    {
+      "id": "sar_confidentiality",
+      "label": "SAR confidentiality / no-tipping-off",
+      "description": "Prohibition on disclosing that a SAR has been filed or its contents, including the rule against tipping off the subject (member or non-member).",
+      "regulatory_cite": "31 CFR 1020.320(e); 31 USC 5318(g)(2)",
+      "weight": 3,
+      "detect": {
+        "keywords_any": [
+          "sar confidentiality",
+          "confidentiality of sar",
+          "confidentiality of a sar",
+          "sar is confidential",
+          "sars are confidential",
+          "shall not disclose",
+          "may not disclose",
+          "prohibited from disclosing",
+          "prohibition on disclosure",
+          "tipping off",
+          "tipping-off",
+          "tip off the subject",
+          "disclose the existence of a sar",
+          "existence of a sar",
+          "confidential and may not be disclosed",
+          "unauthorized disclosure of a sar",
+          "no person shall disclose",
+          "not notify the member",
+          "shall not inform the member"
+        ],
+        "regex_any": [
+          "(shall|may|must)\\s+not\\s+disclose",
+          "tipping[\\s-]?off",
+          "confidential\\w*[^.]{0,30}sar"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add SAR confidentiality language prohibiting disclosure of the existence or contents of a SAR (including tipping off the subject member or non-member), per 31 CFR 1020.320(e) and 31 USC 5318(g)(2)."
+    },
+    {
+      "id": "ctr_filing",
+      "label": "CTR filing & $10,000 threshold",
+      "description": "Procedures to file Currency Transaction Reports for currency (cash) transactions exceeding $10,000 in one business day, filed within 15 days.",
+      "regulatory_cite": "31 CFR 1010.311; 31 CFR 1010.306",
+      "weight": 3,
+      "detect": {
+        "keywords_any": [
+          "currency transaction report",
+          "ctr filing",
+          "ctr reporting",
+          "file a ctr",
+          "filing a ctr",
+          "file a currency transaction report",
+          "filing of ctrs",
+          "10,000 in currency",
+          "more than $10,000",
+          "exceeding $10,000",
+          "in excess of $10,000",
+          "over $10,000 in currency",
+          "over $10,000 in cash",
+          "cash transactions over",
+          "currency transactions over",
+          "currency transactions exceeding",
+          "within 15 days",
+          "within 15 calendar days",
+          "fifteen calendar days",
+          "single business day",
+          "one business day"
+        ],
+        "regex_any": [
+          "\\$\\s?10,?000",
+          "15\\s+(calendar\\s+)?days",
+          "fifteen\\s+(calendar\\s+)?days",
+          "currency\\s+transaction\\s+report"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add CTR procedures requiring a CTR for currency transactions exceeding $10,000 in a single business day, filed within 15 days, per 31 CFR 1010.311 and 1010.306."
+    },
+    {
+      "id": "ctr_aggregation",
+      "label": "CTR aggregation of multiple transactions",
+      "description": "Multiple currency transactions are aggregated when the total exceeds $10,000 by or on behalf of the same person in one business day.",
+      "regulatory_cite": "31 CFR 1010.313",
+      "weight": 2,
+      "detect": {
+        "keywords_any": [
+          "aggregate transactions",
+          "aggregate currency transactions",
+          "aggregation of transactions",
+          "aggregated transactions",
+          "aggregate multiple transactions",
+          "multiple currency transactions",
+          "multiple cash transactions",
+          "on behalf of the same person",
+          "by or on behalf of the same",
+          "by the same person",
+          "by the same member",
+          "in one business day",
+          "in a single business day",
+          "combine transactions",
+          "total currency transactions",
+          "total cash transactions",
+          "same person in one"
+        ],
+        "regex_any": [
+          "aggregat\\w+",
+          "(same\\s+person|same\\s+member)[^.]{0,30}(business\\s+day|one\\s+day)"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add aggregation rules requiring multiple currency transactions totaling more than $10,000 by or on behalf of the same person in one business day to be aggregated and reported, per 31 CFR 1010.313."
+    },
+    {
+      "id": "structuring",
+      "label": "Anti-structuring awareness",
+      "description": "Recognition that structuring transactions to evade CTR reporting is prohibited and must be detected and reported.",
+      "regulatory_cite": "31 CFR 1010.314; 31 USC 5324",
+      "weight": 2,
+      "detect": {
+        "keywords_any": [
+          "structuring",
+          "structure transactions",
+          "structured transactions",
+          "structure currency transactions",
+          "evade reporting",
+          "evade the reporting",
+          "evade the ctr",
+          "evading the reporting requirement",
+          "avoid the ctr",
+          "avoid ctr reporting",
+          "avoid filing a ctr",
+          "circumvent the reporting",
+          "breaking up transactions",
+          "breaking transactions into",
+          "splitting transactions",
+          "anti-structuring",
+          "anti structuring",
+          "prohibition on structuring"
+        ],
+        "regex_any": [
+          "structur\\w+",
+          "(evade|avoid|circumvent)[^.]{0,30}(ctr|report)"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add anti-structuring language recognizing that breaking up transactions to evade CTR reporting is illegal and must be detected and reported, per 31 CFR 1010.314 and 31 USC 5324."
+    },
+    {
+      "id": "ctr_exemptions",
+      "label": "CTR exemptions (Phase I / Phase II)",
+      "description": "Process for designating exempt persons from CTR filing and biennial renewal where applicable.",
+      "regulatory_cite": "31 CFR 1020.315",
+      "weight": 1,
+      "detect": {
+        "keywords_any": [
+          "exempt person",
+          "exempt persons",
+          "exempt member",
+          "ctr exemption",
+          "ctr exemptions",
+          "exemption from ctr",
+          "phase i exempt",
+          "phase ii exempt",
+          "phase i exemption",
+          "phase ii exemption",
+          "exemption from currency transaction",
+          "exemption from currency transaction reporting",
+          "designation of exempt",
+          "designate exempt persons",
+          "biennial renewal",
+          "biennial review of exemptions",
+          "exempt from ctr filing",
+          "non-listed business"
+        ],
+        "regex_any": [
+          "exempt\\s+person\\w*",
+          "phase\\s+(i|ii|1|2)\\s+exempt"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "If the credit union grants CTR exemptions, document the Phase I/Phase II exempt-person designation and biennial renewal process, per 31 CFR 1020.315."
+    },
+    {
+      "id": "monetary_instrument_recordkeeping",
+      "label": "Monetary instrument recordkeeping ($3,000-$10,000)",
+      "description": "Recordkeeping for sales of monetary instruments (cashier's checks, money orders, traveler's checks, official checks) purchased with currency in amounts of $3,000 through $10,000.",
+      "regulatory_cite": "31 CFR 1010.415",
+      "weight": 2,
+      "detect": {
+        "keywords_any": [
+          "monetary instrument",
+          "monetary instruments",
+          "monetary instrument log",
+          "monetary instrument recordkeeping",
+          "cashier's check",
+          "cashiers check",
+          "cashier's checks",
+          "official check",
+          "money order",
+          "money orders",
+          "traveler's check",
+          "travelers check",
+          "traveler's checks",
+          "instrument log",
+          "3,000 to $10,000",
+          "$3,000 to $10,000",
+          "between $3,000 and $10,000",
+          "purchase of monetary instruments",
+          "sale of monetary instruments",
+          "purchased with currency"
+        ],
+        "regex_any": [
+          "\\$\\s?3,?000\\b",
+          "monetary\\s+instrument\\w*"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add monetary-instrument recordkeeping for currency purchases of cashier's checks, money orders, and traveler's checks in amounts of $3,000 through $10,000, per 31 CFR 1010.415."
+    },
+    {
+      "id": "funds_transfer_travel_rule",
+      "label": "Funds-transfer recordkeeping & Travel Rule ($3,000)",
+      "description": "Recordkeeping and the Travel Rule requiring transmittal of originator/beneficiary information for funds transfers of $3,000 or more.",
+      "regulatory_cite": "31 CFR 1010.410(e)-(f)",
+      "weight": 2,
+      "detect": {
+        "keywords_any": [
+          "travel rule",
+          "the travel rule",
+          "funds transfer recordkeeping",
+          "funds-transfer recordkeeping",
+          "wire transfer recordkeeping",
+          "wire transfer records",
+          "transmittal of funds",
+          "transmittal order",
+          "originator information",
+          "originator's information",
+          "beneficiary information",
+          "transmittor information",
+          "transmittor",
+          "$3,000 or more",
+          "3,000 or more",
+          "recordkeeping and travel rule",
+          "recordkeeping rule for funds transfers"
+        ],
+        "regex_any": [
+          "\\$\\s?3,?000\\b",
+          "travel\\s+rule"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add funds-transfer recordkeeping and the Travel Rule requiring originator/beneficiary information for transmittals of $3,000 or more, per 31 CFR 1010.410(e)-(f)."
+    },
+    {
+      "id": "info_sharing_314",
+      "label": "Section 314(a) requests & 314(b) information sharing",
+      "description": "Procedures for responding to mandatory FinCEN 314(a) information requests (search timeframe and confidentiality) and, if elected, voluntary 314(b) information sharing under the safe harbor.",
+      "regulatory_cite": "31 CFR 1010.520 (314(a)); 31 CFR 1010.540 (314(b))",
+      "weight": 2,
+      "detect": {
+        "keywords_any": [
+          "314(a)",
+          "314 (a)",
+          "section 314(a)",
+          "314a request",
+          "314(a) request",
+          "fincen information request",
+          "fincen 314(a)",
+          "named subjects",
+          "search our records",
+          "search the credit union's records",
+          "match against named subjects",
+          "314(b)",
+          "314 (b)",
+          "section 314(b)",
+          "voluntary information sharing",
+          "information sharing among financial institutions",
+          "information sharing between financial institutions",
+          "safe harbor",
+          "314(b) safe harbor"
+        ],
+        "regex_any": [
+          "314\\s?\\(\\s?a\\s?\\)",
+          "314\\s?\\(\\s?b\\s?\\)"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add 314(a) procedures for searching the credit union's records against FinCEN requests within the required timeframe and maintaining confidentiality (31 CFR 1010.520); if electing voluntary information sharing, document 314(b) participation, notice to FinCEN, and the safe-harbor conditions (31 CFR 1010.540)."
+    },
+    {
+      "id": "ofac",
+      "label": "OFAC sanctions screening",
+      "description": "Screening members and transactions against OFAC SDN/sanctions lists, blocking/rejecting prohibited transactions, and reporting blocked or rejected transactions to OFAC within 10 business days.",
+      "regulatory_cite": "31 CFR Chapter V; 31 CFR 501.603 and 501.604 (OFAC blocked/rejected transaction reporting)",
+      "weight": 2,
+      "detect": {
+        "keywords_any": [
+          "ofac",
+          "office of foreign assets control",
+          "ofac screening",
+          "ofac compliance",
+          "sdn list",
+          "sdn",
+          "specially designated nationals",
+          "specially designated nationals list",
+          "sanctions screening",
+          "sanctions list",
+          "sanctions program",
+          "screen members against",
+          "screen against the sdn",
+          "blocked persons",
+          "blocked property",
+          "block or reject",
+          "reject the transaction",
+          "blocked transaction",
+          "10 business days",
+          "within 10 business days"
+        ],
+        "regex_any": [
+          "\\bofac\\b",
+          "specially\\s+designated\\s+nationals",
+          "10\\s+business\\s+days"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add OFAC screening procedures for members and transactions against the SDN/sanctions lists, with blocking/rejecting and reporting blocked or rejected transactions to OFAC within 10 business days, per 31 CFR Chapter V and 31 CFR 501.603-501.604."
+    },
+    {
+      "id": "recordkeeping_retention",
+      "label": "Five-year recordkeeping retention",
+      "description": "BSA records (SARs, CTRs, and supporting documentation) are retained for at least five years.",
+      "regulatory_cite": "31 CFR 1010.430; 31 CFR 1020.320(d)",
+      "weight": 2,
+      "detect": {
+        "keywords_any": [
+          "five years",
+          "5 years",
+          "five (5) years",
+          "retained for at least five",
+          "retained for at least 5 years",
+          "retained for five years",
+          "retain records for five",
+          "retain records for at least five",
+          "minimum of five years",
+          "no less than five years",
+          "retention period",
+          "record retention",
+          "records retention",
+          "retain records for",
+          "retain the records",
+          "maintained for five years",
+          "kept for five years",
+          "five-year retention"
+        ],
+        "regex_any": [
+          "(five|5)\\s*\\(?5?\\)?\\s*years",
+          "retain\\w*[^.]{0,30}(five|5)\\s*years"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "State that all BSA records (SARs, CTRs, and supporting documentation) are retained for at least five years, per 31 CFR 1010.430 and 1020.320(d)."
+    }
+  ],
+  "red_flags": [
+    {
+      "id": "wrong_ctr_threshold",
+      "label": "Incorrect CTR threshold (not $10,000)",
+      "suggestion": "The CTR currency threshold is transactions exceeding $10,000 in one business day. Correct any other stated amount to $10,000, per 31 CFR 1010.311.",
+      "weight": 3,
+      "keywords_any": [
+        "$5,000 in currency",
+        "$15,000 in currency",
+        "$20,000 in cash",
+        "over $5,000 in cash",
+        "$25,000 in currency",
+        "ctr for cash over $5,000"
+      ],
+      "regex_any": [
+        "ctr[^.]{0,40}\\$\\s?(5,?000|15,?000|20,?000|25,?000)",
+        "currency transaction report[^.]{0,40}\\$\\s?(5,?000|15,?000|20,?000|25,?000)"
+      ]
+    },
+    {
+      "id": "wrong_sar_deadline",
+      "label": "Incorrect SAR filing deadline",
+      "suggestion": "SARs are filed within 30 calendar days of initial detection (extendable to no more than 60 days if no suspect is identified). Correct any other stated deadline, per 31 CFR 1020.320.",
+      "weight": 2,
+      "keywords_any": [
+        "file a sar within 10 days",
+        "sar within 15 days",
+        "report suspicious activity within 90 days",
+        "sar within 45 days",
+        "sar within 60 days of detection"
+      ],
+      "regex_any": [
+        "sar[^.]{0,30}within\\s+(10|15|45|90)\\s+days",
+        "suspicious activity[^.]{0,30}within\\s+(10|15|45|90)\\s+days"
+      ]
+    },
+    {
+      "id": "wrong_ofac_deadline",
+      "label": "Incorrect OFAC reporting deadline (not 10 business days)",
+      "suggestion": "Blocked/rejected transactions must be reported to OFAC within 10 business days. Correct any other stated deadline, per 31 CFR 501.603-501.604.",
+      "weight": 2,
+      "keywords_any": [
+        "report to ofac within 30 days",
+        "ofac within 15 business days",
+        "ofac within 5 business days",
+        "ofac within 30 business days",
+        "ofac within 20 business days"
+      ],
+      "regex_any": [
+        "ofac[^.]{0,40}within\\s+(5|15|20|30)\\s+(business\\s+)?days"
+      ]
+    },
+    {
+      "id": "short_retention",
+      "label": "Retention period under five years",
+      "suggestion": "BSA recordkeeping retention must be at least five years. Increase any shorter stated period to five years, per 31 CFR 1010.430.",
+      "weight": 2,
+      "keywords_any": [
+        "retained for two years",
+        "retained for three years",
+        "retention period of one year",
+        "retain records for 2 years",
+        "retained for 3 years",
+        "retained for four years"
+      ],
+      "regex_any": [
+        "retain[^.]{0,30}(one|two|three|four|1|2|3|4)\\s*years",
+        "retention[^.]{0,20}(one|two|three|four|1|2|3|4)\\s*years"
+      ]
+    },
+    {
+      "id": "wrong_monetary_instrument_floor",
+      "label": "Incorrect monetary-instrument recordkeeping range",
+      "suggestion": "Monetary-instrument recordkeeping applies to currency purchases of $3,000 through $10,000. Correct any other lower bound, per 31 CFR 1010.415.",
+      "weight": 1,
+      "keywords_any": [
+        "monetary instruments between $1,000",
+        "monetary instrument log for $500",
+        "money orders over $1,000",
+        "monetary instruments $2,000 to $10,000",
+        "monetary instruments over $5,000"
+      ],
+      "regex_any": [
+        "monetary instrument[^.]{0,40}\\$\\s?(500|1,?000|2,?000|5,?000)"
+      ]
+    },
+    {
+      "id": "wrong_travel_rule_amount",
+      "label": "Incorrect Travel Rule threshold (not $3,000)",
+      "suggestion": "The Travel Rule / funds-transfer recordkeeping threshold is $3,000 or more. Correct any other amount, per 31 CFR 1010.410(e)-(f).",
+      "weight": 1,
+      "keywords_any": [
+        "travel rule applies to transfers of $1,000",
+        "travel rule of $10,000",
+        "funds transfers of $5,000 or more",
+        "travel rule threshold of $1,000"
+      ],
+      "regex_any": [
+        "travel rule[^.]{0,40}\\$\\s?(1,?000|5,?000|10,?000)"
+      ]
+    },
+    {
+      "id": "sar_disclosure_permitted",
+      "label": "Language permitting SAR disclosure",
+      "suggestion": "Disclosing the existence or contents of a SAR is prohibited. Remove any language permitting disclosure to or notification of the subject member, per 31 CFR 1020.320(e).",
+      "weight": 3,
+      "keywords_any": [
+        "may notify the member that a sar",
+        "inform the subject of the sar",
+        "disclose the sar to the member",
+        "notify the member of the suspicious activity report",
+        "tell the member a sar was filed",
+        "advise the member a sar was filed"
+      ],
+      "regex_any": [
+        "(notify|inform|tell|advise)[^.]{0,30}(member|account holder|subject)[^.]{0,30}sar"
+      ]
+    },
+    {
+      "id": "bank_only_framing",
+      "label": "Bank-only / non-NCUA framing in a credit union BSA program",
+      "suggestion": "This is a credit union BSA program regulated by the NCUA. Replace bank/OCC/FDIC/OTS framing and 'customer/deposit/checking' terminology with credit-union terms ('member', 'share account', 'share draft', 'credit union', 'supervisory committee', 'board of directors'), and anchor the regulatory basis on 12 CFR 748.2 rather than bank-only authorities.",
+      "weight": 1,
+      "keywords_any": [
+        "occ",
+        "office of the comptroller of the currency",
+        "fdic",
+        "office of thrift supervision",
+        "national bank",
+        "the bank's bsa program",
+        "our bank",
+        "this bank",
+        "regulated by the fdic",
+        "examined by the occ"
+      ],
+      "regex_any": [
+        "\\b(occ|fdic|ots)\\b",
+        "(this|the|our)\\s+bank'?s?\\b",
+        "office of the comptroller"
+      ]
+    }
+  ],
+  "scoring_notes": "Score is the weight-sum of detected required_elements divided by total possible weight, expressed as a percentage. AUDIT RESULT: the draft was substantively accurate; corrections applied were (1) the board_approval citation was tightened from \"12 CFR 748.2(b)-(c)\" to \"12 CFR 748.2(b)\" because the written/board-approved/reflected-in-minutes requirement lives in paragraph (b), while (c) lists the four minimum program components; (2) regulatory_basis and detection were re-anchored on NCUA/CU framing (12 CFR 748.2, supervisory committee, credit union's board of directors, member/share-account terminology) while retaining 'customer'/'account holder' variants as keyword matches only (since FinCEN's Part 1020 rules legally apply to credit unions because 31 CFR 1010.100(d) defines 'bank' to include credit unions); (3) the OFAC element/red flag cite now points to 31 CFR 501.603-501.604 for the 10-business-day blocked/rejected reporting deadline; (4) AML/CFT officer phrasing was added to reflect the modernized NCUA/FinCEN terminology. The core 748.2(c) components map exactly: (c)(1) internal controls, (c)(2) independent testing (by credit union personnel or outside parties), (c)(3) designated individual for day-to-day compliance, (c)(4) training. These four plus the board-approved written program (748.2(b)), plus SAR filing, SAR confidentiality, CTR filing, and the Member Identification Program / member due diligence & beneficial ownership are weight-3 and dominate the score. min_any_hits=1 requires at least one discriminating phrase per element; no bare generic words ('policy', 'member', 'account') were used as standalone matches, so a genuinely compliant CU policy is not falsely flagged missing while the blocks do not fire on arbitrary documents. All regex_any were validated as standard Python re-compatible (escaped dollar signs, character classes, optional groups). All thresholds verified against current FinCEN/NCUA/OFAC sources (June 2026): CTR for currency exceeding $10,000 in one business day filed within 15 days, with aggregation for the same person; SAR filed within 30 calendar days of initial detection (max 60 when no suspect), reporting thresholds $5,000 with an identifiable suspect, $25,000 regardless of suspect, any amount for insider abuse; Travel Rule and monetary-instrument recordkeeping at $3,000; OFAC blocked/rejected reporting within 10 business days; five-year record retention; beneficial-ownership identification at account opening under 31 CFR 1010.230 (note FinCEN's Feb 2026 exceptive relief limits repeat verification to a risk basis, but identification at new-account opening remains required, so cip_cdd stays weight-3). Any matched red_flag subtracts from the score and is surfaced as a citation-backed remediation, since incorrect thresholds/deadlines and SAR-disclosure or bank-only/non-NCUA framing are examiner findings even when the underlying element is otherwise present."
+}

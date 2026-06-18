@@ -1,0 +1,702 @@
+{
+  "area_id": "investments",
+  "area_name": "Investment Policy",
+  "abbrev": "Invest",
+  "applicability": "core",
+  "regulatory_basis": [
+    "NCUA 12 CFR Part 703 (Investment and Deposit Activities for Federal Credit Unions; Subpart A general activities, Subpart B derivatives)",
+    "12 CFR 703.3 (Investment policies; the board of directors must establish written investment policies and review them at least annually)",
+    "12 CFR 703.4 (Recordkeeping and documentation requirements)",
+    "12 CFR 703.5 (Discretionary control over investments and investment advisers)",
+    "12 CFR 703.6 (Credit analysis)",
+    "12 CFR 703.8 (Broker-dealers)",
+    "12 CFR 703.9 (Safekeeping of investments)",
+    "12 CFR 703.10-703.12 (Monitoring non-security investments; valuing securities; monitoring securities)",
+    "12 CFR 703.13 / 703.14 (Permissible investment activities; permissible investments)",
+    "12 CFR 703.15 / 703.16 (Prohibited investment activities; prohibited investments)",
+    "12 CFR 703.7 (Notice of non-compliant investments) and 12 CFR 703.17 (Conflicts of interest)",
+    "12 CFR 741.3(b)(2) (Investment policy requirement for federally insured state-chartered credit unions)"
+  ],
+  "doc_match": {
+    "filename_keywords": [
+      "investment policy",
+      "investment",
+      "investments",
+      "investment-policy",
+      "invest_policy",
+      "ips",
+      "alm investment",
+      "liquidity and investment",
+      "funds management",
+      "investment and deposit"
+    ],
+    "content_keywords": [
+      "investment policy",
+      "permissible investments",
+      "permitted investments",
+      "investment portfolio",
+      "12 cfr part 703",
+      "part 703",
+      "broker-dealer",
+      "broker/dealer",
+      "safekeeping",
+      "custodial agreement",
+      "weighted average life",
+      "credit quality",
+      "concentration limit",
+      "counterparty",
+      "approved investments",
+      "interest-rate risk",
+      "share certificate of another credit union",
+      "corporate credit union",
+      "credit analysis",
+      "non-compliant investment"
+    ],
+    "min_content_hits": 4
+  },
+  "required_elements": [
+    {
+      "id": "board_approved_investment_policy",
+      "label": "Board-established written investment policy reviewed at least annually",
+      "description": "The document is a written investment policy established/approved by the board of directors and reviewed (and updated when warranted) at least once a year, consistent with the board's duty under 12 CFR 703.3 to establish written investment policies consistent with the Federal Credit Union Act and Part 703 and to review them at least annually.",
+      "regulatory_cite": "12 CFR 703.3; 12 CFR 741.3(b)(2) (FISCUs)",
+      "weight": 3,
+      "detect": {
+        "keywords_any": [
+          "board-approved investment policy",
+          "board approved investment policy",
+          "approved by the board of directors",
+          "approved by the board",
+          "adopted by the board",
+          "established by the board of directors",
+          "board of directors approves",
+          "board of directors must approve",
+          "the board establishes this investment policy",
+          "written investment policy",
+          "reviewed at least annually",
+          "reviewed at least once a year",
+          "reviewed annually by the board",
+          "reviewed and approved annually",
+          "annual review of this investment policy",
+          "reviewed no less than annually",
+          "reviewed on at least an annual basis",
+          "board shall review and update this policy",
+          "the board reviews this policy",
+          "reviewed at least once per year"
+        ],
+        "regex_any": [
+          "review(ed)?\\s+(this\\s+(investment\\s+)?policy\\s+)?(at\\s+least\\s+)?(annual(ly)?|once\\s+(a|per)\\s+year|every\\s+(12|twelve)\\s+months)",
+          "board[^.]{0,40}(approv|adopt|establish)[^.]{0,40}investment\\s+polic"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "State explicitly that this written investment policy is established/approved by the board of directors and reviewed at least annually (and updated when warranted), with the most recent board approval date, consistent with 12 CFR 703.3 (and 12 CFR 741.3(b)(2) for federally insured state-chartered credit unions)."
+    },
+    {
+      "id": "permissible_investments",
+      "label": "Permissible investments and authorized instruments specified",
+      "description": "The policy enumerates the specific investment types the credit union is authorized to purchase (e.g., U.S. government and agency securities, shares/deposits in corporate credit unions, federally insured share certificates of other credit unions, qualifying municipal securities, registered investment companies/money-market funds meeting Part 703 criteria), limiting activity to investments permissible for a federal credit union under 12 CFR 703.14 and the permissible activities of 12 CFR 703.13.",
+      "regulatory_cite": "12 CFR 703.14; 12 CFR 703.13",
+      "weight": 3,
+      "detect": {
+        "keywords_any": [
+          "permissible investments",
+          "permitted investments",
+          "authorized investments",
+          "permissible investment activities",
+          "approved investment types",
+          "eligible investments",
+          "u.s. government securities",
+          "government agency securities",
+          "agency securities",
+          "treasury securities",
+          "share certificate of another credit union",
+          "certificates of other credit unions",
+          "shares or deposits in a corporate credit union",
+          "deposits in a corporate credit union",
+          "corporate credit union",
+          "federally insured share certificate",
+          "municipal securities",
+          "registered investment company",
+          "money market fund",
+          "types of investments the credit union may purchase",
+          "list of permissible securities"
+        ],
+        "regex_any": [
+          "(permiss|permitt|authoriz|eligibl)[a-z]*\\s+(invest|securit|instrument)"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "List the specific permissible investment instruments the credit union may purchase (e.g., U.S. government/agency securities, shares/deposits in corporate credit unions, federally insured share certificates of other credit unions, qualifying municipal securities, registered investment companies/money-market funds meeting Part 703 criteria), restricting activity to investments permissible for a federal credit union under 12 CFR 703.14 and 703.13."
+    },
+    {
+      "id": "prohibited_investments",
+      "label": "Prohibited investments and prohibited investment activities",
+      "description": "The policy identifies prohibited investments and prohibited activities for a federal credit union - e.g., the prohibited investments in 12 CFR 703.16 (stripped mortgage-backed securities outside the limited exception, residual interests in CMOs/REMICs, small-business-related securities) and the prohibited activities in 12 CFR 703.15 (adjusted trading, short sales, when-issued/forward placement beyond permitted limits) - so impermissible exposures are excluded.",
+      "regulatory_cite": "12 CFR 703.16; 12 CFR 703.15",
+      "weight": 3,
+      "detect": {
+        "keywords_any": [
+          "prohibited investments",
+          "impermissible investments",
+          "prohibited investment activities",
+          "prohibited activities",
+          "not permitted to invest",
+          "the credit union may not purchase",
+          "shall not invest in",
+          "no equities",
+          "common stock is prohibited",
+          "equity securities are prohibited",
+          "adjusted trading",
+          "short sale",
+          "stripped mortgage-backed",
+          "stripped mortgage backed securities",
+          "residual interest",
+          "residual interests in collateralized mortgage",
+          "small business related securities",
+          "net long position in futures",
+          "purchase of corporate stock",
+          "investments not authorized by part 703"
+        ],
+        "regex_any": [
+          "(prohibit|impermiss|not\\s+permit|shall\\s+not|may\\s+not)[a-z\\s]{0,30}(invest|purchas|equit|deriv|stock)"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add a prohibited-investments/activities section reflecting 12 CFR 703.16 (stripped mortgage-backed securities outside the limited exception, residual interests in CMOs/REMICs, small-business-related securities) and 12 CFR 703.15 (adjusted trading, short sales, impermissible when-issued/forward placements), and confirm the credit union does not purchase instruments outside Part 703."
+    },
+    {
+      "id": "credit_quality_standards",
+      "label": "Credit-quality standards and minimum ratings",
+      "description": "The policy sets credit-quality requirements for investments and counterparties (e.g., investment-grade requirement, minimum ratings, issuer/obligor credit limits, and an independent assessment of credit risk rather than sole reliance on external ratings), so investment credit risk is identified and controlled per the credit-analysis requirement of 12 CFR 703.6.",
+      "regulatory_cite": "12 CFR 703.6; 12 CFR 703.3",
+      "weight": 3,
+      "detect": {
+        "keywords_any": [
+          "credit quality",
+          "credit-quality standards",
+          "minimum credit rating",
+          "minimum rating",
+          "investment grade",
+          "credit risk of the investment",
+          "issuer credit limit",
+          "credit limits per issuer",
+          "credit analysis of the issuer",
+          "credit analysis",
+          "creditworthiness of the issuer",
+          "independent credit assessment",
+          "not rely solely on ratings",
+          "nrsro rating",
+          "rating agency",
+          "credit quality of the counterparty"
+        ],
+        "regex_any": [
+          "(minimum|required)\\s+(credit\\s+)?rating",
+          "(aaa|aa|a-1|p-1|investment\\s+grade)\\b"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add credit-quality standards (an investment-grade requirement and/or minimum acceptable ratings, per-issuer/obligor credit limits, and an independent credit analysis rather than sole reliance on NRSRO ratings) so investment credit risk is identified, measured, and controlled consistent with 12 CFR 703.6 (credit analysis) and 12 CFR 703.3."
+    },
+    {
+      "id": "concentration_limits",
+      "label": "Concentration / diversification limits",
+      "description": "The policy establishes concentration and diversification limits (by issuer, security type, sector, and/or counterparty, typically as a percentage of net worth, assets, or the portfolio) to control concentration risk in the investment portfolio, which the board's policy must address as a risk-management strategy under 12 CFR 703.3.",
+      "regulatory_cite": "12 CFR 703.3",
+      "weight": 3,
+      "detect": {
+        "keywords_any": [
+          "concentration limit",
+          "concentration limits",
+          "diversification",
+          "diversification requirements",
+          "concentration risk",
+          "maximum percentage of net worth",
+          "percentage of the portfolio",
+          "limit per issuer",
+          "issuer concentration",
+          "single issuer limit",
+          "sector limit",
+          "by security type",
+          "portfolio limits",
+          "maximum exposure to any one"
+        ],
+        "regex_any": [
+          "(no\\s+more\\s+than|not\\s+to\\s+exceed|maximum\\s+of)\\s+\\d{1,3}\\s?%\\s*(of\\s+)?(net\\s+worth|assets|the\\s+portfolio|capital)",
+          "(concentration|issuer|single\\s+issuer)[^.]{0,40}\\d{1,3}\\s?%"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add concentration/diversification limits (by issuer, security type, sector, and counterparty, expressed as a percentage of net worth, total assets, or the portfolio) with board reporting on compliance, to control concentration risk as required of the investment policy by 12 CFR 703.3."
+    },
+    {
+      "id": "maturity_and_irr_limits",
+      "label": "Maturity / weighted-average-life and interest-rate-risk limits",
+      "description": "The policy sets maturity and interest-rate-risk parameters - maximum maturities or weighted-average-life (WAL) limits, portfolio duration/average-life targets, and integration with the credit union's asset-liability/interest-rate-risk management - which 12 CFR 703.3 requires the investment policy to address as a permitted-investment characteristic and an interest-rate-risk-management strategy.",
+      "regulatory_cite": "12 CFR 703.3",
+      "weight": 3,
+      "detect": {
+        "keywords_any": [
+          "maximum maturity",
+          "maturity limit",
+          "maturity limits",
+          "remaining maturity",
+          "weighted average life",
+          "weighted-average life",
+          "wal limit",
+          "average life",
+          "portfolio duration",
+          "effective duration",
+          "interest-rate risk",
+          "interest rate risk",
+          "irr limits",
+          "price sensitivity",
+          "net economic value",
+          "asset-liability management",
+          "asset/liability management"
+        ],
+        "regex_any": [
+          "(maximum|final|remaining)\\s+(maturity|weighted[\\s-]average\\s+life|wal)[^.]{0,30}\\d",
+          "(maturit|duration|weighted[\\s-]average\\s+life)[^.]{0,30}(not\\s+to\\s+exceed|exceed|limited\\s+to)\\s*\\d"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add maturity and interest-rate-risk parameters (maximum maturities and/or weighted-average-life limits, portfolio duration/average-life targets, and pre-purchase IRR/price-sensitivity analysis tied to the credit union's asset-liability management) so the portfolio's interest-rate risk is controlled as the investment policy must provide under 12 CFR 703.3."
+    },
+    {
+      "id": "broker_dealer_due_diligence",
+      "label": "Approved broker-dealers / counterparty approval and due diligence",
+      "description": "The policy requires that securities be transacted only with board-approved broker-dealers/counterparties and establishes the due-diligence and review the credit union must perform - confirming the broker-dealer is registered with the SEC and FINRA (or is a depository institution), and reviewing its background, including any enforcement actions - as required by 12 CFR 703.8 (and named in the policy per 12 CFR 703.3).",
+      "regulatory_cite": "12 CFR 703.8; 12 CFR 703.3",
+      "weight": 3,
+      "detect": {
+        "keywords_any": [
+          "approved broker-dealer",
+          "approved broker/dealer",
+          "approved broker-dealers",
+          "list of approved broker-dealers",
+          "board-approved broker",
+          "counterparty approval",
+          "approved counterparties",
+          "broker-dealer due diligence",
+          "due diligence on broker-dealers",
+          "registered with the sec",
+          "finra",
+          "finra registration",
+          "registered with finra",
+          "background of the broker",
+          "financial condition of the broker-dealer",
+          "enforcement actions",
+          "periodic review of broker-dealers",
+          "approved list of counterparties"
+        ],
+        "regex_any": [
+          "(approved|authorized)\\s+(broker[\\s/-]?dealer|counterpart)",
+          "(broker[\\s/-]?dealer|counterpart)[^.]{0,40}(due\\s+diligence|approv|registered)"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Require that investments be transacted only with board-approved broker-dealers/counterparties and add the due-diligence standards of 12 CFR 703.8: confirm SEC and FINRA registration (or depository-institution status) and review the broker-dealer's background, including any enforcement actions, with periodic re-approval. Name approved broker-dealers in the policy per 12 CFR 703.3."
+    },
+    {
+      "id": "safekeeping_custody",
+      "label": "Safekeeping / custody of investments",
+      "description": "The policy requires that purchased investments and repurchase collateral be held in the credit union's possession, recorded through the Federal Reserve Book-Entry system, or held by a board-approved safekeeper under a written custodial agreement, in the credit union's name, with periodic verification - as required by 12 CFR 703.9 (safekeepers also named in the policy per 12 CFR 703.3).",
+      "regulatory_cite": "12 CFR 703.9; 12 CFR 703.3",
+      "weight": 3,
+      "detect": {
+        "keywords_any": [
+          "safekeeping",
+          "safekeeping arrangement",
+          "custody of investments",
+          "custodial agreement",
+          "custodial arrangement",
+          "third-party custodian",
+          "approved safekeeper",
+          "board-approved safekeeper",
+          "held in the credit union's name",
+          "held in the name of the credit union",
+          "federal reserve book-entry",
+          "book-entry system",
+          "delivery versus payment",
+          "delivery-versus-payment",
+          "securities held by a custodian",
+          "safekeeping receipt",
+          "written custodial agreement"
+        ],
+        "regex_any": [
+          "(safekeep|custod)[a-z]*\\s+(agreement|arrangement|account|receipt)",
+          "deliver(y|ed)\\s*[\\-]?\\s*versus\\s*[\\-]?\\s*payment"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add a safekeeping/custody provision per 12 CFR 703.9 requiring that investments and repurchase collateral be in the credit union's possession, recorded through the Federal Reserve Book-Entry system, or held by a board-approved safekeeper under a written custodial agreement in the credit union's name, with periodic verification of holdings. Name approved safekeepers in the policy per 12 CFR 703.3."
+    },
+    {
+      "id": "valuation_monitoring_reporting",
+      "label": "Valuation, monitoring, and board reporting",
+      "description": "The policy requires ongoing valuation and monitoring of the portfolio - obtaining and documenting the price/fair value of securities (12 CFR 703.11), monitoring securities at least monthly with reporting to the board/investment committee (12 CFR 703.12), and monitoring non-security investments (12 CFR 703.10) - and periodic reporting of portfolio composition, performance, and policy compliance to the board.",
+      "regulatory_cite": "12 CFR 703.11; 12 CFR 703.12; 12 CFR 703.10",
+      "weight": 3,
+      "detect": {
+        "keywords_any": [
+          "fair value",
+          "market value",
+          "mark to market",
+          "marked to market",
+          "valuation of the portfolio",
+          "portfolio valuation",
+          "valuing securities",
+          "periodic revaluation",
+          "monitor the investment portfolio",
+          "monitoring securities",
+          "monitoring of credit and market",
+          "investment report to the board",
+          "report to the board of directors",
+          "monthly investment report",
+          "quarterly investment report",
+          "board reporting",
+          "investment committee",
+          "portfolio composition report",
+          "investment performance report"
+        ],
+        "regex_any": [
+          "(fair|market)\\s+value[^.]{0,40}(at\\s+least\\s+)?(month|quarter|annual)",
+          "(report|reporting|monitor)[^.]{0,40}(board|investment\\s+committee)[^.]{0,40}(invest|securit|portfolio)"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add valuation and monitoring requirements: obtain and document the price/fair value of securities (12 CFR 703.11), monitor securities at least monthly and non-security investments (12 CFR 703.12 and 703.10), and report portfolio composition, fair value, performance, and policy compliance to the board of directors or investment committee."
+    },
+    {
+      "id": "authority_and_delegation",
+      "label": "Investment authority, delegation, and discretionary-control limits",
+      "description": "The policy designates who is authorized to purchase and sell investments and their qualifications (a content 12 CFR 703.3 requires), the dollar/type limits of that authority, separation/dual control of duties, and the limits on delegating discretionary control to an investment adviser (an SEC-registered adviser, capped at 100% of net worth in the aggregate at the time of delegation) under 12 CFR 703.5.",
+      "regulatory_cite": "12 CFR 703.3; 12 CFR 703.5",
+      "weight": 2,
+      "detect": {
+        "keywords_any": [
+          "investment authority",
+          "delegated authority",
+          "delegation of authority",
+          "authorized to execute",
+          "authorized personnel",
+          "investment officer",
+          "authority to invest",
+          "authority to purchase and sell investments",
+          "transaction limits",
+          "trading authority",
+          "discretionary control",
+          "discretionary authority over investments",
+          "separation of duties",
+          "segregation of duties",
+          "dual control"
+        ],
+        "regex_any": [
+          "(delegat|authoriz)[a-z]*\\s+(authority|to\\s+(invest|execute|purchase))",
+          "(invest|transaction)[^.]{0,30}(limit|authority)[^.]{0,30}(\\$\\s?[\\d,]+|\\d{1,3}\\s?%)"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Designate who is authorized to purchase and sell investments and their qualifications (12 CFR 703.3), the dollar/type limits of that authority, and separation/dual control of duties, and confirm any delegation of discretionary control is limited to an SEC-registered investment adviser within the aggregate net-worth cap and safeguards of 12 CFR 703.5."
+    },
+    {
+      "id": "liquidity_and_objectives",
+      "label": "Investment objectives and liquidity/cash-flow requirements",
+      "description": "The policy states the credit union's investment purposes and objectives (safety of principal, liquidity, and yield, in that priority) and addresses liquidity/cash-flow needs and how the portfolio supports member share/liquidity demands - the 'purposes and objectives' content the investment policy must state under 12 CFR 703.3.",
+      "regulatory_cite": "12 CFR 703.3",
+      "weight": 2,
+      "detect": {
+        "keywords_any": [
+          "investment objectives",
+          "objectives of the investment",
+          "purposes and objectives",
+          "safety of principal",
+          "preservation of capital",
+          "liquidity needs",
+          "liquidity requirements",
+          "cash flow needs",
+          "liquidity and yield",
+          "safety, liquidity",
+          "yield within policy",
+          "support member share",
+          "meet liquidity demands",
+          "contingency funding",
+          "investment philosophy"
+        ],
+        "regex_any": [
+          "safety[^.]{0,20}liquidity[^.]{0,20}(yield|return)",
+          "objective[s]?\\s+of\\s+(the\\s+)?(credit\\s+union'?s\\s+)?investment"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "State the investment purposes and objectives in priority order (safety of principal, then liquidity, then yield) and address liquidity/cash-flow needs and how the portfolio supports member share/liquidity demands, as the investment policy must under 12 CFR 703.3."
+    },
+    {
+      "id": "pre_purchase_analysis",
+      "label": "Pre-purchase analysis and recordkeeping",
+      "description": "The policy requires documented pre-purchase analysis for each investment (price, credit, interest-rate-risk/price-sensitivity, and suitability versus policy limits) and retention of the supporting records and documentation, consistent with the recordkeeping-and-documentation requirements of 12 CFR 703.4 and the credit-analysis requirement of 12 CFR 703.6.",
+      "regulatory_cite": "12 CFR 703.4; 12 CFR 703.6",
+      "weight": 2,
+      "detect": {
+        "keywords_any": [
+          "pre-purchase analysis",
+          "prepurchase analysis",
+          "prior to purchase",
+          "before purchasing",
+          "analysis before each purchase",
+          "price sensitivity analysis",
+          "interest rate shock",
+          "stress test the investment",
+          "suitability of the investment",
+          "documented analysis",
+          "record of the analysis",
+          "retain documentation of",
+          "recordkeeping",
+          "evaluate prior to acquisition",
+          "due diligence before purchase"
+        ],
+        "regex_any": [
+          "(pre[\\s-]?purchase|prior\\s+to\\s+(the\\s+)?purchase|before\\s+(any\\s+)?purchase)[^.]{0,40}(analysis|review|evaluat)",
+          "(document|retain|maintain)[^.]{0,30}analysis"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Require a documented pre-purchase analysis for each investment (price, credit, interest-rate-risk/price-sensitivity, and suitability against policy limits) and retention of the supporting records, consistent with the recordkeeping and documentation requirements of 12 CFR 703.4 and the credit-analysis requirement of 12 CFR 703.6."
+    },
+    {
+      "id": "settlement_trade_controls",
+      "label": "Trade settlement and delivery controls",
+      "description": "The policy addresses how investment trades are settled - payment only against delivery (delivery-versus-payment) into the credit union's safekeeping account, limits on settlement/forward-settlement periods, and trade confirmation/reconciliation - to control settlement and counterparty risk consistent with the safekeeping requirement of 12 CFR 703.9 and the broker-dealer requirements of 12 CFR 703.8.",
+      "regulatory_cite": "12 CFR 703.9; 12 CFR 703.8",
+      "weight": 2,
+      "detect": {
+        "keywords_any": [
+          "settlement",
+          "trade settlement",
+          "settlement date",
+          "settlement period",
+          "payment against delivery",
+          "delivery versus payment",
+          "delivery-versus-payment",
+          "regular-way settlement",
+          "forward settlement",
+          "when-issued",
+          "trade confirmation",
+          "confirmation of the trade",
+          "settle within",
+          "cash settlement"
+        ],
+        "regex_any": [
+          "settle(ment|d)?[^.]{0,30}(within|no\\s+later\\s+than|not\\s+to\\s+exceed)\\s*\\d",
+          "deliver(y|ed)\\s*[\\-]?\\s*versus\\s*[\\-]?\\s*payment"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add trade-settlement controls: settle on a delivery-versus-payment basis into the credit union's safekeeping account, set limits on settlement/forward-settlement periods, and require trade confirmation/reconciliation, to control settlement and counterparty risk consistent with 12 CFR 703.9 (safekeeping) and 703.8 (broker-dealers)."
+    },
+    {
+      "id": "investment_advisers_third_parties",
+      "label": "Use of investment advisers / third-party managers (discretionary control)",
+      "description": "If the credit union uses an external investment adviser exercising discretionary control, the policy sets the 12 CFR 703.5 conditions: the adviser must be registered with the SEC under the Investment Advisers Act of 1940, the credit union must analyze the adviser's background and any enforcement actions, the adviser may not be compensated based on performance/capital gains, the delegated amount is capped at 100% of net worth in the aggregate at the time of delegation, and the adviser must provide monthly reports.",
+      "regulatory_cite": "12 CFR 703.5",
+      "weight": 2,
+      "detect": {
+        "keywords_any": [
+          "investment adviser",
+          "investment advisor",
+          "third-party manager",
+          "external manager",
+          "outside money manager",
+          "portfolio manager",
+          "registered investment adviser",
+          "registered with the sec",
+          "investment advisers act of 1940",
+          "discretionary control over investments",
+          "advisory agreement",
+          "100 percent of its net worth",
+          "due diligence on the adviser",
+          "oversight of the adviser"
+        ],
+        "regex_any": [
+          "investment\\s+advis(e|o)r",
+          "(third[\\s-]party|external|outside)\\s+(manager|adviser|advisor)"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "If an external investment adviser exercises discretionary control, apply 12 CFR 703.5: require SEC registration under the Investment Advisers Act of 1940, analyze the adviser's background and enforcement history, prohibit performance/capital-gains-based compensation, cap the delegated amount at 100% of net worth in the aggregate at the time of delegation, and require monthly adviser reports. (Mark not applicable if investments are managed in-house with no delegation of discretionary control.)"
+    },
+    {
+      "id": "monitoring_nonconforming",
+      "label": "Handling of non-compliant / downgraded investments (notice to the board)",
+      "description": "The policy describes what happens when an investment is outside board policy or no longer permissible under Part 703 (e.g., a credit downgrade): the requirement of 12 CFR 703.7 to report the non-compliant investment in writing to the board at its next meeting, document the reasons and a plan, and the credit union's options to hold or divest - consistent with the policy's required treatment of non-conforming investments under 12 CFR 703.3.",
+      "regulatory_cite": "12 CFR 703.7; 12 CFR 703.3",
+      "weight": 2,
+      "detect": {
+        "keywords_any": [
+          "non-compliant investment",
+          "noncompliant investment",
+          "nonconforming investment",
+          "non-conforming investment",
+          "investment that no longer conforms",
+          "becomes impermissible",
+          "downgraded investment",
+          "credit downgrade",
+          "ratings downgrade",
+          "notice to the board",
+          "report to the board at its next meeting",
+          "divestiture plan",
+          "plan to divest",
+          "hold or sell decision",
+          "exception report",
+          "out-of-policy investment",
+          "notify the board of the exception"
+        ],
+        "regex_any": [
+          "(no\\s+longer\\s+conform|nonconform|non-conform|non-?compliant|becomes?\\s+impermissible|downgrad)[a-z]*",
+          "(notice|notif|report)[^.]{0,40}board[^.]{0,40}(non-?compliant|downgrad|nonconform|impermissible)"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add a procedure for investments that become non-compliant with board policy or Part 703 (e.g., after a credit downgrade): report the non-compliant investment in writing to the board of directors at its next meeting with the reasons and a hold/divest plan, per 12 CFR 703.7, consistent with the non-conforming-investment handling the policy must address under 12 CFR 703.3."
+    },
+    {
+      "id": "conflicts_of_interest",
+      "label": "Conflicts of interest in investment transactions",
+      "description": "The policy addresses conflicts of interest: associated personnel (and their immediate family) involved in the investment process may not receive anything of value in connection with the credit union's investment transactions, and transactions with such persons must be at arm's length and not involve a conflict, per 12 CFR 703.17.",
+      "regulatory_cite": "12 CFR 703.17",
+      "weight": 2,
+      "detect": {
+        "keywords_any": [
+          "conflict of interest",
+          "conflicts of interest",
+          "anything of value",
+          "associated personnel",
+          "immediate family member",
+          "arm's length",
+          "arms-length",
+          "personal benefit from investment",
+          "no personal gain",
+          "ethics in investment",
+          "self-dealing"
+        ],
+        "regex_any": [
+          "conflict[s]?\\s+of\\s+interest",
+          "(anything|something)\\s+of\\s+value[^.]{0,40}invest"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add a conflicts-of-interest provision per 12 CFR 703.17: associated personnel involved in the investment process (and their immediate family) may not receive anything of value in connection with the credit union's investment transactions, and any transaction with such a person must be at arm's length and free of conflict."
+    }
+  ],
+  "red_flags": [
+    {
+      "id": "rf_permits_equities",
+      "label": "Policy permits equities / common stock impermissible for a federal credit union",
+      "keywords_any": [
+        "may invest in common stock",
+        "may purchase common stock",
+        "equity investments are permitted",
+        "investments in equities are allowed",
+        "may invest in corporate stock",
+        "permitted to purchase common stock",
+        "investment in publicly traded stock"
+      ],
+      "regex_any": [
+        "(may|can|permitted\\s+to|allowed\\s+to)\\s+(invest\\s+in|purchas[e]?|hold)\\s+(common\\s+stock|equit(y|ies)|corporate\\s+stock)"
+      ],
+      "suggestion": "The policy appears to permit investment in equities/common stock, which is not a permissible investment for a federal credit union under 12 CFR 703.14 (permissible investments are enumerated and do not include common stock). Remove any authorization to purchase equity securities; limited exceptions (e.g., CUSO investments or certain incidental holdings) are governed separately and should not be framed as portfolio investing.",
+      "weight": 3
+    },
+    {
+      "id": "rf_permits_derivatives_no_authority",
+      "label": "Policy authorizes derivatives without referencing NCUA Subpart B derivatives authority",
+      "keywords_any": [
+        "may use interest rate swaps",
+        "may enter into derivatives",
+        "derivatives are permitted",
+        "may invest in futures and options",
+        "permitted to use derivatives",
+        "may trade options and swaps"
+      ],
+      "regex_any": [
+        "(may|permitted\\s+to|allowed\\s+to)\\s+(use|enter\\s+into|trade|invest\\s+in)\\s+(derivative|swap|future|option|forward\\s+contract)"
+      ],
+      "suggestion": "The policy authorizes derivatives without tying them to NCUA's derivatives authority. A federal credit union may only engage in permissible derivatives under the conditions and limits of 12 CFR Part 703, Subpart B (12 CFR 703.101-703.109). Either remove the authorization or condition it on the credit union qualifying for and complying with Subpart B.",
+      "weight": 2
+    },
+    {
+      "id": "rf_review_longer_than_annual",
+      "label": "Investment policy reviewed less frequently than annually",
+      "keywords_any": [
+        "reviewed every two years",
+        "reviewed every three years",
+        "biennial review",
+        "reviewed every 24 months",
+        "reviewed every 36 months",
+        "review every other year"
+      ],
+      "regex_any": [
+        "review(ed)?\\s+(this\\s+(investment\\s+)?policy\\s+)?(every\\s+|at\\s+least\\s+once\\s+every\\s+)?(two|three|four|2|3|4|24|36)\\s*(year|month)",
+        "(biennial|biannual|triennial|every\\s+other\\s+year)\\s+review"
+      ],
+      "suggestion": "The investment policy states a review cadence longer than annual. Tighten it to require review at least annually (and update when warranted), as 12 CFR 703.3 requires the board to review the investment policy at least annually.",
+      "weight": 2
+    },
+    {
+      "id": "rf_no_safekeeping_self_custody",
+      "label": "Securities held by the selling dealer / self-custody without an approved safekeeper",
+      "keywords_any": [
+        "securities are held by the broker-dealer",
+        "held by the selling broker",
+        "investments are held by the dealer",
+        "no third-party safekeeping is required",
+        "securities held by the seller",
+        "we self-custody our investments"
+      ],
+      "regex_any": [
+        "(held|maintained|kept)\\s+by\\s+the\\s+(selling\\s+)?(broker[\\s/-]?dealer|dealer|seller)",
+        "no\\s+(third[\\s-]party\\s+)?safekeep(ing|er)\\s+(is\\s+)?(required|necessary)"
+      ],
+      "suggestion": "Allowing investments to be held by the selling broker-dealer (or self-custodied without an approved safekeeper) is a supervisory concern. Under 12 CFR 703.9, purchased investments and repurchase collateral must be in the credit union's possession, recorded via the Federal Reserve Book-Entry system, or held by a board-approved safekeeper under a written custodial agreement in the credit union's name.",
+      "weight": 2
+    },
+    {
+      "id": "rf_wrong_adviser_delegation_cap",
+      "label": "Incorrect cap on amount delegated to an investment adviser's discretionary control",
+      "keywords_any": [
+        "delegate up to 200 percent of net worth",
+        "delegate up to 150% of net worth",
+        "no limit on the amount delegated to the adviser",
+        "may delegate unlimited discretionary control",
+        "delegate up to 50 percent of net worth"
+      ],
+      "regex_any": [
+        "delegat[a-z]*[^.]{0,40}(200|150|50|25)\\s?%\\s*(of\\s+)?(its\\s+)?net\\s+worth",
+        "(no|without\\s+a)\\s+limit[^.]{0,30}delegat"
+      ],
+      "suggestion": "The stated limit on amounts under an investment adviser's discretionary control appears incorrect. Under 12 CFR 703.5, a federal credit union may delegate discretionary control to an SEC-registered investment adviser only up to 100 percent of its net worth in the aggregate at the time of delegation. Correct the figure.",
+      "weight": 2
+    },
+    {
+      "id": "rf_bank_or_customer_framing",
+      "label": "Bank/customer framing or wrong-regulator references",
+      "keywords_any": [
+        "occ",
+        "office of the comptroller",
+        "fdic-insured deposits of the bank",
+        "the bank's investment portfolio",
+        "our customers' deposits",
+        "regulation set by the federal reserve for banks",
+        "office of thrift supervision"
+      ],
+      "regex_any": [
+        "\\b(occ|ots)\\b",
+        "the\\s+bank('s)?\\s+(investment|portfolio|board)"
+      ],
+      "suggestion": "The policy uses bank/customer framing or cites bank regulators (OCC/OTS) instead of the NCUA. Reframe for a credit union regulated by the NCUA: refer to the credit union, members, share accounts, the board of directors, and 12 CFR Part 703 (and 12 CFR 741.3(b)(2) for federally insured state-chartered credit unions).",
+      "weight": 1
+    }
+  ],
+  "scoring_notes": "Weight reflects regulatory criticality for a federal credit union's written investment policy under 12 CFR Part 703 (and 12 CFR 741.3(b)(2), which requires federally insured state-chartered credit unions to maintain an investment policy). CITATION CORRECTIONS vs. the draft (verified against eCFR/Cornell): Part 703 Subpart A sections are 703.1 Purpose and scope; 703.2 Definitions; 703.3 Investment policies (board establishes and reviews at least annually); 703.4 Recordkeeping and documentation; 703.5 Discretionary control over investments and investment advisers; 703.6 Credit analysis; 703.7 Notice of non-compliant investments; 703.8 Broker-dealers; 703.9 Safekeeping of investments; 703.10 Monitoring non-security investments; 703.11 Valuing securities; 703.12 Monitoring securities; 703.13 Permissible investment activities; 703.14 Permissible investments; 703.15 Prohibited investment activities; 703.16 Prohibited investments; 703.17 Conflicts of interest; 703.19 Investment pilot program; Subpart B Derivatives is 703.101-703.109. The draft's citations were largely wrong and have been fixed: safekeeping moved from the draft's 703.7 to the correct 703.9; broker-dealer due diligence moved from 703.5 to the correct 703.8; prohibited investments/activities moved from 703.13 (which is actually PERMISSIBLE activities) to 703.16/703.15; permissible investments now cite 703.14+703.13 (not 703.12, which is Monitoring securities); valuation/monitoring now cite 703.11/703.12/703.10 (not just 703.3); pre-purchase analysis/recordkeeping now cite 703.4 (Recordkeeping) + 703.6; non-compliant-investment handling now cites 703.7 (Notice of non-compliant investments). A 703.17 conflicts-of-interest element was added to match the regulation. The list of contents the policy must address under 703.3 (purposes/objectives, permitted-investment characteristics, risk-management strategies, investment authority/qualifications, approved broker-dealers and safekeepers, and handling of non-conforming investments) is covered across the individual 703.3-cited elements (objectives/liquidity, concentration, maturity/IRR, authority/delegation, broker-dealer, safekeeping, valuation/monitoring, and non-compliant-investment notice) rather than as a single over-broad catch-all element. Weight-3 elements are the load-bearing mandatory components and dominate the score: board-established policy + at-least-annual review (703.3), permissible investments (703.14/703.13), prohibited investments/activities (703.16/703.15), credit-quality/credit-analysis (703.6), concentration/diversification limits (703.3), maturity/WAL & interest-rate-risk limits (703.3), approved broker-dealer due diligence (703.8), safekeeping/custody (703.9), and valuation/monitoring/board reporting (703.11/703.12/703.10). Weight-2 elements are required-but-supporting controls (authority/delegation & adviser cap, objectives/liquidity, pre-purchase analysis/recordkeeping, settlement/DVP, use of investment advisers, non-compliant-investment notice, conflicts of interest). Detection keywords are realistic CU-policy phrasings (with regex for spacing/stem variants) so a genuinely compliant policy is not falsely marked missing, while avoiding bare generic words ('policy','member','investment' alone) that would match any document; min_any_hits is 1 so any one realistic phrasing counts. CU-only framing is enforced throughout (credit union, member, share account/share certificate, board of directors, corporate credit union, NCUA/Part 703 - not customer/deposit/bank/OCC/OTS). Red flags do not add points; they warn/subtract for impermissible or incorrect content: equities authorized (impermissible under 703.14), derivatives without Subpart B authority, sub-annual review cadence (violates 703.3), dealer-held/self-custody (violates 703.9), an incorrect investment-adviser delegation cap (703.5 caps it at 100% of net worth in the aggregate at time of delegation), and bank/OCC/OTS framing. All red-flag regexes target WRONG values (e.g., 200%/150%/50% adviser caps), not the correct 100% figure. VALIDATION: JSON loads cleanly via reviewer/rules.py alongside the existing 14 rulesets; all 41 regexes compile; a synthetic genuinely-compliant CU investment policy scores 16/16 elements present with zero false-missing and zero red flags (5.0/5, 13 content hits in scope); a non-compliant policy trips all 6 red flags; correct-value text (annual review, 100% cap) trips zero red flags; a BSA document scores 0 content hits and is correctly out of scope; a generic capex memo is out of scope."
+}

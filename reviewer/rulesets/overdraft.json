@@ -1,0 +1,746 @@
+{
+  "area_id": "overdraft",
+  "area_name": "Overdraft / Courtesy Pay Policy",
+  "abbrev": "Overdraft",
+  "applicability": "conditional",
+  "applies_if": "the credit union offers an overdraft or courtesy-pay program on share-draft / checking accounts",
+  "regulatory_basis": [
+    "NCUA 12 CFR 701.21(c)(3) (payment of overdrafts / courtesy pay written policy for federal credit unions — aggregate cap, per-member limit, time limit not to exceed 45 calendar days, and fee/dividend-rate provisions)",
+    "Regulation E, 12 CFR 1005.17 (affirmative opt-in / consent for ATM and one-time/nonrecurring debit card overdraft service; Model Form A-9)",
+    "NCUA 12 CFR 707.11 (Truth in Savings — disclosure of aggregate overdraft-paid and returned-item fees on periodic statements, per-period and year-to-date)",
+    "NCUA Letter to Credit Unions 05-CU-03 / Joint Guidance on Overdraft Protection Programs and NCUA Overdraft (Courtesy Pay) Program supervisory guidance"
+  ],
+  "doc_match": {
+    "filename_keywords": [
+      "overdraft",
+      "over draft",
+      "over-draft",
+      "courtesy pay",
+      "courtesy-pay",
+      "courtesypay",
+      "odp",
+      "overdraft protection",
+      "overdraft privilege",
+      "bounce protection",
+      "nsf",
+      "non-sufficient funds",
+      "negative balance",
+      "opt-in policy",
+      "reg e opt",
+      "share draft overdraft"
+    ],
+    "content_keywords": [
+      "overdraft",
+      "courtesy pay",
+      "overdraft protection",
+      "overdraft privilege",
+      "negative balance",
+      "non-sufficient funds",
+      "nsf fee",
+      "returned item",
+      "opt-in",
+      "affirmative consent",
+      "one-time debit card",
+      "atm transactions",
+      "overdraft limit",
+      "discretion to pay",
+      "12 cfr 1005.17",
+      "701.21",
+      "cure the negative balance",
+      "overdraft fee",
+      "share draft"
+    ],
+    "min_content_hits": 4
+  },
+  "required_elements": [
+    {
+      "id": "board_approved_written_policy",
+      "label": "Board-approved written overdraft / courtesy pay policy",
+      "description": "The overdraft / courtesy pay program is established under a written policy approved by the credit union's board of directors, consistent with the safety-and-soundness and member-protection expectations for FCU overdraft programs.",
+      "regulatory_cite": "12 CFR 701.21(c)(3); NCUA Letter 05-CU-03 / Overdraft Program Supervisory Guidance",
+      "weight": 3,
+      "detect": {
+        "keywords_any": [
+          "board-approved",
+          "board approved",
+          "approved by the board of directors",
+          "approved by the board",
+          "board of directors approved",
+          "adopted by the board of directors",
+          "board adopts this policy",
+          "this policy is approved by the board",
+          "established by the board of directors",
+          "ratified by the board",
+          "board authorization",
+          "approved by the supervisory committee and board"
+        ],
+        "regex_any": [
+          "board[- ]approved",
+          "approved\\s+by\\s+the\\s+board(\\s+of\\s+directors)?",
+          "adopted\\s+by\\s+the\\s+board"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "State that this overdraft / courtesy pay program is established under a written policy approved by the credit union's board of directors (with periodic, at least annual, board review), as required of an FCU overdraft program under 12 CFR 701.21(c)(3) and NCUA overdraft-program supervisory guidance."
+    },
+    {
+      "id": "aggregate_dollar_cap",
+      "label": "Aggregate cap on total dollar amount of all overdrafts honored",
+      "description": "Policy sets a cap on the total (aggregate, credit-union-wide) dollar amount of all overdrafts the credit union will honor, set consistent with the credit union's ability to absorb losses. This is a distinct 701.21(c)(3) requirement separate from the per-member limit.",
+      "regulatory_cite": "12 CFR 701.21(c)(3) (cap on total dollar amount of all overdrafts consistent with ability to absorb losses)",
+      "weight": 3,
+      "detect": {
+        "keywords_any": [
+          "aggregate overdraft limit",
+          "total dollar amount of all overdrafts",
+          "cap on the total dollar amount of all overdrafts",
+          "aggregate cap",
+          "total amount of overdrafts the credit union will honor",
+          "ability to absorb losses",
+          "overall overdraft exposure",
+          "aggregate dollar limit on overdrafts",
+          "total overdrafts we will pay",
+          "credit union-wide overdraft limit",
+          "maximum aggregate overdraft exposure",
+          "cap consistent with our ability to absorb losses"
+        ],
+        "regex_any": [
+          "(aggregate|total|overall)\\s+(dollar\\s+)?(amount|cap|limit)\\s+of\\s+(all\\s+)?overdrafts",
+          "cap\\s+on\\s+the\\s+total\\s+(dollar\\s+)?(amount|number)\\s+of\\s+(all\\s+)?overdrafts",
+          "total\\s+(dollar\\s+)?amount\\s+of\\s+all\\s+overdrafts\\s+(the\\s+credit\\s+union\\s+)?(will|we\\s+will)\\s+(honor|pay)",
+          "ability\\s+to\\s+absorb\\s+losses"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Set a cap on the total (aggregate) dollar amount of all overdrafts the credit union will honor, established consistent with the credit union's ability to absorb losses, as expressly required by 12 CFR 701.21(c)(3) (this aggregate cap is separate from, and in addition to, the per-member overdraft limit)."
+    },
+    {
+      "id": "per_member_dollar_limit",
+      "label": "Per-member / per-account dollar limit of overdrafts honored",
+      "description": "Policy sets an explicit maximum dollar amount (overdraft / courtesy pay limit) the credit union will honor into the negative per member or per share draft account, and how that limit is assigned or tiered. This is the per-member limit required by 701.21(c)(3), distinct from the aggregate cap.",
+      "regulatory_cite": "12 CFR 701.21(c)(3) (limit on dollar amount of overdrafts honored per member)",
+      "weight": 3,
+      "detect": {
+        "keywords_any": [
+          "overdraft limit per member",
+          "per-member limit",
+          "per member limit",
+          "per-account limit",
+          "courtesy pay limit",
+          "overdraft protection limit",
+          "maximum overdraft amount",
+          "maximum negative balance",
+          "overdraft privilege limit",
+          "courtesy pay dollar limit",
+          "the limit assigned to your account",
+          "negative balance limit",
+          "overdraft cap per account",
+          "limit on the amount of overdrafts per member",
+          "maximum amount we will pay into the negative",
+          "overdraft limit for each member"
+        ],
+        "regex_any": [
+          "overdraft\\s+(privilege\\s+|protection\\s+|pay\\s+)?(limit|cap)\\s+(per|for\\s+each)\\s+(member|account)",
+          "(per[- ]member|per[- ]account)\\s+(overdraft\\s+)?(limit|cap)",
+          "courtesy\\s+pay\\s+(limit|cap)",
+          "(maximum|max)\\s+(overdraft|negative\\s+balance)\\s+(amount|limit)\\s+(per|for\\s+each)\\s+(member|account)",
+          "limit\\s+of\\s+\\$\\s?\\d"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Specify the maximum dollar amount of overdrafts the credit union will honor per member / per share draft account (the courtesy pay or overdraft limit), and how the limit is established or tiered, as required by 12 CFR 701.21(c)(3) (this per-member limit is separate from the aggregate total-overdraft cap)."
+    },
+    {
+      "id": "overdraft_nsf_fee_amounts",
+      "label": "Overdraft / NSF (returned-item) fee amounts and any dividend rate",
+      "description": "Policy states the dollar amount of the fee charged for paying an overdraft and for returning a non-sufficient-funds (NSF) item, distinguishing the paid-item (courtesy pay) fee from the returned-item (NSF) fee, and the dividend/interest rate, if any, charged on the negative balance.",
+      "regulatory_cite": "12 CFR 701.21(c)(3) (fee and dividend/interest rate the credit union will charge); 12 CFR 707.11 (disclosure of overdraft and returned-item fees)",
+      "weight": 3,
+      "detect": {
+        "keywords_any": [
+          "overdraft fee",
+          "courtesy pay fee",
+          "nsf fee",
+          "non-sufficient funds fee",
+          "nonsufficient funds fee",
+          "returned item fee",
+          "returned-item fee",
+          "paid item fee",
+          "paid-item fee",
+          "fee per overdraft",
+          "fee for each overdraft",
+          "per-item fee",
+          "per item overdraft fee",
+          "fee schedule",
+          "overdraft charge",
+          "the fee for paying an overdraft",
+          "fee for each returned item",
+          "amount of the overdraft fee"
+        ],
+        "regex_any": [
+          "overdraft\\s+(fee|charge)",
+          "(nsf|n\\.?s\\.?f\\.?|non[- ]?sufficient\\s+funds)\\s+fee",
+          "return(ed)?[- ]item\\s+fee",
+          "paid[- ]item\\s+fee",
+          "per[- ]item\\s+fee",
+          "fee\\s+of\\s+\\$\\s?\\d"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "State the dollar amount of the overdraft (paid-item / courtesy pay) fee and the NSF (returned-item) fee, distinguishing the two, plus any dividend/interest rate charged on the negative balance; these are required content under 12 CFR 701.21(c)(3) and must be disclosed to members under 12 CFR 707.11."
+    },
+    {
+      "id": "cure_period_negative_balance",
+      "label": "Time limit (not to exceed 45 calendar days) to cure a negative share balance",
+      "description": "Policy defines the time period within which a member must deposit funds or obtain an approved loan to cover / cure a negative share balance, and that limit must NOT exceed forty-five (45) calendar days, as expressly capped by 701.21(c)(3).",
+      "regulatory_cite": "12 CFR 701.21(c)(3) (time limit not to exceed 45 calendar days to cover each overdraft)",
+      "weight": 3,
+      "detect": {
+        "keywords_any": [
+          "cure the negative balance",
+          "cure the overdraft",
+          "bring the account to a positive balance",
+          "bring your account positive",
+          "bring the account back to a positive balance",
+          "repay the negative balance",
+          "repay the overdraft",
+          "time period to cure",
+          "must be repaid within",
+          "negative balance must be brought current",
+          "restore a positive balance",
+          "deposit sufficient funds to cover",
+          "period within which the member must",
+          "cure period",
+          "bring the balance current",
+          "the overdraft must be paid within",
+          "45 calendar days",
+          "within 45 days",
+          "not to exceed 45 calendar days",
+          "deposit funds or obtain an approved loan"
+        ],
+        "regex_any": [
+          "cure\\s+(the\\s+)?(negative\\s+(share\\s+)?balance|overdraft|deficit)",
+          "bring\\s+(the\\s+|your\\s+)?account\\s+(back\\s+)?(to\\s+)?(a\\s+)?positive",
+          "(repaid|paid|cured|covered|brought\\s+current)\\s+within\\s+\\d{1,2}\\s+(calendar\\s+)?days",
+          "(45|forty[- ]five)\\s+(calendar\\s+)?days",
+          "deposit\\s+funds\\s+or\\s+obtain\\s+an\\s+approved\\s+loan",
+          "restore\\s+a\\s+positive\\s+(share\\s+)?balance"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Define the time limit (a stated number of calendar days NOT exceeding forty-five (45) calendar days) within which a member must deposit funds or obtain an approved loan to cover/cure each negative share balance, as required and capped by 12 CFR 701.21(c)(3) — a cure period longer than 45 days violates the regulation."
+    },
+    {
+      "id": "rege_optin_atm_onetime_debit",
+      "label": "Reg E affirmative opt-in (consent) for ATM and one-time debit overdraft coverage",
+      "description": "Policy requires the member's affirmative opt-in / consent before the credit union may assess an overdraft fee on ATM and one-time (nonrecurring) debit card transactions, and provides that the credit union does not charge such fees absent opt-in.",
+      "regulatory_cite": "12 CFR 1005.17(b)",
+      "weight": 3,
+      "detect": {
+        "keywords_any": [
+          "opt-in",
+          "opt in",
+          "affirmative consent",
+          "affirmatively consent",
+          "member must opt in",
+          "opt-in notice",
+          "opt-in form",
+          "atm and one-time debit card",
+          "one-time debit card transactions",
+          "nonrecurring debit card",
+          "consent to overdraft coverage",
+          "reg e opt-in",
+          "regulation e opt-in",
+          "right to opt in",
+          "opt in to overdraft",
+          "must affirmatively consent",
+          "model form a-9",
+          "a-9 opt-in",
+          "consent before charging overdraft fees on atm",
+          "without your consent we will not authorize",
+          "you may opt in"
+        ],
+        "regex_any": [
+          "opt[- ]?in",
+          "affirmativ\\w*\\s+(consent|agree)",
+          "one[- ]time\\s+debit\\s+card",
+          "atm\\s+(and|&)\\s+one[- ]time\\s+debit",
+          "(reg(ulation)?\\s*e)\\s+opt[- ]?in",
+          "1005\\.17"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add the Regulation E opt-in requirement: the credit union may not assess an overdraft fee on ATM or one-time (nonrecurring) debit card transactions unless the member has received the opt-in notice (Model Form A-9) and affirmatively consented, and absent opt-in the credit union will not charge such fees, per 12 CFR 1005.17(b)."
+    },
+    {
+      "id": "discretion_to_pay",
+      "label": "Discretionary nature / circumstances of overdraft payment",
+      "description": "Policy makes clear that payment of overdrafts under courtesy pay is discretionary (not a line of credit and not guaranteed), and describes the circumstances under which the credit union will or will not pay an item.",
+      "regulatory_cite": "12 CFR 701.21(c)(3); NCUA Overdraft Program Supervisory Guidance (Letter 05-CU-03)",
+      "weight": 2,
+      "detect": {
+        "keywords_any": [
+          "discretionary",
+          "at our discretion",
+          "at the credit union's discretion",
+          "sole discretion",
+          "not guaranteed",
+          "we are not obligated to pay",
+          "not obligated to pay any overdraft",
+          "is a discretionary service",
+          "courtesy pay is discretionary",
+          "not a line of credit",
+          "no right to overdraft",
+          "we may pay or return",
+          "circumstances under which",
+          "whether to pay an overdraft",
+          "payment of overdrafts is at our discretion",
+          "non-contractual courtesy",
+          "may decline to pay"
+        ],
+        "regex_any": [
+          "(sole\\s+|our\\s+|the\\s+credit\\s+union'?s\\s+)?discretion",
+          "not\\s+(obligated|required|guaranteed)\\s+to\\s+pay",
+          "discretionary\\s+(service|program|overdraft|courtesy)",
+          "not\\s+a\\s+line\\s+of\\s+credit"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "State that payment of overdrafts under courtesy pay is discretionary, is not a line of credit, and is not guaranteed, and describe the circumstances under which the credit union will or will not pay an item, consistent with 12 CFR 701.21(c)(3) and NCUA overdraft supervisory guidance."
+    },
+    {
+      "id": "member_disclosures",
+      "label": "Member disclosures of overdraft terms and fees",
+      "description": "Policy requires disclosure to members of the overdraft program's terms — fee amounts, the overdraft limit, the discretionary nature, and how the member may opt in or opt out — including the aggregate overdraft / returned-item fee totals on periodic statements.",
+      "regulatory_cite": "12 CFR 707.11; 12 CFR 1005.17",
+      "weight": 2,
+      "detect": {
+        "keywords_any": [
+          "disclosed to members",
+          "disclosure to the member",
+          "overdraft disclosure",
+          "member disclosure",
+          "aggregate overdraft fees",
+          "total fees for paying overdrafts",
+          "total overdraft fees on the periodic statement",
+          "fees for returned items",
+          "year-to-date overdraft fees",
+          "disclose the terms of the overdraft",
+          "707.11 disclosure",
+          "periodic statement disclosure of overdraft fees",
+          "overdraft and nsf fees on statements",
+          "members are informed",
+          "we will disclose",
+          "a-9 disclosure",
+          "opt-in disclosure provided"
+        ],
+        "regex_any": [
+          "(aggregate|total)\\s+(overdraft|returned[- ]item)\\s+fees",
+          "707\\.11",
+          "1030\\.11",
+          "disclos\\w+\\s+to\\s+(the\\s+)?member",
+          "year[- ]to[- ]date\\s+(overdraft|nsf)"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Require disclosure to members of the overdraft program terms — fee amounts, the overdraft limit, the discretionary nature, and opt-in/opt-out rights — and require periodic statements to show total overdraft-paid and returned-item fees for the period and year-to-date, per 12 CFR 707.11 and the Reg E opt-in notice under 12 CFR 1005.17."
+    },
+    {
+      "id": "suspension_for_abuse",
+      "label": "Suspension / termination of overdraft privilege for abuse or non-cure",
+      "description": "Policy provides for suspension or termination of a member's courtesy pay / overdraft privilege when the member abuses the program, fails to cure negative balances, or otherwise no longer qualifies (e.g., delinquency, charge-off, bankruptcy).",
+      "regulatory_cite": "12 CFR 701.21(c)(3); NCUA Overdraft Program Supervisory Guidance",
+      "weight": 2,
+      "detect": {
+        "keywords_any": [
+          "suspend the overdraft",
+          "suspension of courtesy pay",
+          "suspend courtesy pay",
+          "terminate the overdraft privilege",
+          "revoke courtesy pay",
+          "revoke the overdraft privilege",
+          "ineligible for courtesy pay",
+          "no longer qualify",
+          "abuse of the program",
+          "excessive overdrafts",
+          "repeated overdrafts",
+          "fails to bring the account",
+          "fails to cure",
+          "loss of overdraft privilege",
+          "removed from the program",
+          "discontinue courtesy pay",
+          "suspension for abuse",
+          "privilege may be revoked",
+          "delinquent",
+          "charged off",
+          "files bankruptcy"
+        ],
+        "regex_any": [
+          "(suspend|revoke|terminate|discontinue|remove)\\w*\\s+(the\\s+)?(courtesy\\s+pay|overdraft\\s+(privilege|protection|service))",
+          "abuse\\s+of\\s+the\\s+(program|service|privilege)",
+          "(excessive|repeated)\\s+overdrafts",
+          "no\\s+longer\\s+(qualif|eligibl)"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add provisions for suspending or terminating a member's courtesy pay / overdraft privilege for program abuse, failure to cure negative balances within the cure period, delinquency, charge-off, or bankruptcy, consistent with 12 CFR 701.21(c)(3) and NCUA overdraft supervisory guidance."
+    },
+    {
+      "id": "eligibility_criteria",
+      "label": "Member eligibility criteria for overdraft / courtesy pay",
+      "description": "Policy defines objective criteria a member or account must meet to qualify for overdraft / courtesy pay coverage (e.g., account open a minimum time, account in good standing, regular share deposits, not delinquent).",
+      "regulatory_cite": "12 CFR 701.21(c)(3); NCUA Overdraft Program Supervisory Guidance",
+      "weight": 2,
+      "detect": {
+        "keywords_any": [
+          "eligibility criteria",
+          "eligible for courtesy pay",
+          "eligible for overdraft protection",
+          "to qualify for courtesy pay",
+          "qualify for the overdraft",
+          "account in good standing",
+          "account must be open",
+          "open for at least 30 days",
+          "open for at least 60 days",
+          "regular deposits",
+          "deposits totaling",
+          "not delinquent",
+          "no outstanding negative balance",
+          "criteria to qualify",
+          "qualifying accounts",
+          "members who qualify",
+          "minimum age of the account",
+          "account must be in good standing"
+        ],
+        "regex_any": [
+          "eligib\\w+\\s+(for|criteria|requirements)",
+          "qualif\\w+\\s+for\\s+(courtesy\\s+pay|overdraft)",
+          "account\\s+(in\\s+good\\s+standing|open\\s+(for\\s+)?(at\\s+least\\s+)?\\d{2}\\s+days)",
+          "good\\s+standing"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Define objective eligibility criteria for courtesy pay / overdraft coverage (e.g., account open a minimum number of days, account in good standing, regular share deposits, not delinquent and no unresolved negative balance), as expected under 12 CFR 701.21(c)(3) and NCUA overdraft guidance to apply the program consistently."
+    },
+    {
+      "id": "opt_out_right",
+      "label": "Member right to opt out / decline overdraft service",
+      "description": "Policy informs members of their right to decline or opt out of the discretionary overdraft / courtesy pay service (separate from the Reg E ATM/one-time-debit opt-in), and how to exercise it.",
+      "regulatory_cite": "12 CFR 701.21(c)(3); 12 CFR 1005.17(f); NCUA Overdraft Program Supervisory Guidance",
+      "weight": 1,
+      "detect": {
+        "keywords_any": [
+          "opt out",
+          "opt-out",
+          "decline overdraft",
+          "decline courtesy pay",
+          "decline the overdraft service",
+          "decline this service",
+          "remove overdraft protection",
+          "you may revoke your consent",
+          "revoke your opt-in",
+          "no longer participate",
+          "request to be removed",
+          "stop courtesy pay",
+          "you can opt out at any time",
+          "right to opt out",
+          "discontinue your participation",
+          "cancel overdraft protection"
+        ],
+        "regex_any": [
+          "opt[- ]?out",
+          "decline\\s+(the\\s+)?(courtesy\\s+pay|overdraft\\s+(service|protection|privilege))",
+          "revoke\\s+(your\\s+)?(consent|opt[- ]?in)",
+          "remove\\s+(overdraft\\s+protection|courtesy\\s+pay)"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Inform members of their right to decline or opt out of the discretionary courtesy pay / overdraft service at any time (separate from the Reg E ATM/one-time-debit opt-in, which can also be revoked under 12 CFR 1005.17(f)), and describe how to exercise that right."
+    },
+    {
+      "id": "transaction_posting_order",
+      "label": "Transaction posting / clearing order and its effect on overdrafts",
+      "description": "Policy describes the order in which transactions are posted or cleared (and avoids manipulative high-to-low reordering designed to maximize overdraft fees), addressing an NCUA/UDAAP concern with overdraft programs.",
+      "regulatory_cite": "NCUA Overdraft Program Supervisory Guidance; UDAAP (12 USC 5531/5536)",
+      "weight": 1,
+      "detect": {
+        "keywords_any": [
+          "posting order",
+          "order in which transactions",
+          "transaction clearing order",
+          "order of posting",
+          "processing order",
+          "items are posted",
+          "we post transactions",
+          "clearing order",
+          "high-to-low",
+          "high to low",
+          "largest to smallest",
+          "order in which items are paid",
+          "transactions are processed in the order",
+          "posting sequence",
+          "order of presentment"
+        ],
+        "regex_any": [
+          "(posting|clearing|processing)\\s+order",
+          "order\\s+(in\\s+which\\s+)?(transactions|items)\\s+(are\\s+)?(posted|paid|processed|cleared)",
+          "high[- ]to[- ]low",
+          "largest\\s+to\\s+smallest"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Describe the order in which transactions are posted/cleared and confirm the credit union does not use manipulative high-to-low (largest-to-smallest) reordering to maximize overdraft fees, addressing the posting-order/UDAAP concerns flagged in NCUA overdraft supervisory guidance."
+    },
+    {
+      "id": "annual_review_responsibility",
+      "label": "Assigned responsibility and periodic (at least annual) policy review",
+      "description": "Policy assigns responsibility for administering and monitoring the overdraft program to a named role/function and requires periodic (at least annual) review and board reapproval, with monitoring/reporting of program usage.",
+      "regulatory_cite": "12 CFR 701.21(c)(3); NCUA governance / overdraft program supervisory guidance",
+      "weight": 1,
+      "detect": {
+        "keywords_any": [
+          "reviewed annually",
+          "reviewed at least annually",
+          "reviewed each year",
+          "annual review",
+          "reviewed no less than annually",
+          "reviewed on a yearly basis",
+          "reviewed every 12 months",
+          "reviewed at least once per year",
+          "review this policy annually",
+          "annually reviewed and approved",
+          "responsible for administering",
+          "compliance officer is responsible",
+          "monitor the overdraft program",
+          "program monitoring",
+          "report to the board",
+          "designated to oversee",
+          "reviewed and reapproved by the board"
+        ],
+        "regex_any": [
+          "review(ed)?\\s+(at\\s+least\\s+)?annual(ly)?",
+          "annual\\s+review",
+          "review(ed)?\\s+(no\\s+less\\s+than\\s+annually|each\\s+year|every\\s+(12|twelve)\\s+months|at\\s+least\\s+once\\s+(per|a)\\s+year)",
+          "responsible\\s+for\\s+(administering|monitoring|overseeing)"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Assign responsibility for administering and monitoring the overdraft program to a named role (e.g., Compliance Officer / VP of Operations), require monitoring and reporting of program usage to the board, and require at least annual review and board reapproval of this policy."
+    },
+    {
+      "id": "daily_or_per_day_fee_cap",
+      "label": "Per-day fee cap / maximum number of overdraft fees",
+      "description": "Policy states any cap on the number or total dollar amount of overdraft / NSF fees charged per day (a daily maximum), a common member-protection control expected by NCUA overdraft guidance.",
+      "regulatory_cite": "12 CFR 701.21(c)(3); NCUA Overdraft Program Supervisory Guidance",
+      "weight": 1,
+      "detect": {
+        "keywords_any": [
+          "maximum number of overdraft fees",
+          "maximum number of fees per day",
+          "daily maximum",
+          "maximum fees per day",
+          "no more than",
+          "cap on the number of fees",
+          "daily fee cap",
+          "maximum overdraft fees charged per day",
+          "limit on the number of overdraft fees",
+          "maximum of",
+          "per day limit on fees",
+          "total daily fees",
+          "fees we will charge per day",
+          "daily limit on overdraft fees"
+        ],
+        "regex_any": [
+          "(maximum|max|no\\s+more\\s+than|up\\s+to)\\s+\\d{1,2}\\s+(overdraft|nsf|courtesy\\s+pay|paid[- ]item|returned[- ]item)?\\s*fees?\\s+(per|each|a)\\s+day",
+          "daily\\s+(maximum|cap|limit)",
+          "(maximum|cap)\\s+of\\s+\\$\\s?\\d{1,3}\\s+(in\\s+)?(overdraft|nsf)?\\s*fees?\\s+per\\s+day"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "State any cap on the number or total dollar amount of overdraft / NSF fees the credit union will charge per day (a daily maximum), a member-protection control NCUA overdraft supervisory guidance expects in courtesy pay programs."
+    },
+    {
+      "id": "de_minimis_no_charge_threshold",
+      "label": "De minimis / small-overdraft no-fee threshold",
+      "description": "Policy addresses any de minimis threshold below which no overdraft fee is charged (e.g., overdrafts under a small dollar amount, or where the overdraft itself is below a stated amount), a practice encouraged by NCUA overdraft guidance.",
+      "regulatory_cite": "NCUA Overdraft Program Supervisory Guidance",
+      "weight": 1,
+      "detect": {
+        "keywords_any": [
+          "de minimis",
+          "de-minimis",
+          "no fee will be charged if",
+          "no overdraft fee if the overdraft is less than",
+          "overdrafts under",
+          "small-dollar overdraft",
+          "no charge for overdrafts of",
+          "negative balance of less than",
+          "will not charge a fee if the overdraft",
+          "fee waived if",
+          "below this amount no fee",
+          "if the overdraft is less than",
+          "overdraft does not exceed",
+          "grace amount"
+        ],
+        "regex_any": [
+          "de\\s*minimis",
+          "no\\s+(overdraft\\s+)?fee\\s+(will\\s+be\\s+charged\\s+)?(if|when|for)\\s+the\\s+overdraft\\s+is\\s+(less\\s+than|under|below)",
+          "overdraft\\s+(is\\s+)?(less\\s+than|under|below|does\\s+not\\s+exceed)\\s+\\$\\s?\\d",
+          "fee\\s+waived"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Address any de minimis threshold below which no overdraft fee is charged (for example, where the resulting negative balance or the overdraft item is below a small stated dollar amount), a member-friendly practice encouraged by NCUA overdraft supervisory guidance."
+    }
+  ],
+  "red_flags": [
+    {
+      "id": "optin_required_for_checks_ach",
+      "label": "Incorrectly applies Reg E opt-in to checks/ACH (opt-in is only for ATM and one-time debit)",
+      "suggestion": "The 12 CFR 1005.17 affirmative opt-in requirement applies ONLY to ATM and one-time (nonrecurring) debit card transactions. Overdrafts on checks (share drafts), ACH, and recurring debit transactions are NOT subject to the opt-in. Correct any statement that requires (or conditions) opt-in for check/share-draft or ACH overdraft coverage.",
+      "weight": 2,
+      "keywords_any": [
+        "opt in to overdraft coverage on checks",
+        "opt-in required for ach",
+        "opt in for check overdrafts",
+        "opt-in applies to all transactions",
+        "consent required for check and ach overdrafts",
+        "opt in for all overdrafts"
+      ],
+      "regex_any": [
+        "opt[- ]?in[^.]{0,40}(check|share\\s+draft|ach|recurring)",
+        "(check|share\\s+draft|ach|recurring\\s+debit)[^.]{0,40}opt[- ]?in"
+      ]
+    },
+    {
+      "id": "guaranteed_overdraft_credit_line",
+      "label": "Describes courtesy pay as a guaranteed line of credit / obligation to pay",
+      "suggestion": "Courtesy pay must be discretionary, not guaranteed and not a line of credit; remove any language stating the credit union is obligated to pay overdrafts or that the overdraft limit is a guaranteed/contractual credit line (otherwise it may become a Reg Z credit feature). State clearly that payment is discretionary under 12 CFR 701.21(c)(3) and NCUA overdraft guidance.",
+      "weight": 2,
+      "keywords_any": [
+        "guaranteed line of credit",
+        "we will always pay",
+        "the credit union guarantees payment of overdrafts",
+        "obligated to pay all overdrafts",
+        "overdrafts are guaranteed to be paid",
+        "this is a line of credit",
+        "we guarantee your overdrafts"
+      ],
+      "regex_any": [
+        "guarantee\\w*\\s+(payment\\s+of\\s+)?overdrafts?",
+        "(always|will\\s+always)\\s+pay\\s+(your\\s+)?overdrafts?",
+        "obligat\\w+\\s+to\\s+pay\\s+(all\\s+)?overdrafts?"
+      ]
+    },
+    {
+      "id": "cure_period_exceeds_45_days",
+      "label": "Cure / repayment period exceeds the 45-calendar-day statutory maximum",
+      "suggestion": "12 CFR 701.21(c)(3) caps the time limit for a member to deposit funds or obtain an approved loan to cover each overdraft at NOT MORE THAN forty-five (45) calendar days. A stated cure/repayment period of 60, 90, or 120 days (or any period over 45 days) violates the regulation; reduce the cure period to 45 calendar days or fewer.",
+      "weight": 2,
+      "keywords_any": [
+        "60 calendar days to cure",
+        "90 days to repay the overdraft",
+        "120 days to cover",
+        "cure the overdraft within 60 days",
+        "repay within 90 days",
+        "negative balance within 60 days",
+        "within 90 calendar days"
+      ],
+      "regex_any": [
+        "(60|90|120|sixty|ninety|one\\s+hundred\\s+twenty)\\s+(calendar\\s+)?days\\s+to\\s+(cure|repay|cover|deposit|bring)",
+        "(cure|repay|cover|deposit\\s+funds|bring\\s+(the\\s+)?account\\s+positive)[^.]{0,40}(60|90|120|sixty|ninety)\\s+(calendar\\s+)?days",
+        "(within|exceed(ing)?)\\s+(60|90|120)\\s+(calendar\\s+)?days[^.]{0,30}overdraft"
+      ]
+    },
+    {
+      "id": "uses_bank_customer_terminology",
+      "label": "Uses bank/customer terminology instead of credit-union/member terms",
+      "suggestion": "This is an NCUA-regulated credit union policy: use 'member' (not 'customer'/'depositor'), 'share draft' / 'share account' (not 'checking account'/'deposit account'), and 'credit union' (not 'bank'). Replace bank-style framing and any OCC/FDIC references. ('Account holder' is an acceptable CU variant and is not flagged.)",
+      "weight": 1,
+      "keywords_any": [
+        "the bank will pay",
+        "our customers",
+        "your checking account",
+        "the bank's discretion",
+        "fdic-insured",
+        "occ",
+        "office of the comptroller",
+        "the depositor's account",
+        "bank account agreement"
+      ],
+      "regex_any": [
+        "\\bthe\\s+bank('?s)?\\b",
+        "our\\s+customers?\\b",
+        "your\\s+checking\\s+account",
+        "\\bdepositor[s]?\\s+(account|agreement|will|may|must)",
+        "\\bfdic\\b",
+        "\\bocc\\b"
+      ]
+    },
+    {
+      "id": "no_optin_mentioned_but_charges_debit_od",
+      "label": "Charges ATM/one-time-debit overdraft fees without referencing affirmative opt-in",
+      "suggestion": "If the policy authorizes overdraft fees on ATM or one-time debit card transactions, it must condition them on the member's affirmative Reg E opt-in (12 CFR 1005.17(b)); add language that no such fee is charged unless the member has opted in.",
+      "weight": 2,
+      "keywords_any": [
+        "we charge an overdraft fee on debit card transactions regardless",
+        "overdraft fees apply to all atm and debit transactions automatically",
+        "debit card overdrafts are charged a fee without opt-in",
+        "atm overdraft fees charged automatically"
+      ],
+      "regex_any": [
+        "(atm|debit\\s+card)[^.]{0,60}overdraft\\s+fee[^.]{0,40}(regardless|automatic|without\\s+opt)"
+      ]
+    },
+    {
+      "id": "outdated_reg_e_citation_205",
+      "label": "Cites Reg E at the old Federal Reserve authority (12 CFR 205) instead of 12 CFR 1005",
+      "suggestion": "Regulation E now resides at 12 CFR Part 1005 (CFPB); the opt-in rule is 12 CFR 1005.17. Update any citation to the Federal Reserve's former 12 CFR Part 205 to the current 12 CFR Part 1005.",
+      "weight": 1,
+      "keywords_any": [
+        "12 cfr 205",
+        "12 cfr part 205",
+        "regulation e, 12 cfr 205",
+        "205.17"
+      ],
+      "regex_any": [
+        "12\\s*cfr\\s*(part\\s*)?205\\b",
+        "\\b205\\.17\\b"
+      ]
+    },
+    {
+      "id": "outdated_reg_dd_citation_230",
+      "label": "Cites Truth in Savings under bank Regulation DD Part 230 only / omits NCUA Part 707",
+      "suggestion": "For a credit union, Truth in Savings overdraft aggregate-fee disclosure is governed by NCUA's own 12 CFR Part 707 (parallel to Reg DD 12 CFR 1030). Cite 12 CFR 707.11 (NCUA) rather than relying solely on the bank Reg DD 12 CFR 1030.11 / former 12 CFR 230 framework.",
+      "weight": 1,
+      "keywords_any": [
+        "12 cfr 230",
+        "regulation dd, 12 cfr 230",
+        "230.11",
+        "reg dd 230"
+      ],
+      "regex_any": [
+        "12\\s*cfr\\s*(part\\s*)?230\\b",
+        "\\b230\\.11\\b"
+      ]
+    },
+    {
+      "id": "no_cure_period_indefinite_negative",
+      "label": "Allows indefinite negative balance with no cure period or charge-off",
+      "suggestion": "Set a defined cure period (not to exceed 45 calendar days) and charge-off timeline; permitting an account to remain negative indefinitely conflicts with the 12 CFR 701.21(c)(3) requirement to establish a time limit to cover each overdraft and with safe-and-sound overdraft administration.",
+      "weight": 1,
+      "keywords_any": [
+        "no time limit to repay",
+        "negative balance may remain indefinitely",
+        "no cure period",
+        "members are not required to repay overdrafts",
+        "indefinite negative balance"
+      ],
+      "regex_any": [
+        "no\\s+(time\\s+limit|deadline|cure\\s+period)\\s+to\\s+repay",
+        "negative\\s+balance\\s+may\\s+remain\\s+indefinitely"
+      ]
+    }
+  ],
+  "scoring_notes": "Score = sum of weights of detected required_elements divided by total possible weight, expressed as a percent. CORRECTIONS APPLIED IN THIS AUDIT: (1) Added the statutory aggregate dollar cap as its own weight-3 element ('aggregate_dollar_cap') — 12 CFR 701.21(c)(3) requires BOTH a cap on the total dollar amount of all overdrafts (set consistent with the credit union's ability to absorb losses) AND a separate per-member limit; the draft conflated these, so 'per_member_dollar_limit' is now scoped strictly to the per-member/per-account limit. (2) Corrected the cure-period element: 701.21(c)(3) caps the time limit to cover each overdraft at NOT MORE THAN forty-five (45) calendar days, so the element, keywords, regex, and suggestion now reflect the 45-calendar-day statutory maximum (the prior draft only used a generic '30 days' and never stated the regulatory ceiling) while still matching generic compliant CU phrasings. (3) Added red flag 'cure_period_exceeds_45_days' to catch a stated cure/repayment period over 45 days (60/90/120), a WRONG value the prior draft did not check. (4) Tightened the 'uses_bank_customer_terminology' red flag: removed the over-broad bare regex \\\\bcustomer[s]?\\\\b and \\\\bdepositor[s]?\\\\b (which fire on any document) and replaced them with bank-framed/possessive variants (the bank, our customers, depositor's account/agreement, FDIC, OCC) so it flags genuine bank framing without false positives, and clarified that 'account holder' is an acceptable CU variant. (5) Renamed the obsolete-Reg-E red flag id to 'outdated_reg_e_citation_205' and added 'outdated_reg_dd_citation_230' to catch reliance on the bank Reg DD 12 CFR 230 framework instead of NCUA Part 707. The five weight-3 elements are the regulatory core of an FCU overdraft / courtesy pay policy and their absence should heavily depress the score: board-approved written policy, the aggregate cap on total overdrafts, the per-member overdraft limit, the overdraft/NSF fee (and dividend-rate) provisions, and the 45-day cure/time-limit (all required by 12 CFR 701.21(c)(3)), plus the Reg E affirmative opt-in for ATM and one-time debit card coverage (12 CFR 1005.17(b)). A document missing two or more weight-3 elements cannot exceed a partial pass. Weight-2 elements (discretionary-payment language, member disclosures including the 707.11 aggregate-fee statement disclosure, suspension for abuse, eligibility criteria) add substantial compliance depth. Weight-1 elements (opt-out right, posting order/UDAAP, assigned responsibility and at least annual review, per-day fee cap, de minimis no-fee threshold) reflect best-practice and member-protection controls and may legitimately be lighter or absent in a minimal policy, so treat their absence as a smaller deduction and surface the suggestion. Detection keywords are deliberately broadened with realistic CU phrasings (courtesy pay / overdraft privilege / overdraft protection / bounce protection treated as synonyms; 'account holder' tolerated) so a genuinely compliant CU policy is not falsely marked missing, while every keyword stays discriminating for its element (no bare 'policy'/'member'/'account'/'customer' matches). Red flags fire only on demonstrably wrong or outdated content — applying the Reg E opt-in to checks/ACH (opt-in covers ONLY ATM and one-time debit per 1005.17), describing courtesy pay as a guaranteed line of credit/obligation to pay (it must be discretionary, else it becomes a Reg Z credit feature), a cure period exceeding the 45-calendar-day statutory cap, bank/customer terminology in a credit-union policy, charging ATM/one-time-debit overdraft fees without referencing affirmative opt-in, citing the obsolete 12 CFR Part 205 (Reg E) or relying on the bank 12 CFR 230 (Reg DD) framework instead of NCUA Part 707, or allowing an indefinite negative balance with no cure period — and should subtract from the score and be surfaced as remediation items even when the related required element is otherwise present. All regex_any patterns were verified to compile under Python's re module with IGNORECASE."
+}

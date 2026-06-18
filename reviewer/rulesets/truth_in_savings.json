@@ -1,0 +1,830 @@
+{
+  "area_id": "truth_in_savings",
+  "area_name": "Truth in Savings (NCUA 12 CFR Part 707)",
+  "abbrev": "TIS",
+  "applicability": "core",
+  "regulatory_basis": [
+    "NCUA 12 CFR Part 707 (Truth in Savings)",
+    "Truth in Savings Act, 12 U.S.C. 4301 et seq.",
+    "NCUA 12 CFR Part 707 Appendix A (Annual Percentage Yield Calculation)",
+    "NCUA 12 CFR Part 707 Appendix B (Model Clauses and Sample Forms)",
+    "NCUA 12 CFR Part 707 Appendix C (Official Staff Interpretations)",
+    "NCUA 12 CFR 707.11 (Additional disclosure requirements for overdraft services)"
+  ],
+  "doc_match": {
+    "filename_keywords": [
+      "truth in savings",
+      "truth-in-savings",
+      "tis",
+      "tisa",
+      "part 707",
+      "707",
+      "ncua part 707",
+      "savings disclosure",
+      "account disclosure",
+      "share disclosure",
+      "share account disclosure",
+      "membership and account agreement",
+      "rate and fee schedule",
+      "dividend disclosure",
+      "apy",
+      "apy disclosure"
+    ],
+    "content_keywords": [
+      "truth in savings",
+      "part 707",
+      "12 cfr 707",
+      "12 cfr part 707",
+      "ncua part 707",
+      "annual percentage yield",
+      "apy",
+      "annual percentage yield earned",
+      "apye",
+      "dividend rate",
+      "dividend period",
+      "share account disclosure",
+      "account disclosures",
+      "method of determining the balance",
+      "daily balance method",
+      "average daily balance method",
+      "change in terms",
+      "minimum balance to obtain",
+      "minimum balance to open",
+      "fee schedule",
+      "periodic statement",
+      "trigger terms",
+      "term share certificate",
+      "early withdrawal penalty"
+    ],
+    "min_content_hits": 4
+  },
+  "required_elements": [
+    {
+      "id": "account_opening_disclosures",
+      "label": "Account-opening disclosures delivered before opening and upon request",
+      "description": "Policy requires delivery of written account disclosures to the member before a dividend-bearing share account is opened or before a service is provided, and upon a member's request, covering the terms of each share/share certificate account.",
+      "regulatory_cite": "12 CFR 707.4(a)-(b)",
+      "weight": 3,
+      "detect": {
+        "keywords_any": [
+          "account-opening disclosure",
+          "account opening disclosure",
+          "account opening disclosures",
+          "initial account disclosures",
+          "initial share account disclosures",
+          "disclosures before an account is opened",
+          "disclosures before the account is opened",
+          "before the account is opened",
+          "before an account is opened",
+          "before the share account is opened",
+          "before opening a share account",
+          "prior to opening the account",
+          "prior to opening the share account",
+          "prior to the account being opened",
+          "at the time the account is opened",
+          "at account opening",
+          "given to the member before",
+          "provided to the member before",
+          "delivered to the member before opening",
+          "disclosures upon request",
+          "disclosures provided upon request",
+          "upon a member's request",
+          "upon request by the member",
+          "available to the member upon request",
+          "provide disclosures before",
+          "disclosures shall be provided before",
+          "disclosures will be provided before",
+          "disclosures must be given before opening",
+          "disclosures must be provided before a service is provided",
+          "before a service is provided"
+        ],
+        "regex_any": [
+          "disclosur\\w*[^.]{0,40}(before|prior to)[^.]{0,40}(open|opening)[^.]{0,40}(account|share)",
+          "(before|prior to)[^.]{0,40}(open|opening)[^.]{0,40}(account|share)[^.]{0,40}disclosur"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add a section requiring delivery of written Truth in Savings account disclosures to the member before any dividend-bearing share account is opened or service provided, and upon member request, as mandated by 12 CFR 707.4(a)-(b); identify the staff role responsible and the delivery method (in person, by mail, or electronically with E-SIGN consent)."
+    },
+    {
+      "id": "apy_apye_definitions",
+      "label": "APY and APYE defined and disclosed",
+      "description": "Document defines and requires disclosure of the Annual Percentage Yield (APY) for account-opening and advertising, and the Annual Percentage Yield Earned (APYE) on periodic statements, distinguishing APY from the nominal dividend rate paid on share accounts.",
+      "regulatory_cite": "12 CFR 707.2(c); 707.4(b)(1); 707.6(a); Appendix A",
+      "weight": 3,
+      "detect": {
+        "keywords_any": [
+          "annual percentage yield",
+          "annual percentage yield (apy)",
+          "annual percentage yield earned",
+          "annual percentage yield earned (apye)",
+          "apy earned",
+          "apye disclosed",
+          "apy and the dividend rate",
+          "apy and dividend rate",
+          "dividend rate and apy",
+          "apy at account opening",
+          "apy is a percentage rate reflecting",
+          "reflecting the total amount of dividends",
+          "expressed as an annual percentage yield"
+        ],
+        "regex_any": [
+          "\\bapy[e]?\\b",
+          "annual\\s+percentage\\s+yield(\\s+earned)?",
+          "\\ba\\.p\\.y\\.?\\b"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Define Annual Percentage Yield (APY) and Annual Percentage Yield Earned (APYE) and require both to be disclosed (APY at account opening and in advertising; APYE on periodic statements) per 12 CFR 707.2(c), 707.4(b)(1) and 707.6, computed using the formulas in Part 707 Appendix A. Use member/share/dividend terminology rather than bank deposit/interest framing."
+    },
+    {
+      "id": "apy_calculation_method",
+      "label": "APY / dividend calculation methodology (Appendix A)",
+      "description": "Policy specifies how APY and dividends are calculated, referencing the Part 707 Appendix A formulas, rounding/tolerance rules, and the relationship to the dividend rate and compounding/crediting frequency.",
+      "regulatory_cite": "12 CFR 707.7; Appendix A (Annual Percentage Yield Calculation)",
+      "weight": 3,
+      "detect": {
+        "keywords_any": [
+          "appendix a",
+          "part 707 appendix a",
+          "apy calculation",
+          "calculation of the apy",
+          "calculate the apy",
+          "how the apy is calculated",
+          "apy formula",
+          "annual percentage yield formula",
+          "annual percentage yield calculation",
+          "dividend calculation",
+          "calculation of dividends",
+          "how dividends are calculated",
+          "dividends are calculated",
+          "compounding frequency",
+          "compounded frequency",
+          "method of compounding",
+          "compounded and credited",
+          "crediting frequency",
+          "rounding tolerance",
+          "one-twentieth of one percentage point",
+          "0.05 percentage point tolerance"
+        ],
+        "regex_any": [
+          "(apy|annual percentage yield)[^.]{0,30}(calculat|formula|comput)",
+          "(calculat|comput)\\w*[^.]{0,30}(apy|annual percentage yield|dividend)",
+          "compound\\w*[^.]{0,20}(frequenc|credit)"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add the APY/APYE calculation methodology required by 12 CFR 707.7 and Appendix A, including the general formula, the simple-account and stepped/tiered-rate variations as applicable, compounding and crediting frequency, and the one-twentieth-of-one-percent (0.05%) tolerance for APY."
+    },
+    {
+      "id": "dividend_rate_disclosure",
+      "label": "Dividend rate, tiered rates, and rate type disclosure",
+      "description": "Requires disclosure of the dividend rate(s) on share accounts, whether the rate is fixed or variable, how/when a variable rate may change, any rate tiers and the balance ranges to which they apply, and any rate caps/floors.",
+      "regulatory_cite": "12 CFR 707.4(b)(1); 707.5",
+      "weight": 2,
+      "detect": {
+        "keywords_any": [
+          "dividend rate",
+          "dividend rates",
+          "stated dividend rate",
+          "stated dividend rate and apy",
+          "dividend rate and apy",
+          "variable rate",
+          "variable dividend rate",
+          "fixed rate",
+          "fixed dividend rate",
+          "the rate is variable",
+          "the rate is fixed",
+          "rate may change",
+          "rate is subject to change",
+          "subject to change at any time",
+          "may change the dividend rate",
+          "we may change the dividend rate",
+          "the board may declare the dividend rate",
+          "tiered rate",
+          "tiered rates",
+          "rate tiers",
+          "balance tier",
+          "balance tiers",
+          "tiered dividend",
+          "rate caps",
+          "rate floor"
+        ],
+        "regex_any": [
+          "(fixed|variable)[^.]{0,20}(dividend\\s*)?rate",
+          "dividend\\s*rate[^.]{0,20}(fixed|variable|may change|subject to change|tier)",
+          "tier\\w*[^.]{0,20}(rate|balance|dividend)"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Disclose the dividend rate(s) and whether each is fixed or variable, the frequency/conditions under which a variable rate may change (including that the board of directors may declare the dividend rate), and for tiered accounts the rate and APY for each balance tier, as required by 12 CFR 707.4(b)(1) and 707.5."
+    },
+    {
+      "id": "balance_method_determining",
+      "label": "Method of determining the balance for dividends",
+      "description": "Specifies the balance-computation method used to calculate dividends on share accounts (daily balance or average daily balance method) and the dividend period.",
+      "regulatory_cite": "12 CFR 707.4(b)(3); 707.7(a)",
+      "weight": 3,
+      "detect": {
+        "keywords_any": [
+          "method of determining the balance",
+          "method used to determine the balance",
+          "method of determining balance",
+          "balance computation method",
+          "balance-computation method",
+          "daily balance method",
+          "the daily balance method",
+          "average daily balance method",
+          "the average daily balance method",
+          "method to calculate dividends",
+          "method used to calculate dividends",
+          "balance on which dividends",
+          "balance on which dividends are paid",
+          "dividend period",
+          "dividend periods",
+          "we use the daily balance method",
+          "we use the average daily balance method",
+          "apply the dividend rate to the balance"
+        ],
+        "regex_any": [
+          "(daily|average daily)\\s*balance\\s*method",
+          "method[^.]{0,30}(determin|comput|calculat)[^.]{0,20}balance",
+          "balance[^.]{0,20}(determin|comput|calculat)[^.]{0,20}dividend"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "State the balance-computation method used to apply the dividend rate (daily balance or average daily balance method) and the dividend period, as required by 12 CFR 707.4(b)(3) and 707.7(a); both methods are permitted but the method must be disclosed."
+    },
+    {
+      "id": "minimum_balance_requirements",
+      "label": "Minimum-balance and balance-to-earn requirements",
+      "description": "Discloses any minimum balance required to open the share account, to avoid fees, and to obtain the disclosed APY, and how the minimum balance is determined.",
+      "regulatory_cite": "12 CFR 707.4(b)(3)",
+      "weight": 2,
+      "detect": {
+        "keywords_any": [
+          "minimum balance to open",
+          "minimum balance to open the account",
+          "minimum opening balance",
+          "minimum opening deposit",
+          "minimum balance to open the share account",
+          "minimum balance to obtain",
+          "minimum balance to obtain the apy",
+          "to obtain the annual percentage yield",
+          "to obtain the apy",
+          "minimum balance to earn",
+          "minimum balance to earn dividends",
+          "minimum balance required to earn the disclosed apy",
+          "minimum balance to avoid",
+          "minimum balance to avoid a fee",
+          "minimum daily balance",
+          "minimum average daily balance",
+          "minimum balance requirement",
+          "minimum balance requirements",
+          "par value of one share",
+          "minimum share balance"
+        ],
+        "regex_any": [
+          "minimum\\s+(daily\\s+|average\\s+daily\\s+)?balance[^.]{0,30}(open|obtain|earn|avoid|apy|annual percentage yield)",
+          "(open|obtain|earn|avoid)[^.]{0,30}minimum\\s+balance"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Disclose any minimum balance required to open the share account, to avoid imposition of a fee, and to obtain the disclosed APY, plus how that minimum balance is determined, per 12 CFR 707.4(b)(3)."
+    },
+    {
+      "id": "fee_schedule",
+      "label": "Fee schedule / account fees disclosure",
+      "description": "Document discloses the amount and conditions of any fees that may be imposed in connection with the share account (e.g., maintenance, dormancy/inactivity, overdraft/NSF, share-draft transaction, early-withdrawal).",
+      "regulatory_cite": "12 CFR 707.4(b)(4)",
+      "weight": 2,
+      "detect": {
+        "keywords_any": [
+          "fee schedule",
+          "rate and fee schedule",
+          "schedule of fees",
+          "schedule of fees and charges",
+          "fees and charges",
+          "fees that may be imposed",
+          "fees that may be imposed in connection with the account",
+          "fees imposed in connection with the account",
+          "service charges disclosed",
+          "account fees",
+          "share account fees",
+          "nsf fee",
+          "non-sufficient funds fee",
+          "insufficient funds fee",
+          "overdraft fee",
+          "courtesy pay fee",
+          "dormancy fee",
+          "inactivity fee",
+          "inactive account fee",
+          "monthly maintenance fee",
+          "monthly service fee",
+          "share draft fee",
+          "fee disclosure",
+          "fee disclosures"
+        ],
+        "regex_any": [
+          "(fee|charge)s?\\s+(schedule|disclosure)",
+          "schedule\\s+of\\s+fees",
+          "fees?[^.]{0,30}(imposed|charged)[^.]{0,30}(account|share)"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Include or cross-reference a fee schedule disclosing the amount of and conditions for each fee that may be imposed in connection with the share account, as required by 12 CFR 707.4(b)(4); ensure the fee schedule is provided at account opening and with change-in-terms notices."
+    },
+    {
+      "id": "transaction_limitations",
+      "label": "Transaction limitations / withdrawal restrictions and term-share maturity",
+      "description": "Discloses any limitations on the number or dollar amount of withdrawals or transfers from share accounts, including early-withdrawal penalties on term share certificates and any maturity/renewal terms.",
+      "regulatory_cite": "12 CFR 707.4(b)(2); 707.5(b)",
+      "weight": 2,
+      "detect": {
+        "keywords_any": [
+          "transaction limitation",
+          "transaction limitations",
+          "limitations on transactions",
+          "limitations on the number of transactions",
+          "withdrawal limitation",
+          "withdrawal limitations",
+          "limits on the number of withdrawals",
+          "limitations on the number or dollar amount of withdrawals",
+          "limitations on withdrawals or transfers",
+          "early withdrawal penalty",
+          "early-withdrawal penalty",
+          "penalty for early withdrawal",
+          "early withdrawal penalties on term share",
+          "term share certificate",
+          "term share certificates",
+          "share certificate",
+          "certificate account",
+          "maturity date",
+          "maturity of the certificate",
+          "renewal policy",
+          "automatically renew",
+          "automatic renewal",
+          "will automatically renew",
+          "rollover terms",
+          "grace period"
+        ],
+        "regex_any": [
+          "(transaction|withdrawal|transfer)\\s+limitation",
+          "limit\\w*[^.]{0,30}(withdrawal|transfer|transaction)",
+          "early[- ]withdrawal\\s+penalt",
+          "(term\\s+share|share)\\s+certificate"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Disclose any limitations on the number or amount of withdrawals/transfers, and for term share certificates the maturity date, early-withdrawal penalty, and renewal/rollover terms, as required by 12 CFR 707.4(b)(2) and the pre-maturity notice rules in 707.5(b)."
+    },
+    {
+      "id": "periodic_statement_disclosures",
+      "label": "Periodic-statement disclosures (APYE, dividends, fees, days)",
+      "description": "Requires that periodic statements disclose the APYE, the amount of dividends earned, fees imposed, and the number of days (or beginning/ending dates) in the statement period.",
+      "regulatory_cite": "12 CFR 707.6",
+      "weight": 3,
+      "detect": {
+        "keywords_any": [
+          "periodic statement",
+          "periodic statements",
+          "the periodic statement must disclose",
+          "statement period",
+          "statement cycle",
+          "annual percentage yield earned on the statement",
+          "apye on statements",
+          "apye on the periodic statement",
+          "dividends earned",
+          "amount of dividends earned",
+          "total dividends earned",
+          "fees imposed during the period",
+          "fees imposed during the statement period",
+          "total fees imposed",
+          "number of days in the period",
+          "number of days in the statement period",
+          "days in the statement period",
+          "beginning and ending dates of the period",
+          "statement disclosures"
+        ],
+        "regex_any": [
+          "periodic\\s+statement",
+          "statement[^.]{0,30}(apye|annual percentage yield earned|dividends earned|fees imposed|number of days)",
+          "(apye|dividends earned|fees imposed|number of days)[^.]{0,30}statement"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Require periodic statements to disclose the APYE, the dollar amount of dividends earned, any fees imposed, and the number of days (or beginning and ending dates) in the statement period, as required by 12 CFR 707.6."
+    },
+    {
+      "id": "change_in_terms_notice",
+      "label": "Notice of change in terms (advance notice)",
+      "description": "Requires advance written notice (at least 30 calendar days) to affected members before a change in a term that may reduce the APY or adversely affect the member, with stated exceptions.",
+      "regulatory_cite": "12 CFR 707.5(a)",
+      "weight": 3,
+      "detect": {
+        "keywords_any": [
+          "change in terms",
+          "change-in-terms",
+          "notice of change in terms",
+          "change in terms notice",
+          "advance notice of changes",
+          "advance notice of a change",
+          "advance written notice",
+          "30 calendar days before the effective date",
+          "at least 30 calendar days",
+          "at least 30 days",
+          "30 days' advance notice",
+          "30 days advance notice",
+          "thirty days advance notice",
+          "thirty calendar days",
+          "no later than 30 calendar days before",
+          "before the effective date of the change",
+          "adversely affect the member",
+          "may reduce the annual percentage yield",
+          "reduce the annual percentage yield",
+          "reduce the apy",
+          "notice before changing a term"
+        ],
+        "regex_any": [
+          "(change[- ]in[- ]terms|changing a term|change in (?:a |any )?term)",
+          "\\b30\\s*(?:calendar\\s*)?days?[^.]{0,60}(?:before|prior to)[^.]{0,40}(?:effective|change|term)",
+          "(?:before|prior to)[^.]{0,60}(?:change|term)[^.]{0,60}\\b30\\s*(?:calendar\\s*)?days?",
+          "advance\\s+(written\\s+)?notice[^.]{0,40}(change|term|reduce)"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add a change-in-terms procedure requiring at least 30 calendar days' advance written notice to affected members before any change that may reduce the APY or otherwise adversely affect the member, per 12 CFR 707.5(a), and document the recognized exceptions (variable-rate changes, check-printing/share-draft fees, and term changes for accounts with maturities of one month or less)."
+    },
+    {
+      "id": "advertising_apy_trigger_terms",
+      "label": "Advertising rules: APY, trigger terms, and required disclosures",
+      "description": "Governs advertisements so that any stated rate uses the term APY, and that trigger terms (e.g., a minimum balance, a stated rate, or a time requirement) bring in the additional advertising disclosures; prohibits misleading or inaccurate ads.",
+      "regulatory_cite": "12 CFR 707.8",
+      "weight": 3,
+      "detect": {
+        "keywords_any": [
+          "advertising rules",
+          "advertising of share accounts",
+          "in any advertisement",
+          "in an advertisement",
+          "any advertisement",
+          "advertisements must",
+          "trigger term",
+          "trigger terms",
+          "triggering term",
+          "apy in advertising",
+          "apy must be stated in the advertisement",
+          "advertisement must state the apy",
+          "stated in the advertisement",
+          "misleading advertisement",
+          "misleading or inaccurate",
+          "inaccurate advertisement",
+          "may not be misleading",
+          "shall not be misleading",
+          "additional disclosures in the advertisement",
+          "bonus advertising disclosures"
+        ],
+        "regex_any": [
+          "advertis\\w+[^.]{0,40}(apy|annual percentage yield)",
+          "(apy|annual percentage yield)[^.]{0,40}advertis",
+          "trigger\\w*\\s+term",
+          "advertis\\w+[^.]{0,30}(misleading|inaccurate)"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add advertising controls requiring that any rate stated in an advertisement use the term Annual Percentage Yield (or APY), prohibiting misleading/inaccurate ads, and specifying the additional disclosures triggered by 'trigger terms' (minimum balance, minimum time to obtain the APY, fees that could reduce yield, effect of early withdrawal, bonus details), per 12 CFR 707.8."
+    },
+    {
+      "id": "overdraft_disclosures",
+      "label": "Overdraft service disclosures (aggregate fees and balance disclosure)",
+      "description": "For credit unions that promote the payment of overdrafts, requires disclosure on periodic statements of total fees imposed for paying overdrafts and total fees for returned items, for the statement period and year-to-date, and requires that any balance disclosed (e.g., by phone, ATM, or online) not include funds available only through overdraft services.",
+      "regulatory_cite": "12 CFR 707.11",
+      "weight": 2,
+      "detect": {
+        "keywords_any": [
+          "overdraft service",
+          "overdraft services",
+          "payment of overdrafts",
+          "promotes the payment of overdrafts",
+          "courtesy pay",
+          "courtesy pay program",
+          "overdraft protection program",
+          "total fees for paying overdrafts",
+          "total amount of fees imposed for paying overdrafts",
+          "aggregate overdraft fees",
+          "fees for returned items",
+          "total fees for returned items",
+          "year-to-date overdraft",
+          "year-to-date total of fees",
+          "balance disclosed must not include overdraft",
+          "balance does not include funds available through an overdraft",
+          "advertising of overdraft services",
+          "707.11"
+        ],
+        "regex_any": [
+          "707\\.11\\b",
+          "(payment|paying)\\s+of\\s+overdrafts?",
+          "overdraft[^.]{0,40}(year-to-date|total fees|aggregate|periodic statement)",
+          "courtesy\\s+pay"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "If the credit union promotes the payment of overdrafts, add 12 CFR 707.11 disclosures: on each periodic statement disclose the total dollar amount of fees imposed for paying overdrafts and the total for returned items, both for the statement period and year-to-date, and ensure any balance disclosed to members excludes funds available only through an overdraft service."
+    },
+    {
+      "id": "bonus_disclosures",
+      "label": "Bonus and premium disclosures",
+      "description": "Requires disclosure of any bonus offered (a premium/gift worth more than $10 in a year) on a share account, including the amount/type of bonus, when it will be provided, and any minimum balance and time requirements to obtain it, as distinct from dividends.",
+      "regulatory_cite": "12 CFR 707.2(f); 707.4(b)(7); 707.8(d)",
+      "weight": 1,
+      "detect": {
+        "keywords_any": [
+          "bonus disclosure",
+          "bonus disclosures",
+          "bonus or premium offered",
+          "bonus or premium",
+          "any bonus offered",
+          "minimum balance required to obtain the bonus",
+          "minimum balance to obtain the bonus",
+          "to obtain the bonus",
+          "when the bonus will be provided",
+          "time requirement to obtain the bonus",
+          "premium worth more than $10",
+          "premium worth more than ten dollars",
+          "amount or type of any bonus",
+          "amount or type of the bonus"
+        ],
+        "regex_any": [
+          "bonus[^.]{0,40}(obtain|minimum balance|provided|premium)",
+          "premium[^.]{0,30}(\\$10|ten dollars|more than)",
+          "(obtain|minimum balance)[^.]{0,30}bonus"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add bonus/premium disclosure requirements: when a bonus (a premium worth more than $10 in a year, per 12 CFR 707.2(f)) is offered on a share account, disclose the amount or type of bonus, the minimum balance and time required to obtain it, and when it will be provided, per 12 CFR 707.4(b)(7) and 707.8(d)."
+    },
+    {
+      "id": "accrual_payment_of_dividends",
+      "label": "Accrual of dividends and nonpayment / forfeiture conditions",
+      "description": "States when dividends begin to accrue on noncash deposits to share accounts, the compounding and crediting frequency, and the effect of closing an account before dividends are credited.",
+      "regulatory_cite": "12 CFR 707.4(b)(1)(ii); 707.7(b)-(c)",
+      "weight": 1,
+      "detect": {
+        "keywords_any": [
+          "accrual of dividends",
+          "dividends begin to accrue",
+          "dividends will begin to accrue",
+          "begin to accrue on noncash",
+          "begin to accrue on the business day",
+          "noncash deposits",
+          "non-cash deposits",
+          "noncash items",
+          "crediting frequency",
+          "compounding frequency",
+          "compounded and credited",
+          "close the account before dividends are credited",
+          "if you close your account before dividends are credited",
+          "forfeit accrued dividends",
+          "forfeit the accrued dividends",
+          "before dividends are credited",
+          "before accrued dividends are credited",
+          "accrue not later than the business day"
+        ],
+        "regex_any": [
+          "dividends?[^.]{0,30}(begin to )?accru",
+          "accru\\w*[^.]{0,30}(noncash|non-cash|business day)",
+          "forfeit\\w*[^.]{0,30}dividend",
+          "close[^.]{0,40}(before|prior to)[^.]{0,40}dividend"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Disclose when dividends begin to accrue on noncash (check) deposits to share accounts, the compounding and crediting frequency, and whether dividends are forfeited if the account is closed before accrued dividends are credited, per 12 CFR 707.4(b)(1)(ii) and 707.7."
+    },
+    {
+      "id": "electronic_disclosures_esign",
+      "label": "Electronic disclosure delivery (E-SIGN compliance)",
+      "description": "Addresses electronic delivery of TIS disclosures to members consistent with the E-SIGN Act and the Part 707 official staff interpretations, including member consent and equivalent content/timing.",
+      "regulatory_cite": "12 CFR 707.4; E-SIGN Act (15 U.S.C. 7001); Part 707 Appendix C (Official Staff Interpretations)",
+      "weight": 1,
+      "detect": {
+        "keywords_any": [
+          "electronic disclosure",
+          "electronic disclosures",
+          "e-sign act",
+          "esign act",
+          "e-sign consent",
+          "esign consent",
+          "deliver disclosures electronically",
+          "provide disclosures electronically",
+          "electronic delivery of disclosures",
+          "consent to receive disclosures electronically",
+          "member consent to electronic disclosures",
+          "disclosures in electronic form",
+          "disclosures provided in electronic form",
+          "15 u.s.c. 7001"
+        ],
+        "regex_any": [
+          "e[- ]?sign",
+          "electronic\\w*[^.]{0,30}disclosur",
+          "disclosur\\w*[^.]{0,30}electronic",
+          "15\\s*u\\.?s\\.?c\\.?\\s*7001"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add a provision permitting electronic delivery of Truth in Savings disclosures to members in compliance with the E-SIGN Act (15 U.S.C. 7001) and the Part 707 official staff interpretations, requiring affirmative member consent and ensuring electronic disclosures meet the same content and timing requirements as paper."
+    },
+    {
+      "id": "responsibility_recordkeeping_training",
+      "label": "Assigned responsibility, record retention (2 years), and training",
+      "description": "Assigns responsibility for TIS compliance to a specific role, requires retention of evidence of compliance for at least two years (the Part 707.9 minimum), and requires periodic staff training and policy review by the board of directors or supervisory committee.",
+      "regulatory_cite": "12 CFR 707.9 (Enforcement and record retention)",
+      "weight": 1,
+      "detect": {
+        "keywords_any": [
+          "compliance officer responsible for truth in savings",
+          "responsible for truth in savings compliance",
+          "responsible for part 707 compliance",
+          "responsible for tis compliance",
+          "designated compliance officer for truth in savings",
+          "retain evidence of compliance",
+          "retain evidence of compliance for at least two years",
+          "retain truth in savings disclosures for two years",
+          "retained for at least two years",
+          "retained for a minimum of two years",
+          "two-year retention of disclosures",
+          "two-year retention period",
+          "staff training on truth in savings disclosures",
+          "training on truth in savings",
+          "annual review of this truth in savings policy",
+          "this policy is reviewed annually by the board",
+          "board review of the truth in savings policy",
+          "reviewed by the supervisory committee",
+          "approved by the board of directors"
+        ],
+        "regex_any": [
+          "(retain|retention|retained)[^.]{0,40}(two|2)\\s*years?[^.]{0,60}(disclosur|compliance|truth in savings|part 707|rate)",
+          "(two|2)\\s*years?[^.]{0,40}(retain|retention)[^.]{0,40}(disclosur|compliance|truth in savings|part 707)",
+          "responsib\\w*[^.]{0,40}(truth in savings|part 707|tis)",
+          "(this policy|truth in savings|part 707)[^.]{0,50}review\\w*[^.]{0,40}(annual|board of directors|supervisory committee)"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Assign Truth in Savings compliance to a named role (e.g., Compliance Officer), require retention of evidence of compliance (disclosures and historical rate sheets) for at least two years as required by 12 CFR 707.9, and mandate periodic staff training and at least annual review of the policy by the board of directors or supervisory committee."
+    }
+  ],
+  "red_flags": [
+    {
+      "id": "wrong_change_in_terms_period",
+      "label": "Change-in-terms notice period shorter than 30 days",
+      "suggestion": "12 CFR 707.5(a) requires at least 30 calendar days' advance notice before a change that may reduce the APY or adversely affect the member; revise any shorter notice period (e.g., 7, 10, 14, 15, or 21 days) to 30 calendar days.",
+      "weight": 3,
+      "keywords_any": [
+        "10 days advance notice",
+        "14 days advance notice",
+        "15 days advance notice",
+        "21 days advance notice",
+        "7 days advance notice",
+        "10-day notice of change",
+        "two weeks notice before changing",
+        "15 days before changing a term"
+      ],
+      "regex_any": [
+        "(7|10|14|15|21)\\s*(calendar\\s*)?days?[^.]{0,40}(advance|prior|before|notice)[^.]{0,40}(change|term)",
+        "(change|term)[^.]{0,40}(7|10|14|15|21)\\s*(calendar\\s*)?days?[^.]{0,20}(advance|prior|notice)"
+      ]
+    },
+    {
+      "id": "wrong_record_retention_period",
+      "label": "Record retention period shorter than the Part 707 two-year minimum",
+      "suggestion": "12 CFR 707.9 requires retaining evidence of compliance for a minimum of two years after disclosures are required to be made; correct any policy stating a shorter Truth in Savings retention period (e.g., one year, six months). Do not confuse this with the BSA five-year retention rule, which is a separate regime.",
+      "weight": 2,
+      "keywords_any": [
+        "retain truth in savings records for one year",
+        "tis records retained for 1 year",
+        "truth in savings retention period of one year",
+        "tis disclosures kept for six months",
+        "truth in savings records kept for one year",
+        "retain disclosures for one year"
+      ],
+      "regex_any": [
+        "retain[^.]{0,40}(1\\s*year|one\\s*year|6\\s*months|six\\s*months|180\\s*days)[^.]{0,40}(disclosur|compliance|truth in savings|tis|rate)",
+        "(truth in savings|tis|disclosur)[^.]{0,40}(retain|retention|kept)[^.]{0,40}(1\\s*year|one\\s*year|6\\s*months|six\\s*months)"
+      ]
+    },
+    {
+      "id": "apy_tolerance_wrong",
+      "label": "Incorrect APY rounding/tolerance stated",
+      "suggestion": "Part 707 Appendix A sets the APY/APYE accuracy tolerance at one-twentieth of one percentage point (0.05%) above or below; correct any other stated tolerance.",
+      "weight": 1,
+      "keywords_any": [
+        "tolerance of 0.1",
+        "tolerance of one-tenth",
+        "1/10 of one percent tolerance",
+        "0.10% tolerance",
+        "tolerance of one quarter percent",
+        "tolerance of one-half percent"
+      ],
+      "regex_any": [
+        "tolerance[^.]{0,30}0\\.(1|10|25|5)\\s*%",
+        "0\\.(1|10|25|5)\\s*%[^.]{0,20}tolerance"
+      ]
+    },
+    {
+      "id": "uses_bank_deposit_customer_terminology",
+      "label": "Uses bank 'customer'/'depositor'/'interest' terminology instead of CU member/share/dividend framing",
+      "suggestion": "For credit unions under Part 707, share accounts pay 'dividends' to 'members'; replace bank-style 'customer'/'depositor'/'interest on your deposit'/'checking account' framing with credit-union terminology (member, share account, share draft, dividend, APY). While 'interest' may apply to certain non-share deposits, confirm dividend/member/share wording is used throughout.",
+      "weight": 1,
+      "keywords_any": [
+        "interest-bearing checking",
+        "we pay interest on your deposit account",
+        "interest on your deposit",
+        "bank deposit account",
+        "the depositor agrees",
+        "valued customer",
+        "our customers",
+        "the customer agrees",
+        "your checking account"
+      ],
+      "regex_any": [
+        "interest[- ]bearing\\s+checking",
+        "\\bdepositor[s]?\\b",
+        "(?:valued|dear)\\s+customer[s]?\\b|\\bour\\s+customers\\b|\\bthe\\s+customer\\s+(?:agrees|may|shall|must|is|will|hereby)",
+        "interest\\s+on\\s+your\\s+(deposit|checking)"
+      ]
+    },
+    {
+      "id": "missing_apy_in_ads_uses_rate_only",
+      "label": "Advertising allows stating a rate without APY",
+      "suggestion": "12 CFR 707.8 requires that any rate stated in an advertisement be expressed as an Annual Percentage Yield (APY); remove language permitting a bare 'dividend rate' or 'interest rate' in ads without the accompanying APY.",
+      "weight": 2,
+      "keywords_any": [
+        "advertise the rate without apy",
+        "rate may be stated without apy",
+        "no apy required in advertisement",
+        "dividend rate alone may be advertised",
+        "may advertise the dividend rate without the apy"
+      ],
+      "regex_any": [
+        "advertis[^.]{0,40}rate[^.]{0,40}(without|no need|not required)[^.]{0,20}apy"
+      ]
+    },
+    {
+      "id": "cites_reg_dd_or_1030_instead_of_707",
+      "label": "Cites the bank version (Reg DD / 12 CFR 1030 / 12 CFR 230) instead of NCUA Part 707",
+      "suggestion": "Credit unions follow NCUA's Truth in Savings rule at 12 CFR Part 707, not the CFPB's Regulation DD (12 CFR 1030) or the Federal Reserve's former 12 CFR 230, which apply to banks. Replace any Reg DD / 12 CFR 1030 / 12 CFR 230 citation with 12 CFR Part 707.",
+      "weight": 2,
+      "keywords_any": [
+        "regulation dd",
+        "reg dd",
+        "12 cfr 1030",
+        "12 cfr part 1030",
+        "12 cfr 230",
+        "12 cfr part 230",
+        "regulation dd, 12 cfr 230",
+        "regulation dd, 12 cfr 1030"
+      ],
+      "regex_any": [
+        "12\\s*cfr\\s*(part\\s*)?(1030|230)\\b",
+        "regulation\\s+dd",
+        "\\breg\\.?\\s*dd\\b"
+      ]
+    },
+    {
+      "id": "cites_bank_regulator_occ_fdic_ots",
+      "label": "References a bank regulator (OCC/FDIC/OTS/CFPB/Federal Reserve) instead of the NCUA",
+      "suggestion": "Credit unions are regulated by the National Credit Union Administration (NCUA) and examined for Part 707 compliance; remove references to the OCC, FDIC, OTS, Federal Reserve, or CFPB as the supervising authority for this share-account disclosure policy and cite the NCUA instead.",
+      "weight": 1,
+      "keywords_any": [
+        "office of the comptroller of the currency",
+        "occ examination",
+        "fdic insured",
+        "fdic regulated",
+        "office of thrift supervision",
+        "federal reserve board regulation",
+        "cfpb examination",
+        "regulated by the cfpb"
+      ],
+      "regex_any": [
+        "\\b(occ|ots)\\b",
+        "office of the comptroller of the currency",
+        "office of thrift supervision",
+        "(regulated|examined|supervised)\\s+by\\s+the\\s+(occ|fdic|ots|cfpb|federal reserve)"
+      ]
+    },
+    {
+      "id": "fabricated_707_42_citation",
+      "label": "Cites a non-existent 12 CFR 707.42 for electronic disclosures",
+      "suggestion": "There is no 12 CFR 707.42; NCUA removed the dedicated electronic-disclosure section. Cite the E-SIGN Act (15 U.S.C. 7001) and the Part 707 official staff interpretations (Appendix C) for electronic delivery instead.",
+      "weight": 1,
+      "keywords_any": [
+        "12 cfr 707.42",
+        "707.42 electronic",
+        "section 707.42"
+      ],
+      "regex_any": [
+        "707\\.42\\b"
+      ]
+    }
+  ],
+  "scoring_notes": "Score = sum of weights of detected required_elements divided by total possible weight, expressed as a percent. Weight-3 elements (account-opening disclosures, APY/APYE, calculation method, balance method, periodic statements, change-in-terms, advertising) are core NCUA Part 707 mandates and their absence should heavily depress the score. Any matched red_flag should subtract from the score and be surfaced as a remediation item even when the related required element is otherwise present. This ruleset is CREDIT-UNION-ONLY and anchored to NCUA 12 CFR Part 707 (Truth in Savings) -- NOT the bank Regulation DD / 12 CFR 1030 / 12 CFR 230. Citations, keywords and suggestions use member / share account / share draft / dividend / APY / board of directors / supervisory committee terminology. All section citations verified against eCFR/Cornell LII: 707.4 'Account disclosures', 707.5 'Subsequent disclosures' (30 calendar days advance notice with exceptions for variable-rate changes, check-printing fees, and term accounts with maturities of one month or less), 707.6 'Periodic statement disclosures', 707.7 'Payment of dividends', 707.8 'Advertising', 707.9 'Enforcement and record retention' (two-year minimum, 707.9(c)), 707.11 'Additional disclosure requirements for overdraft services', 707.2(f) bonus defined as a premium worth more than $10; there is no 707.42. ADVERSARIAL-AUDIT CORRECTIONS this revision: (1) change_in_terms_notice (weight 3) -- removed the over-broad bare regex \\\\b30\\\\s*(calendar\\\\s*)?days?\\\\b that fired on any '30 days' mention (error-dispute windows, funds holds) and would falsely mark this legally-required element present on unrelated content; replaced with proximity-anchored regex tying '30 days' to change/term/effective-date plus a change-in-terms phrase pattern, preserving the rich keyword list so genuinely compliant policies still match. (2) responsibility_recordkeeping_training (weight 1) -- tied the retain/review regex to disclosure/compliance/truth-in-savings/Part-707 context so they no longer fire on any governance or infosec policy that merely says 'retained for two years' or 'reviewed annually by the board'; narrowed the broadest bare keywords for the same reason. (3) wrong_record_retention_period red flag -- anchored both regex to a TIS/disclosure context so a generic '1 year' retention elsewhere in a document does not produce a false WRONG-value flag; narrowed keywords to TIS-specific phrasings. (4) uses_bank_deposit_customer_terminology red flag -- removed the over-broad bare \\\\bcustomer[s]?\\\\b regex (false-fired on benign 'customer service'/'customer support' and on the AML term 'customer due diligence'); replaced with a constrained alternation matching only genuine bank framing ('valued/dear customer', 'our customers', 'the customer agrees/shall/must/...'). (5) Renamed the bank-regulator red flag id from the typo cites_bank_regulator_occ_fdic_otc to cites_bank_regulator_occ_fdic_ots. All other citations, thresholds (30-day notice, 2-year retention, $10 bonus, 0.05% APY tolerance), the mandatory 707.11 overdraft element, and the Reg DD/1030/230 and 707.42 red flags were verified correct and left intact. Every regex_any across all 16 required_elements and 8 red_flags compiles under Python's re module (72 patterns, 0 errors), and all red flags fire on wrong values without firing on the correct 30-day / two-year / 0.05% values."
+}

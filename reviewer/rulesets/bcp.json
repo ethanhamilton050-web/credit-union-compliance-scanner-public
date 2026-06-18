@@ -1,0 +1,783 @@
+{
+  "area_id": "bcp",
+  "area_name": "Business Continuity & Disaster Recovery",
+  "abbrev": "BCP",
+  "applicability": "core",
+  "regulatory_basis": [
+    "NCUA 12 CFR Part 749 Appendix B - Catastrophic Act Preparedness Guidelines (recommended program developed with oversight and approval of the board of directors; five elements: business impact analysis, risk assessment, written plan, internal controls/annual review, annual testing)",
+    "NCUA 12 CFR Part 749 Appendix B(3) - Written plan elements (persons with authority to enact the plan, preservation/ability to restore vital records, restoring vital member services via alternate operating locations or other means, communication methods for employees and members, notification of regulators, training and documentation, and testing procedures with documented results)",
+    "NCUA 12 CFR 749.0-749.4 - Records Preservation Program (written vital records preservation program; duplicate vital records maintained at an off-site vital records center far enough from the credit union's offices to avoid simultaneous loss; acceptable formats)",
+    "NCUA 12 CFR Part 749 Appendix A - Record Retention Guidelines (categories of vital records the credit union should preserve)",
+    "NCUA 12 CFR 748.1(b) - Catastrophic act reporting (notify the NCUA regional director within 5 business days of any catastrophic act, i.e., a disaster causing destruction/damage or interruption of vital member services projected to last more than two consecutive business days)",
+    "NCUA 12 CFR Part 748 Appendix A, III.C.1.g-h - Information security program: protect against environmental hazards and ensure availability/recovery of member information (intersection with continuity)",
+    "FFIEC IT Examination Handbook - Business Continuity Management (BCM) booklet - supervisory guidance on business impact analysis, RTO/RPO, recovery strategies, resilience, third-party management, and testing (interagency guidance applied to credit unions, not a standalone NCUA rule)"
+  ],
+  "doc_match": {
+    "filename_keywords": [
+      "business continuity",
+      "continuity plan",
+      "disaster recovery",
+      "bcp",
+      "bcm",
+      "drp",
+      "dr plan",
+      "continuity of operations",
+      "coop",
+      "catastrophic act",
+      "catastrophic act preparedness",
+      "contingency plan",
+      "incident response plan",
+      "pandemic plan",
+      "resilience"
+    ],
+    "content_keywords": [
+      "business continuity",
+      "disaster recovery",
+      "catastrophic act",
+      "business impact analysis",
+      "recovery time objective",
+      "recovery point objective",
+      "recovery strategy",
+      "alternate site",
+      "alternate operating location",
+      "data backup",
+      "vital records",
+      "vital records center",
+      "continuity of operations",
+      "plan testing",
+      "tabletop exercise",
+      "off-site",
+      "failover",
+      "incident management team",
+      "critical business functions",
+      "restore vital member services"
+    ],
+    "min_content_hits": 3
+  },
+  "required_elements": [
+    {
+      "id": "bcp_board_approval",
+      "label": "Board-approved business continuity / catastrophic act preparedness program",
+      "description": "Document establishes a written business continuity and disaster recovery plan (catastrophic act preparedness program) that is developed with the oversight of, and approved/adopted by, the credit union's board of directors, evidencing board-level ownership rather than staff-only sign-off.",
+      "regulatory_cite": "12 CFR Part 749 Appendix B (program developed with oversight and approval of the board of directors)",
+      "weight": 3,
+      "detect": {
+        "keywords_any": [
+          "board of directors",
+          "board-approved",
+          "board approved",
+          "approved by the board",
+          "adopted by the board",
+          "ratified by the board",
+          "approved by the board of directors",
+          "board adoption",
+          "board oversight and approval",
+          "board resolution",
+          "reviewed and approved by the board",
+          "approved by the supervisory committee",
+          "this plan was approved",
+          "board reviewed and approved",
+          "developed with oversight and approval of the board"
+        ],
+        "regex_any": [
+          "board[\\s-]?approv",
+          "(adopt|ratif|approv)\\w*\\s+by\\s+the\\s+board",
+          "approved\\s+by\\s+the\\s+board\\s+of\\s+directors",
+          "oversight\\s+and\\s+approval\\s+of\\s+the\\s+board"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add an explicit board-approval statement (e.g., 'This Business Continuity & Disaster Recovery Plan was developed with the oversight of and approved by the Board of Directors on [date]'). 12 CFR Part 749 Appendix B recommends the catastrophic act preparedness program be developed with oversight and approval of the board of directors."
+    },
+    {
+      "id": "bcp_business_impact_analysis",
+      "label": "Business impact analysis (BIA)",
+      "description": "Requires a business impact analysis that identifies the credit union's critical business functions, member-facing services, supporting systems and dependencies, and quantifies the operational and financial impact of disruption over time to prioritize recovery.",
+      "regulatory_cite": "12 CFR Part 749 Appendix B (business impact analysis to evaluate potential threats / identify critical functions); FFIEC BCM (Business Impact Analysis)",
+      "weight": 3,
+      "detect": {
+        "keywords_any": [
+          "business impact analysis",
+          "impact analysis",
+          "bia",
+          "critical business functions",
+          "critical functions",
+          "essential functions",
+          "mission-critical functions",
+          "mission critical functions",
+          "critical operations",
+          "criticality assessment",
+          "prioritize recovery",
+          "recovery priorities",
+          "business functions and dependencies",
+          "interdependencies",
+          "impact of disruption",
+          "maximum tolerable downtime",
+          "maximum allowable downtime"
+        ],
+        "regex_any": [
+          "business\\s+impact\\s+analys\\w+",
+          "\\bbia\\b",
+          "critical\\s+(business\\s+)?(function|operation|process|service)s",
+          "maximum\\s+(tolerable|allowable)\\s+downtime"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add a Business Impact Analysis (BIA) section that identifies critical business functions and member-facing services, maps their supporting systems/vendors and interdependencies, and quantifies the impact of disruption over time to drive recovery priorities, per 12 CFR Part 749 Appendix B and FFIEC BCM guidance."
+    },
+    {
+      "id": "bcp_risk_assessment",
+      "label": "Risk assessment / threat identification",
+      "description": "Requires a risk assessment that identifies the threats and hazards (natural, technological, human-caused) that could trigger a catastrophic act, evaluates their likelihood and impact, and determines the critical systems and resources needed for recovery, feeding the business impact analysis and recovery strategies.",
+      "regulatory_cite": "12 CFR Part 749 Appendix B (risk assessment to determine critical systems and necessary resources)",
+      "weight": 2,
+      "detect": {
+        "keywords_any": [
+          "risk assessment",
+          "threat assessment",
+          "threat analysis",
+          "threat identification",
+          "hazard assessment",
+          "hazard identification",
+          "threats and hazards",
+          "natural and man-made threats",
+          "likelihood and impact",
+          "probability and impact",
+          "critical systems and resources",
+          "threat scenarios",
+          "risk analysis",
+          "all-hazards"
+        ],
+        "regex_any": [
+          "risk\\s+assess\\w+",
+          "threat\\s+(assessment|analys\\w+|identification)",
+          "hazard\\s+(assessment|identification)",
+          "threats?\\s+and\\s+hazards?",
+          "all[\\s-]?hazards?"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add a Risk Assessment section identifying the threats and hazards (natural, technological, and human-caused) that could cause a catastrophic act, evaluating their likelihood and impact, and determining the critical systems and resources needed for recovery, per 12 CFR Part 749 Appendix B."
+    },
+    {
+      "id": "bcp_rto_rpo",
+      "label": "Recovery time and recovery point objectives (RTO / RPO)",
+      "description": "Defines recovery objectives - the targeted recovery time objective (RTO) for restoring critical functions and the recovery point objective (RPO) for acceptable data loss - so recovery strategies can be measured against documented targets.",
+      "regulatory_cite": "12 CFR Part 749 Appendix B (restoring vital member services in a timely manner); FFIEC BCM (RTO/RPO)",
+      "weight": 3,
+      "detect": {
+        "keywords_any": [
+          "recovery time objective",
+          "recovery point objective",
+          "recovery time objectives",
+          "recovery point objectives",
+          "rto",
+          "rpo",
+          "recovery objective",
+          "recovery objectives",
+          "maximum tolerable downtime",
+          "recovery time frame",
+          "recovery timeframe",
+          "target recovery time",
+          "acceptable data loss",
+          "restored within",
+          "restore critical systems within"
+        ],
+        "regex_any": [
+          "recovery\\s+(time|point)\\s+objective",
+          "\\brto\\b",
+          "\\brpo\\b",
+          "(restore|recover|recovery)\\w*\\s+within\\s+\\d+\\s*(hour|day|minute)",
+          "rto\\s*/?\\s*rpo"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Define recovery objectives for each critical function: a Recovery Time Objective (RTO) for how quickly operations must be restored and a Recovery Point Objective (RPO) for the maximum acceptable data loss (backup currency). Documented RTO/RPO targets support the timely restoration of vital member services expected under 12 CFR Part 749 Appendix B and FFIEC BCM guidance."
+    },
+    {
+      "id": "bcp_recovery_strategies",
+      "label": "Recovery strategies for critical functions",
+      "description": "Documents the recovery strategies and procedures used to restore critical business functions and supporting technology after a disruption (manual workarounds, system restoration sequence, recovery teams, and resource requirements).",
+      "regulatory_cite": "12 CFR Part 749 Appendix B (method for restoring vital member services / procedures to resume operations); FFIEC BCM (Recovery Strategies)",
+      "weight": 2,
+      "detect": {
+        "keywords_any": [
+          "recovery strategy",
+          "recovery strategies",
+          "recovery procedures",
+          "recovery plan",
+          "restoration procedures",
+          "resumption of operations",
+          "resume operations",
+          "resume critical operations",
+          "system restoration",
+          "restore operations",
+          "restore vital member services",
+          "recovery teams",
+          "recovery sequence",
+          "manual workaround",
+          "manual procedures",
+          "contingency procedures",
+          "recovery steps"
+        ],
+        "regex_any": [
+          "recovery\\s+(strateg|procedure|plan|team|step)\\w*",
+          "(resum|restor)\\w*\\s+(of\\s+)?(critical\\s+)?(operation|function|service|system)s?",
+          "manual\\s+(workaround|procedure|process)\\w*"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add a Recovery Strategies section describing how each critical function and supporting system is restored after a disruption (recovery sequence, recovery teams and responsibilities, manual workarounds, and required resources), consistent with 12 CFR Part 749 Appendix B and FFIEC BCM guidance."
+    },
+    {
+      "id": "bcp_data_backup",
+      "label": "Data backup & restoration",
+      "description": "Requires regular backup of critical data and systems, including backup frequency/scheduling, secure storage of backups, and periodic testing of restoration to ensure backups are usable and aligned to the RPO.",
+      "regulatory_cite": "12 CFR Part 749 Appendix B (preservation/ability to restore vital records and data) and 12 CFR 748 Appendix A, III.C.1.g-h (availability/recovery of member information)",
+      "weight": 3,
+      "detect": {
+        "keywords_any": [
+          "data backup",
+          "data backups",
+          "system backup",
+          "backup and restoration",
+          "backup and recovery",
+          "backup procedures",
+          "backup schedule",
+          "backup frequency",
+          "daily backup",
+          "incremental backup",
+          "full backup",
+          "backup retention",
+          "restore from backup",
+          "restoration testing",
+          "backup testing",
+          "test restores",
+          "encrypted backups",
+          "immutable backups",
+          "backup integrity"
+        ],
+        "regex_any": [
+          "data\\s+back[\\s-]?up",
+          "back[\\s-]?up\\w*\\s+(schedule|frequency|procedure|retention|restor|recover|test)",
+          "(restore|restoration)\\w*\\s+(from\\s+)?back[\\s-]?up",
+          "(daily|nightly|incremental|full|differential)\\s+back[\\s-]?up"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add a Data Backup & Restoration section specifying backup frequency/scheduling, secure (ideally encrypted, off-site/immutable) storage, retention, and periodic restoration testing to confirm backups are usable and meet the RPO, per 12 CFR Part 749 Appendix B and 12 CFR 748 Appendix A, III.C.1.g-h."
+    },
+    {
+      "id": "bcp_vital_records",
+      "label": "Vital records preservation & off-site / duplicate records",
+      "description": "Identifies the credit union's vital records and requires a written records preservation program with duplicate vital records maintained at an off-site vital records center far enough away to avoid simultaneous loss, so essential member and operational records survive a catastrophic act.",
+      "regulatory_cite": "12 CFR 749.1-749.4 (written records preservation program; vital records center off-site to avoid simultaneous loss) and 12 CFR Part 749 Appendix A (record retention guidelines)",
+      "weight": 3,
+      "detect": {
+        "keywords_any": [
+          "vital records",
+          "vital record",
+          "vital records center",
+          "records preservation program",
+          "records preservation",
+          "preservation of records",
+          "duplicate records",
+          "duplicate vital records",
+          "off-site records",
+          "offsite records",
+          "off-site storage",
+          "offsite storage",
+          "off-site backup",
+          "reasonable distance",
+          "far enough",
+          "avoid simultaneous loss",
+          "essential records",
+          "critical records",
+          "preserve vital records",
+          "store duplicate"
+        ],
+        "regex_any": [
+          "vital\\s+records?",
+          "(duplicate|essential|critical)\\s+records?",
+          "off[\\s-]?site\\s+(storage|backup|records|location|copy|vital)",
+          "records\\s+preservation",
+          "(reasonable\\s+distance|far\\s+enough|avoid\\s+(the\\s+)?simultaneous\\s+loss)"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add a Vital Records section establishing a written records preservation program that identifies the credit union's vital records and requires duplicate copies maintained at an off-site vital records center far enough from the credit union's offices to avoid simultaneous loss, consistent with 12 CFR 749.1-749.4 and the Part 749 Appendix A record-retention guidelines."
+    },
+    {
+      "id": "bcp_alternate_site",
+      "label": "Alternate operating location / alternate processing facility",
+      "description": "Designates an alternate operating location and/or alternate data-processing facility (hot/warm/cold site, cloud failover, or shared/recovery service) where critical functions and vital member services can be performed if the primary site or core processing is unavailable.",
+      "regulatory_cite": "12 CFR Part 749 Appendix B (restoring vital member services through alternate operating location(s) or other means); FFIEC BCM (Resilience and Recovery - alternate sites)",
+      "weight": 2,
+      "detect": {
+        "keywords_any": [
+          "alternate site",
+          "alternate location",
+          "alternate operating location",
+          "alternate facility",
+          "alternate processing",
+          "alternate processing facility",
+          "alternate data center",
+          "backup site",
+          "backup location",
+          "recovery site",
+          "hot site",
+          "warm site",
+          "cold site",
+          "failover site",
+          "secondary site",
+          "secondary data center",
+          "alternate work site",
+          "alternate work location",
+          "cloud failover",
+          "disaster recovery site",
+          "shared recovery facility",
+          "branch relocation"
+        ],
+        "regex_any": [
+          "alternate\\s+(site|location|facility|processing|operating\\s+location|data\\s+center|work\\s+(site|location))",
+          "(hot|warm|cold|backup|recovery|secondary|failover)\\s+site",
+          "disaster\\s+recovery\\s+site"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add an Alternate Operating Location / Alternate Processing section designating where critical functions and core processing will be performed if the primary location is unavailable (e.g., hot/warm/cold site, cloud failover, or shared recovery facility), and how staff relocate, per 12 CFR Part 749 Appendix B and FFIEC BCM resilience guidance."
+    },
+    {
+      "id": "bcp_plan_testing",
+      "label": "Periodic plan testing / exercises",
+      "description": "Requires the continuity / disaster recovery plan to be tested or exercised on a recurring basis (at least annually), with documented results, identified gaps, and remediation, so the plan is proven to work rather than merely written.",
+      "regulatory_cite": "12 CFR Part 749 Appendix B (testing procedures including a means for documenting the testing results; annual testing); FFIEC BCM (Exercises and Tests)",
+      "weight": 3,
+      "detect": {
+        "keywords_any": [
+          "plan testing",
+          "test the plan",
+          "tested annually",
+          "tested at least annually",
+          "annual test",
+          "annual testing",
+          "tabletop exercise",
+          "tabletop test",
+          "disaster recovery test",
+          "dr test",
+          "bcp test",
+          "continuity test",
+          "recovery testing",
+          "failover test",
+          "tested periodically",
+          "periodic testing",
+          "exercise the plan",
+          "test results",
+          "documented test results",
+          "test scenarios",
+          "walkthrough exercise",
+          "simulation exercise"
+        ],
+        "regex_any": [
+          "test\\w*\\s+(the\\s+)?(plan|continuity|recovery|bcp|dr\\b)",
+          "(tabletop|walkthrough|simulation|full[\\s-]?scale)\\s+(exercise|test)",
+          "test\\w*\\s+(at\\s+least\\s+)?(annual|yearly|periodic)",
+          "(annual|periodic)\\w*\\s+(test|exercise)"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add a Testing & Exercises section requiring the plan to be tested at least annually (e.g., tabletop and/or functional/failover tests) with documented results, identified gaps, and tracked remediation; 12 CFR Part 749 Appendix B expects testing procedures with a means for documenting the testing results, and FFIEC BCM expects periodic, documented testing."
+    },
+    {
+      "id": "bcp_plan_review_update",
+      "label": "Periodic plan review & update (at least annual)",
+      "description": "Requires the plan and program to be reviewed and updated on a recurring basis (at least annually and upon material change - mergers, new systems, vendor changes, test findings) through internal controls so it reflects current operations and personnel.",
+      "regulatory_cite": "12 CFR Part 749 Appendix B (internal controls / annual review and revision of the program); FFIEC BCM (Maintenance)",
+      "weight": 2,
+      "detect": {
+        "keywords_any": [
+          "reviewed annually",
+          "reviewed at least annually",
+          "reviewed each year",
+          "annual review",
+          "reviewed no less than annually",
+          "reviewed on a yearly basis",
+          "reviewed every 12 months",
+          "reviewed at least once per year",
+          "reviewed and updated annually",
+          "plan will be updated",
+          "updated as needed",
+          "review and update",
+          "kept current",
+          "updated upon material change",
+          "plan maintenance",
+          "maintain the plan",
+          "reviewed periodically"
+        ],
+        "regex_any": [
+          "review\\w*\\s+(and\\s+updat\\w+\\s+)?(at\\s+least\\s+)?(annual|yearly|each\\s+year|every\\s+(12|twelve)\\s+months)",
+          "(annual|yearly|periodic)\\w*\\s+(review|update)",
+          "review\\w*\\s+(no\\s+less\\s+than\\s+|at\\s+least\\s+)annually",
+          "updat\\w*\\s+(at\\s+least\\s+)?annual"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "State that the plan and program will be reviewed and updated at least annually and upon any material change (mergers, new core/critical systems, vendor changes, or test findings); 12 CFR Part 749 Appendix B expects internal controls that keep the preparedness program current through annual review and revision."
+    },
+    {
+      "id": "bcp_communication_notification",
+      "label": "Communication plan & regulator (NCUA) notification",
+      "description": "Defines how the credit union communicates during a disruption - emergency contacts and call trees/notification lists for staff, the board, members, vendors, and the media, plus out-of-band methods if normal channels fail - and includes notifying the NCUA, specifically reporting a catastrophic act to the NCUA regional director within 5 business days.",
+      "regulatory_cite": "12 CFR Part 749 Appendix B (communication methods for employees and members; notification of regulators) and 12 CFR 748.1(b) (notify the NCUA regional director within 5 business days of a catastrophic act)",
+      "weight": 2,
+      "detect": {
+        "keywords_any": [
+          "communication plan",
+          "communications plan",
+          "notification plan",
+          "notification procedures",
+          "call tree",
+          "call list",
+          "calling tree",
+          "emergency contact",
+          "emergency contacts",
+          "contact list",
+          "emergency notification",
+          "notify members",
+          "member notification",
+          "notify the ncua",
+          "notify ncua",
+          "notify the regional director",
+          "regional director",
+          "notify regulators",
+          "within 5 business days",
+          "within five business days",
+          "crisis communication",
+          "media communication",
+          "employee notification",
+          "staff notification",
+          "mass notification"
+        ],
+        "regex_any": [
+          "communicat\\w+\\s+(plan|procedure|protocol|method)",
+          "call\\s+(tree|list)",
+          "(emergency|crisis|mass)\\s+(contact|notification|communication)",
+          "notif\\w*\\s+(members|staff|the\\s+ncua|ncua|the\\s+regional\\s+director|regulators|employees)",
+          "within\\s+(5|five)\\s+business\\s+days"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add a Communication/Notification section with emergency contacts and call trees for staff, the board, members, key vendors, and media, plus out-of-band methods for when primary channels are down, and require regulator notification - including reporting any catastrophic act to the NCUA regional director within 5 business days, per 12 CFR Part 749 Appendix B and 12 CFR 748.1(b)."
+    },
+    {
+      "id": "bcp_incident_team_roles",
+      "label": "Incident / crisis management team & roles (plan activation authority)",
+      "description": "Establishes an incident, crisis, or business-continuity management team with named roles, responsibilities, the persons with authority to enact/activate the plan, decision/escalation authority, a defined activation/disaster-declaration trigger, and succession/backup personnel.",
+      "regulatory_cite": "12 CFR Part 749 Appendix B (persons with authority to enact the plan; assigned responsibilities for response and recovery); FFIEC BCM (Roles and Responsibilities)",
+      "weight": 2,
+      "detect": {
+        "keywords_any": [
+          "incident management team",
+          "crisis management team",
+          "business continuity team",
+          "continuity team",
+          "recovery team",
+          "emergency response team",
+          "disaster recovery team",
+          "incident commander",
+          "persons with authority to enact",
+          "authority to enact the plan",
+          "plan activation",
+          "activate the plan",
+          "activation criteria",
+          "activation trigger",
+          "declaration of disaster",
+          "disaster declaration",
+          "roles and responsibilities",
+          "escalation procedures",
+          "chain of command",
+          "succession",
+          "backup personnel",
+          "alternate personnel",
+          "team roster"
+        ],
+        "regex_any": [
+          "(incident|crisis|continuity|recovery|emergency\\s+response|disaster\\s+recovery)\\s+(management\\s+)?team",
+          "(activat|declar|enact)\\w*\\s+(the\\s+)?(plan|disaster)",
+          "authority\\s+to\\s+enact",
+          "roles\\s+and\\s+responsibilities",
+          "escalation\\s+(procedure|protocol|path)"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add a Roles & Responsibilities section establishing an incident/crisis management or business-continuity team with named roles, the persons with authority to enact/activate the plan, decision/escalation authority, defined disaster-declaration criteria, and succession/backup personnel, per 12 CFR Part 749 Appendix B and FFIEC BCM guidance."
+    },
+    {
+      "id": "bcp_pandemic_planning",
+      "label": "Pandemic / public-health event planning",
+      "description": "Addresses an extended pandemic or public-health event, including continuity of critical functions with reduced or remote staff, social-distancing/health measures, and remote-work/telework provisions for the credit union's workforce.",
+      "regulatory_cite": "12 CFR Part 749 Appendix B (catastrophic events, including pandemics and other disasters); FFIEC BCM (Pandemic Planning)",
+      "weight": 2,
+      "detect": {
+        "keywords_any": [
+          "pandemic",
+          "pandemic plan",
+          "pandemic planning",
+          "public health emergency",
+          "public health event",
+          "epidemic",
+          "infectious disease",
+          "social distancing",
+          "remote work",
+          "telework",
+          "work from home",
+          "work-from-home",
+          "reduced staffing",
+          "absenteeism",
+          "staff illness",
+          "health crisis",
+          "quarantine",
+          "continuity with reduced staff"
+        ],
+        "regex_any": [
+          "pandemic",
+          "public\\s+health\\s+(emergency|event|crisis)",
+          "(remote\\s+work|telework|work[\\s-]from[\\s-]home)",
+          "social\\s+distanc\\w+",
+          "infectious\\s+disease"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add a Pandemic / Public-Health Event section addressing continuity of critical functions with reduced or remote staff (telework/work-from-home capability), social-distancing and health measures, and elevated absenteeism, consistent with 12 CFR Part 749 Appendix B (which covers pandemics among catastrophic events) and FFIEC BCM pandemic-planning guidance."
+    },
+    {
+      "id": "bcp_vendor_dependency",
+      "label": "Critical vendor / third-party resilience dependency",
+      "description": "Addresses dependence on critical third-party service providers (especially the core processor and other technology vendors) in continuity, including their recovery capabilities, contractual resilience/SLA expectations, and the credit union's contingency if a vendor is unavailable.",
+      "regulatory_cite": "12 CFR Part 749 Appendix B (restoring vital member services dependent on service providers); 12 CFR 748 Appendix A, III.D (oversight of service-provider arrangements); FFIEC BCM (Third-Party Management)",
+      "weight": 2,
+      "detect": {
+        "keywords_any": [
+          "core processor",
+          "core service provider",
+          "critical vendor",
+          "critical vendors",
+          "critical service provider",
+          "third-party service provider",
+          "third party service provider",
+          "vendor continuity",
+          "vendor's business continuity",
+          "vendor recovery",
+          "service provider recovery",
+          "vendor resilience",
+          "vendor contingency",
+          "service level agreement",
+          "vendor sla",
+          "data processing servicer",
+          "core data processor",
+          "subservicer",
+          "vendor disaster recovery",
+          "fourth-party",
+          "concentration risk"
+        ],
+        "regex_any": [
+          "core\\s+(data\\s+)?(processor|processing|service\\s+provider)",
+          "(critical\\s+)?(vendor|third[\\s-]party|service\\s+provider)\\w*\\s+(continuity|recovery|resilien|contingency|disaster)",
+          "service\\s+level\\s+agreement"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add a section addressing reliance on critical third parties (especially the core processor): require review of the vendor's own business-continuity/disaster-recovery capabilities, resilience/SLA expectations in contracts, and the credit union's contingency if a key vendor is unavailable, per 12 CFR Part 749 Appendix B and 12 CFR 748 Appendix A, III.D."
+    },
+    {
+      "id": "bcp_member_access_continuity",
+      "label": "Continuity of member access to funds & vital member services",
+      "description": "Provides for continued member access to share accounts, funds, and essential services (share draft/ATM/online/mobile/shared-branch alternatives) during a disruption, reflecting the credit union's focus on restoring vital member services through a catastrophic act.",
+      "regulatory_cite": "12 CFR Part 749 Appendix B (a method for restoring vital member services through a catastrophic act)",
+      "weight": 2,
+      "detect": {
+        "keywords_any": [
+          "member access to funds",
+          "access to funds",
+          "access to their funds",
+          "continued member service",
+          "continuity of member service",
+          "uninterrupted service to members",
+          "vital member services",
+          "restore vital member services",
+          "member services during",
+          "share accounts",
+          "share draft",
+          "access to share accounts",
+          "atm access",
+          "online banking",
+          "mobile banking",
+          "shared branching",
+          "alternate delivery channels",
+          "serve members during",
+          "members can access",
+          "continued access to accounts",
+          "emergency cash"
+        ],
+        "regex_any": [
+          "(member|account\\s+holder)s?\\s+(continued\\s+)?access\\s+to\\s+(funds|account|share)",
+          "(continu\\w+|uninterrupted|vital)\\s+(member\\s+)?service",
+          "(share\\s+draft|atm|online\\s+banking|mobile\\s+banking|shared\\s+branch)\\w*",
+          "access\\s+to\\s+(their\\s+)?(funds|share\\s+accounts?)"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add a section ensuring continued member access to share accounts, funds, and essential services during a disruption (e.g., ATM/shared-branching/online/mobile alternatives and emergency cash procedures); 12 CFR Part 749 Appendix B focuses on restoring vital member services through a catastrophic act."
+    }
+  ],
+  "red_flags": [
+    {
+      "id": "bcp_rf_test_too_infrequent",
+      "label": "Plan tested/reviewed less frequently than annual",
+      "suggestion": "The plan's testing or review cadence appears longer than annual (e.g., every two/three years, biennial/triennial). 12 CFR Part 749 Appendix B and FFIEC BCM expect the continuity/disaster-recovery plan to be tested and reviewed at least annually; tighten the cadence to no less than annual.",
+      "weight": 2,
+      "keywords_any": [
+        "tested every two years",
+        "tested every three years",
+        "reviewed every two years",
+        "reviewed every three years",
+        "biennial test",
+        "biennial review",
+        "triennial review",
+        "tested every 24 months",
+        "tested every 36 months",
+        "test every other year",
+        "no set testing schedule",
+        "tested as needed only"
+      ],
+      "regex_any": [
+        "(test\\w*|review\\w*|exercis\\w*)\\s+(the\\s+plan\\s+)?every\\s+(two|three|2|3|24|36)\\s*(year|month)",
+        "(biennial|biannual|triennial|every\\s+other\\s+year)\\s+(test|review|exercise)",
+        "test\\w*\\s+as\\s+needed\\s+only"
+      ]
+    },
+    {
+      "id": "bcp_rf_no_offsite_backup",
+      "label": "Backups or vital records stored only on-site / no off-site copy",
+      "suggestion": "Backups and vital records appear to be stored only on-site (same location as the originals), which defeats catastrophic-act recovery. Require off-site duplicate copies at a vital records center far enough away to avoid simultaneous loss, per 12 CFR 749.3-749.4.",
+      "weight": 3,
+      "keywords_any": [
+        "backups stored on-site only",
+        "backups stored onsite only",
+        "backups kept on premises",
+        "no off-site backup",
+        "no offsite backup",
+        "stored on-site only",
+        "kept on-site only",
+        "single location",
+        "no duplicate records",
+        "no off-site copy",
+        "backups remain on-site",
+        "no vital records center"
+      ],
+      "regex_any": [
+        "back[\\s-]?up\\w*\\s+(are\\s+|is\\s+)?(stored|kept|retained|maintained)\\s+(only\\s+)?on[\\s-]?(site|premises|prem)",
+        "no\\s+off[\\s-]?site\\s+(backup|copy|storage|records?)",
+        "(vital\\s+records?|duplicate\\s+records?)\\s+(are\\s+)?(stored|kept)\\s+on[\\s-]?site"
+      ]
+    },
+    {
+      "id": "bcp_rf_no_recovery_objectives",
+      "label": "Recovery objectives undefined / 'best effort' only",
+      "suggestion": "Recovery is described only as 'best effort' or 'as soon as possible' with no measurable RTO/RPO. Define specific recovery time and recovery point objectives for each critical function so recovery can be measured and tested, per 12 CFR Part 749 Appendix B and FFIEC BCM.",
+      "weight": 2,
+      "keywords_any": [
+        "recovered on a best effort basis",
+        "best-effort recovery",
+        "as soon as possible with no specific",
+        "no specific recovery time",
+        "no defined rto",
+        "no defined rpo",
+        "recovery objectives are not defined",
+        "recovery times are not specified",
+        "restored as soon as practical"
+      ],
+      "regex_any": [
+        "best[\\s-]?effort\\s+(basis\\s+)?(recovery|restor)",
+        "no\\s+(specific|defined|established)\\s+(rto|rpo|recovery\\s+(time|point|objective))",
+        "recovery\\s+(time|objective)s?\\s+(are\\s+)?(not\\s+(defined|specified|established))"
+      ]
+    },
+    {
+      "id": "bcp_rf_bank_framing",
+      "label": "Bank / non-credit-union framing or wrong regulator",
+      "suggestion": "The plan uses bank/non-credit-union framing (customers, deposits, checking accounts, FDIC/OCC/OTS) instead of credit-union terms. Reframe for an NCUA-regulated credit union: members, share accounts/share draft, dividends, board of directors/supervisory committee, and the NCUA (and its regional director) as the supervising regulator.",
+      "weight": 1,
+      "keywords_any": [
+        "fdic insured",
+        "fdic-insured",
+        "office of the comptroller",
+        "occ examiners",
+        "office of thrift supervision",
+        "our customers",
+        "customer accounts",
+        "checking accounts",
+        "the bank's",
+        "this bank",
+        "notify the fdic",
+        "deposit accounts",
+        "our depositors"
+      ],
+      "regex_any": [
+        "\\bfdic\\b",
+        "\\boffice\\s+of\\s+the\\s+comptroller\\b",
+        "\\bocc\\b",
+        "office\\s+of\\s+thrift",
+        "notify\\s+the\\s+fdic",
+        "\\bthe\\s+bank'?s?\\b",
+        "\\bchecking\\s+account"
+      ]
+    },
+    {
+      "id": "bcp_rf_wrong_catastrophic_notice",
+      "label": "Wrong NCUA catastrophic-act notification timeframe",
+      "suggestion": "The plan states an incorrect NCUA catastrophic-act notification window. Under 12 CFR 748.1(b), the credit union must notify the NCUA regional director within 5 business days of a catastrophic act. Correct any other figure (e.g., 30/60/90 days, '5 calendar days', '72 hours' - the 72-hour clock is the separate cyber-incident notice). State 5 business days.",
+      "weight": 2,
+      "keywords_any": [
+        "within 30 days of a catastrophic",
+        "within 60 days of a catastrophic",
+        "within 90 days of a catastrophic",
+        "within 10 business days of a catastrophic",
+        "within 5 calendar days of a catastrophic",
+        "notify the regional director within 72 hours",
+        "report the catastrophic act within 30",
+        "within 5 business days for cyber"
+      ],
+      "regex_any": [
+        "notif\\w*[^.]{0,60}catastrophic[^.]{0,40}within\\s+(10|30|60|90)\\s+(business\\s+|calendar\\s+)?days",
+        "catastrophic[^.]{0,60}within\\s+(5|five)\\s+calendar\\s+days",
+        "catastrophic[^.]{0,60}within\\s+72\\s+hours"
+      ]
+    },
+    {
+      "id": "bcp_rf_draft_unapproved",
+      "label": "Plan still marked DRAFT / not board-approved",
+      "suggestion": "The plan appears to be marked DRAFT or pending approval. Finalize it and obtain documented board approval; an unapproved draft does not satisfy the board-oversight-and-approval expectation for the credit union's catastrophic act preparedness program under 12 CFR Part 749 Appendix B.",
+      "weight": 2,
+      "keywords_any": [
+        "draft - not for distribution",
+        "draft version",
+        "working draft",
+        "draft plan",
+        "pending board approval",
+        "not yet approved",
+        "for discussion only",
+        "subject to board approval",
+        "awaiting board approval"
+      ],
+      "regex_any": [
+        "\\bdraft\\b\\s+(version|document|plan|copy)",
+        "draft\\s*[\\-—]\\s*not\\s+for",
+        "pending\\s+(board\\s+)?approval",
+        "not\\s+yet\\s+approved",
+        "for\\s+discussion\\s+only"
+      ]
+    }
+  ],
+  "scoring_notes": "CORRECTED. Major regulatory fix: the draft cited 12 CFR 748.1(b) as the basis for a 'board-approved catastrophic act preparedness program.' That is wrong - 748.1(b) is the catastrophic act REPORTING rule (notify the NCUA regional director within 5 business days of a catastrophic act, defined as destruction/damage or interruption of vital member services projected to last more than two consecutive business days). The recommended board-approved preparedness PROGRAM lives in 12 CFR Part 749 Appendix B (developed 'with oversight and approval of the board of directors'), whose five elements are: (1) business impact analysis, (2) risk assessment, (3) a written plan [persons with authority to enact the plan; preservation/ability to restore vital records; restoring vital member services via alternate operating location(s) or other means; communication methods for employees and members; notification of regulators; training and documentation; testing procedures with documented results], (4) internal controls (annual review/revision), and (5) annual testing. All program/board-approval citations were re-pointed to Part 749 Appendix B; the 748.1(b) cite now appears only where it belongs - regulator notification - alongside Appendix B's 'notification of regulators.' The vital-records element was re-anchored to 12 CFR 749.1-749.4 (written records preservation program; off-site vital records center far enough away to avoid simultaneous loss) with Part 749 Appendix A for record-retention categories; the prior phrasing '749.3 and 749.4 / reasonable distance' is preserved as a detection variant but the rule text actually says 'far enough... to avoid the simultaneous loss,' now reflected in keywords. FFIEC BCM is retained only as supporting interagency guidance, never as a standalone NCUA mandate. Added a distinct Risk Assessment element (bcp_risk_assessment, weight 2) because Appendix B lists it as its own program element separate from the BIA, raising coverage to 15 required_elements. CU-only framing is enforced throughout (member, share account/share draft, dividend, board of directors, supervisory committee, NCUA/regional director); 'account holder' is allowed solely as a detection variant in bcp_member_access_continuity, not as the regulatory frame. Detection breadth: every regex was compiled and validated in Python; min_any_hits=1 with many realistic CU-policy phrasings/stem-and-spacing regexes so a genuinely compliant plan is not falsely flagged missing, while no bare generic words ('plan','member','policy','credit union','service') are used as standalone triggers, so generic or pure information-security documents are not pulled in. Scope boundary preserved: this BCP ruleset owns BIA, risk assessment, RTO/RPO, recovery strategies, backups, vital records, alternate site, testing, communications/regulator notice, pandemic, vendor resilience, and member-access continuity; the it_security ruleset owns access controls, encryption, MFA, logging, and the separate 72-hour cyber-incident notice. doc_match stays discriminating (filename match OR >=3 discriminating content keywords). Weights: 3 = legally load-bearing program components a compliant CU plan must hit (board approval per 749 App. B; business impact analysis; defined RTO/RPO; data backup & restoration; vital-records preservation/off-site duplicates per 749.1-749.4; periodic testing per 749 App. B). Red flags are penalties applied ONLY when offending content is PRESENT and never satisfy a required element on their own: on-site-only backups/vital records (wt 3); testing/review cadence longer than annual (tuned to fire on biennial/triennial, not on a correct at-least-annual statement); undefined 'best-effort' recovery with no RTO/RPO; bank/non-CU framing or wrong regulator (FDIC/OCC/OTS, customers/deposits/checking); a NEW red flag catching the WRONG catastrophic-act notification timeframe (anything other than 5 business days - e.g., 30/60/90 days, '5 calendar days', or conflating it with the 72-hour cyber notice); and DRAFT/unapproved status. Red flags catch wrong values, not correct ones. Citations are limited to stable, verified NCUA/CU references (12 CFR 748.1(b); 12 CFR 748 Appendix A III.C.1.g-h and III.D; 12 CFR 749.0-749.4; 12 CFR Part 749 Appendix A and Appendix B) plus FFIEC BCM as guidance - no fabricated subsection titles."
+}

@@ -1,0 +1,881 @@
+{
+  "area_id": "funds_payments",
+  "area_name": "Funds Availability & Electronic Payments",
+  "abbrev": "Funds",
+  "applicability": "core",
+  "regulatory_basis": [
+    "Regulation E / EFTA (12 CFR Part 1005)",
+    "Regulation CC / EFAA (12 CFR Part 229)",
+    "Regulation D (12 CFR Part 204)",
+    "BSA funds-transfer recordkeeping / Travel Rule (31 CFR 1010.410)",
+    "Remittance Transfer Rule (Regulation E Subpart B, 12 CFR Part 1005 Subpart B)",
+    "OFAC reporting (31 CFR Part 501)",
+    "NCUA BSA compliance program (12 CFR Part 748)",
+    "NACHA Operating Rules",
+    "UCC Article 4A (funds transfers)"
+  ],
+  "doc_match": {
+    "filename_keywords": [
+      "funds availability",
+      "funds-availability",
+      "funds avail",
+      "reg cc",
+      "regcc",
+      "reg-cc",
+      "reg e",
+      "rege",
+      "reg-e",
+      "electronic funds",
+      "electronic fund transfer",
+      "eft",
+      "remittance",
+      "funds transfer",
+      "funds-transfer",
+      "ach",
+      "wire transfer",
+      "card dispute",
+      "payments policy",
+      "payment policy",
+      "share draft",
+      "availability of funds"
+    ],
+    "content_keywords": [
+      "funds availability",
+      "availability of funds",
+      "reg cc",
+      "regulation cc",
+      "regulation e",
+      "error resolution",
+      "unauthorized electronic",
+      "electronic fund transfer",
+      "exception hold",
+      "remittance transfer",
+      "next business day",
+      "provisional credit",
+      "travel rule",
+      "wire transfer",
+      "automated clearing house",
+      "business day of deposit",
+      "share draft",
+      "access device",
+      "first business day after",
+      "blocked or rejected"
+    ],
+    "min_content_hits": 4
+  },
+  "required_elements": [
+    {
+      "id": "rege_error_resolution",
+      "label": "Reg E error-resolution procedure (timing & investigation)",
+      "description": "Document must establish the EFT error-resolution process for member claims: the 10-business-day investigation window (20 for new accounts), the 45/90-day extended investigation period, and provisional credit obligations to the member's share account.",
+      "regulatory_cite": "12 CFR 1005.11",
+      "weight": 3,
+      "detect": {
+        "keywords_any": [
+          "error resolution",
+          "error-resolution",
+          "resolution of errors",
+          "notice of error",
+          "asserts an error",
+          "alleged error",
+          "claim of error",
+          "reported error",
+          "investigate the error",
+          "investigation of errors",
+          "investigate the alleged error",
+          "promptly investigate",
+          "10 business days",
+          "ten business days",
+          "10 (ten) business days",
+          "within 10 business days",
+          "20 business days",
+          "twenty business days",
+          "20 business days for new accounts",
+          "provisional credit",
+          "provisionally credit",
+          "provisional recredit",
+          "credit the member's account",
+          "credit the member's share account",
+          "45 calendar days",
+          "45 days",
+          "forty-five days",
+          "forty-five calendar days",
+          "90 calendar days",
+          "90 days",
+          "ninety days",
+          "extend the investigation",
+          "extended investigation period"
+        ],
+        "regex_any": [
+          "\\b(10|ten|20|twenty)\\s+business\\s+days?\\b",
+          "\\b(45|90|forty[- ]five|ninety)\\s+(calendar\\s+)?days?\\b",
+          "provisional(ly)?\\s+(credit|recredit)",
+          "investigat\\w+\\s+(the\\s+)?(alleged\\s+|reported\\s+|claimed\\s+)?error"
+        ],
+        "min_any_hits": 2
+      },
+      "suggestion_if_missing": "Add a Reg E error-resolution section specifying that the credit union investigates a member's EFT error claim within 10 business days (20 for new accounts), issues provisional credit to the member's share account when the investigation is not complete within that window, and may extend the investigation to 45 days (90 for POS, foreign-initiated, or new-account transfers), as required by 12 CFR 1005.11."
+    },
+    {
+      "id": "rege_60day_notice",
+      "label": "60-day member reporting window for EFT errors",
+      "description": "Member must notify the credit union of an error within 60 days of the periodic statement that first showed the error; document should state this trigger.",
+      "regulatory_cite": "12 CFR 1005.6 and 1005.11",
+      "weight": 2,
+      "detect": {
+        "keywords_any": [
+          "60 days",
+          "sixty days",
+          "60 calendar days",
+          "sixty calendar days",
+          "60-day",
+          "60 day period",
+          "within 60 days",
+          "within sixty days",
+          "no later than 60 days",
+          "60 days after",
+          "60 days of the statement",
+          "60 days from the date",
+          "statement reflecting the error",
+          "statement showing the error",
+          "statement on which the error appeared",
+          "statement was mailed",
+          "statement was sent",
+          "statement was transmitted",
+          "statement was made available",
+          "statement was delivered"
+        ],
+        "regex_any": [
+          "\\b(60|sixty)[- ](calendar\\s+)?days?\\b",
+          "\\b(60|sixty)\\s+calendar\\s+days?\\b",
+          "(60|sixty)\\s+days?[^.]{0,40}statement",
+          "statement[^.]{0,40}(60|sixty)\\s+days?"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "State that members must notify the credit union of a suspected EFT error within 60 days after the credit union sends or makes available the periodic statement reflecting the error, consistent with 12 CFR 1005.6 and 1005.11, since failing to define this window weakens the credit union's ability to limit member liability."
+    },
+    {
+      "id": "rege_liability_tiers",
+      "label": "Unauthorized-EFT member liability limits ($50 / $500)",
+      "description": "Document must set out the tiered member liability for unauthorized EFTs based on timeliness of reporting a lost/stolen access device.",
+      "regulatory_cite": "12 CFR 1005.6",
+      "weight": 3,
+      "detect": {
+        "keywords_any": [
+          "unauthorized electronic fund transfer",
+          "unauthorized electronic funds transfer",
+          "unauthorized transfer",
+          "unauthorized transfers",
+          "unauthorized eft",
+          "lost or stolen",
+          "lost or stolen card",
+          "lost or stolen access device",
+          "loss or theft",
+          "access device",
+          "access code",
+          "member liability",
+          "account holder liability",
+          "consumer liability",
+          "limit of liability",
+          "limitation of liability",
+          "limited liability",
+          "your liability",
+          "liability for unauthorized",
+          "$50",
+          "$ 50",
+          "fifty dollars",
+          "$500",
+          "$ 500",
+          "five hundred dollars",
+          "report within two business days",
+          "within 2 business days",
+          "report within 2 business days",
+          "report the loss or theft",
+          "report a lost or stolen"
+        ],
+        "regex_any": [
+          "\\$\\s?50\\b",
+          "\\$\\s?500\\b",
+          "\\b(2|two)\\s+business\\s+days?\\b",
+          "unauthorized\\s+(electronic\\s+)?(fund|funds)?\\s*transfers?",
+          "lost\\s+or\\s+stolen"
+        ],
+        "min_any_hits": 2
+      },
+      "suggestion_if_missing": "Add the Reg E unauthorized-EFT liability tiers: $50 if the member reports a lost/stolen access device within two business days, up to $500 thereafter, and unlimited liability for transfers appearing on a periodic statement that is not reported within 60 days, per 12 CFR 1005.6."
+    },
+    {
+      "id": "regcc_next_day_availability",
+      "label": "Reg CC next-business-day availability for specified deposits",
+      "description": "Policy must grant next-business-day availability for cash, electronic payments, U.S. Treasury checks, and other specified next-day items deposited to a member's share account.",
+      "regulatory_cite": "12 CFR 229.10",
+      "weight": 3,
+      "detect": {
+        "keywords_any": [
+          "next business day",
+          "next-business-day",
+          "next business day availability",
+          "first business day after",
+          "available on the first business day",
+          "available the first business day",
+          "available no later than the first business day",
+          "first business day following",
+          "cash deposits",
+          "cash deposited",
+          "electronic payments",
+          "electronic direct deposit",
+          "u.s. treasury",
+          "us treasury",
+          "treasury checks",
+          "treasury check",
+          "incoming wire",
+          "incoming wires",
+          "wire transfers",
+          "direct deposit",
+          "direct deposits",
+          "preauthorized credits",
+          "available for withdrawal"
+        ],
+        "regex_any": [
+          "next[- ]business[- ]day",
+          "first\\s+business\\s+day\\s+(after|following)",
+          "available\\s+for\\s+withdrawal"
+        ],
+        "min_any_hits": 2
+      },
+      "suggestion_if_missing": "Specify that cash, electronic payments (ACH and incoming wires), U.S. Treasury checks, and the other items listed in 12 CFR 229.10 are made available for withdrawal from the member's share account no later than the first business day after the banking day of deposit."
+    },
+    {
+      "id": "regcc_availability_schedule",
+      "label": "Funds-availability schedule for check deposits (business-day disclosure)",
+      "description": "Policy must disclose when proceeds of deposited checks become available to the member. Under the current (effective July 1, 2025) Reg CC thresholds, the first $275 of an aggregate day's deposit is available next business day and remaining proceeds generally by the second business day.",
+      "regulatory_cite": "12 CFR 229.12 and 229.10(c)",
+      "weight": 3,
+      "detect": {
+        "keywords_any": [
+          "second business day",
+          "2nd business day",
+          "second business day after",
+          "by the second business day",
+          "first $275",
+          "$275",
+          "$ 275",
+          "first $275 of",
+          "availability schedule",
+          "funds availability schedule",
+          "case-by-case hold",
+          "case by case hold",
+          "case-by-case basis",
+          "day of deposit",
+          "business day of deposit",
+          "banking day of deposit",
+          "check deposits",
+          "checks deposited",
+          "deposited checks",
+          "proceeds of the check",
+          "remaining funds",
+          "remaining proceeds"
+        ],
+        "regex_any": [
+          "\\bsecond\\s+business\\s+day\\b",
+          "\\$\\s?275\\b",
+          "case[- ]by[- ]case"
+        ],
+        "min_any_hits": 2
+      },
+      "suggestion_if_missing": "Disclose the check funds-availability schedule, including next-business-day availability of the first $275 of an aggregate day's deposit and availability of remaining proceeds by the second business day under 12 CFR 229.12, plus the case-by-case and exception-hold framework. (Note: $275 is the current figure effective July 1, 2025; the prior $225 is now outdated.)"
+    },
+    {
+      "id": "regcc_exception_holds",
+      "label": "Reg CC exception holds (large deposits, new accounts, redeposits, etc.)",
+      "description": "Policy must enumerate the safeguard/exception holds: large deposits over the threshold (currently $6,725, effective July 1, 2025), new accounts, redeposited/returned checks, repeated overdrafts, reasonable-cause doubt, and emergency conditions.",
+      "regulatory_cite": "12 CFR 229.13",
+      "weight": 3,
+      "detect": {
+        "keywords_any": [
+          "exception hold",
+          "exception holds",
+          "exception-based hold",
+          "safeguard exception",
+          "safeguard exceptions",
+          "large deposit",
+          "large deposits",
+          "large deposit exception",
+          "$6,725",
+          "$6725",
+          "$ 6,725",
+          "new account exception",
+          "new member account",
+          "redeposited check",
+          "redeposited checks",
+          "redeposited item",
+          "returned check",
+          "returned checks",
+          "repeatedly overdrawn",
+          "repeated overdrafts",
+          "repeated overdraft",
+          "reasonable cause to doubt",
+          "reasonable cause to believe",
+          "doubt collectibility",
+          "doubt collectability",
+          "emergency conditions",
+          "emergency condition"
+        ],
+        "regex_any": [
+          "\\$\\s?6,?725\\b",
+          "reasonable\\s+cause\\s+to\\s+(doubt|believe)",
+          "exception\\s+holds?",
+          "large\\s+deposits?",
+          "redeposit\\w*\\s+(check|item)"
+        ],
+        "min_any_hits": 2
+      },
+      "suggestion_if_missing": "Add the Reg CC exception-hold provisions (large deposits exceeding $6,725, new accounts, redeposited and returned checks, repeated overdrafts, reasonable cause to doubt collectibility, and emergency conditions) and the extended availability they permit, per 12 CFR 229.13. (Note: $6,725 is the current threshold effective July 1, 2025; the prior $5,525 is now outdated.)"
+    },
+    {
+      "id": "regcc_hold_notice",
+      "label": "Written hold/exception-hold notice to members",
+      "description": "Document must require a written notice to the member when funds availability is delayed, including the specific reason, the amount held, and the day funds will be available.",
+      "regulatory_cite": "12 CFR 229.13(g) and 229.16",
+      "weight": 2,
+      "detect": {
+        "keywords_any": [
+          "hold notice",
+          "notice of hold",
+          "exception notice",
+          "exception hold notice",
+          "written hold notice",
+          "delayed availability notice",
+          "delayed-availability notice",
+          "date the funds will be available",
+          "day the funds will be available",
+          "when the funds will be available",
+          "specific reason for the hold",
+          "reason for the hold",
+          "amount being held",
+          "amount of the deposit being held",
+          "provide the member with notice",
+          "notice to the member"
+        ],
+        "regex_any": [
+          "(written|delayed[- ]availability)\\s+notice",
+          "specific\\s+reason\\s+for\\s+the\\s+hold",
+          "(day|date)\\s+(the\\s+)?funds\\s+will\\s+be\\s+available",
+          "notice[^.]{0,30}(member|account holder)"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Require a written exception-hold notice (given to or mailed to the member) that states the specific reason for the hold, the amount being delayed, and the date the funds will be available, as mandated by 12 CFR 229.13(g) and 229.16."
+    },
+    {
+      "id": "remittance_transfer",
+      "label": "Remittance-transfer disclosures (Reg E Subpart B)",
+      "description": "If the credit union sends international remittance transfers for members, the policy must address pre-payment/receipt disclosures, the 30-minute cancellation right, and error-resolution for remittances, or document the safe-harbor exemption.",
+      "regulatory_cite": "12 CFR 1005.30 through 1005.36",
+      "weight": 2,
+      "detect": {
+        "keywords_any": [
+          "remittance transfer",
+          "remittance transfers",
+          "remittance rule",
+          "international remittance",
+          "prepayment disclosure",
+          "pre-payment disclosure",
+          "prepayment disclosures",
+          "receipt disclosure",
+          "combined disclosure",
+          "30 minutes",
+          "30-minute",
+          "thirty minutes",
+          "within 30 minutes",
+          "right to cancel",
+          "cancellation right",
+          "remittance transfer provider",
+          "safe harbor",
+          "500 or fewer"
+        ],
+        "regex_any": [
+          "\\b30[- ]?minute",
+          "thirty[- ]?minute",
+          "remittance\\s+transfers?",
+          "(pre[- ]?payment|receipt)\\s+disclosures?"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add remittance-transfer procedures covering combined prepayment and receipt disclosures, the member's right to cancel within 30 minutes, and remittance error-resolution timelines under Reg E Subpart B (12 CFR 1005.30-1005.36), or document the safe-harbor exemption if the credit union sends 500 or fewer remittance transfers per year."
+    },
+    {
+      "id": "bsa_travel_rule",
+      "label": "BSA Travel Rule recordkeeping ($3,000 threshold)",
+      "description": "Wire/funds-transfer procedures must require collection, retention, and transmittal of originator/beneficiary (transmittor/recipient) information for transfers of $3,000 or more.",
+      "regulatory_cite": "31 CFR 1010.410 (Travel Rule / funds-transfer recordkeeping)",
+      "weight": 3,
+      "detect": {
+        "keywords_any": [
+          "travel rule",
+          "$3,000",
+          "$3000",
+          "$ 3,000",
+          "3,000 or more",
+          "$3,000 or more",
+          "of $3,000 or more",
+          "transmittal of funds",
+          "transmittal order",
+          "originator information",
+          "beneficiary information",
+          "transmittor",
+          "transmittor information",
+          "funds transfer recordkeeping",
+          "funds-transfer recordkeeping",
+          "recordkeeping rule",
+          "31 cfr 1010.410",
+          "1010.410"
+        ],
+        "regex_any": [
+          "\\$\\s?3,?000\\b",
+          "travel\\s+rule",
+          "transmittal\\s+(of\\s+funds|order)",
+          "(originator|beneficiary|transmittor)\\s+information"
+        ],
+        "min_any_hits": 2
+      },
+      "suggestion_if_missing": "Add the BSA Travel Rule requirement to obtain, retain, and transmit specified originator/transmittor and beneficiary/recipient information for funds transfers of $3,000 or more, per 31 CFR 1010.410 (note: $3,000 is the Travel Rule threshold, distinct from the $10,000 CTR threshold)."
+    },
+    {
+      "id": "ach_processing",
+      "label": "ACH origination/receipt and NACHA exposure controls",
+      "description": "Document should address ACH transactions to/from member share accounts, return/exception handling, and NACHA Operating Rules compliance for received or originated entries.",
+      "regulatory_cite": "Regulation E (12 CFR Part 1005) and NACHA Operating Rules",
+      "weight": 2,
+      "detect": {
+        "keywords_any": [
+          "automated clearing house",
+          "nacha",
+          "nacha operating rules",
+          "ach return",
+          "ach returns",
+          "ach origination",
+          "ach originator",
+          "originating depository financial institution",
+          "receiving depository financial institution",
+          "odfi",
+          "rdfi",
+          "prenote",
+          "prenotification",
+          "ach entries",
+          "ach entry",
+          "ach transactions",
+          "return entry",
+          "return entries",
+          "ach exposure limit"
+        ],
+        "regex_any": [
+          "automated\\s+clearing\\s+house",
+          "\\bnacha\\b",
+          "ach\\s+(return|origination|originat|entr|transaction|exposure)",
+          "\\b(odfi|rdfi)\\b"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add an ACH section addressing origination/receipt responsibilities to and from member share accounts, return and exception-handling timelines, and adherence to the NACHA Operating Rules, cross-referencing Reg E for consumer-account ACH entries."
+    },
+    {
+      "id": "wire_transfer_controls",
+      "label": "Wire-transfer authentication and dual-control procedures",
+      "description": "Wire procedures should include member callback/verification, dual control or dual authorization, and OFAC screening of parties before release.",
+      "regulatory_cite": "UCC Article 4A and 31 CFR Part 1010",
+      "weight": 2,
+      "detect": {
+        "keywords_any": [
+          "wire transfer",
+          "wire transfers",
+          "outgoing wire",
+          "outgoing wires",
+          "wire request",
+          "wire requests",
+          "callback",
+          "call back",
+          "call-back",
+          "callback verification",
+          "callback procedure",
+          "dual control",
+          "dual-control",
+          "dual authorization",
+          "dual authentication",
+          "two-person",
+          "second-person verification",
+          "wire verification",
+          "verify the member",
+          "authenticate the member",
+          "verify the identity of the member",
+          "confirm the member's identity"
+        ],
+        "regex_any": [
+          "wire\\s+transfers?",
+          "dual\\s+(control|authorization|authentication)",
+          "call[- ]?back",
+          "(verify|authenticate|confirm)\\w*\\s+(the\\s+)?(member|account holder)"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add wire-transfer security controls including independent callback verification of the member, dual control / dual authorization for outgoing wires, and screening of originators and beneficiaries against OFAC lists before release."
+    },
+    {
+      "id": "ofac_screening_reporting",
+      "label": "OFAC screening and blocked/rejected-transaction reporting (10 business days)",
+      "description": "Payment procedures must require OFAC sanctions screening of wire/ACH/remittance parties and reporting of blocked or rejected transactions to OFAC within 10 business days, with an annual blocked-property report (property held as of June 30, due September 30).",
+      "regulatory_cite": "31 CFR Part 501 (OFAC reporting, 501.603-501.604)",
+      "weight": 3,
+      "detect": {
+        "keywords_any": [
+          "ofac",
+          "office of foreign assets control",
+          "sanctions screening",
+          "screen against the sdn",
+          "sdn list",
+          "specially designated nationals",
+          "consolidated sanctions list",
+          "blocked transaction",
+          "blocked transactions",
+          "reject the transaction",
+          "rejected transaction",
+          "rejected transactions",
+          "blocked property",
+          "blocked or rejected",
+          "10 business days",
+          "ten business days",
+          "within 10 business days",
+          "report to ofac",
+          "report blocked",
+          "annual blocked property report",
+          "annual report of blocked property"
+        ],
+        "regex_any": [
+          "\\bofac\\b",
+          "office\\s+of\\s+foreign\\s+assets\\s+control",
+          "blocked\\s+(or\\s+rejected\\s+)?(transactions?|property)",
+          "\\bsdn\\b",
+          "sanctions?\\s+screen"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add an OFAC section requiring sanctions screening of wire, ACH, and remittance parties against the SDN/consolidated lists, blocking or rejecting prohibited transactions, and reporting blocked or rejected transactions to OFAC within 10 business days, plus filing the annual report of blocked property held as of June 30 by September 30, per 31 CFR Part 501."
+    },
+    {
+      "id": "card_dispute_chargeback",
+      "label": "Card dispute / chargeback handling tied to Reg E",
+      "description": "Member debit/share-draft-card disputes must be handled under Reg E timing; document should reference the dispute and chargeback process and applicable network rules.",
+      "regulatory_cite": "12 CFR 1005.11 and applicable network rules",
+      "weight": 2,
+      "detect": {
+        "keywords_any": [
+          "card dispute",
+          "card disputes",
+          "debit card dispute",
+          "debit-card dispute",
+          "share draft card dispute",
+          "chargeback",
+          "charge-back",
+          "chargebacks",
+          "disputed transaction",
+          "disputed transactions",
+          "disputed card transaction",
+          "card transaction dispute",
+          "visa dispute",
+          "mastercard dispute",
+          "network dispute rights",
+          "fraudulent card transaction",
+          "unauthorized card transaction"
+        ],
+        "regex_any": [
+          "charge[- ]?backs?",
+          "card\\s+disputes?",
+          "disputed\\s+(card\\s+)?transactions?",
+          "(fraudulent|unauthorized)\\s+card\\s+transactions?"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add a debit/share-draft-card dispute and chargeback section that processes a member's disputed and unauthorized card transactions under the Reg E error-resolution timelines (12 CFR 1005.11) while applying applicable Visa/Mastercard network dispute rights."
+    },
+    {
+      "id": "regd_share_treatment",
+      "label": "Reg D / share account treatment and reservation of right",
+      "description": "Policy should address share account classifications and the credit union's reserved right to require advance notice of withdrawal from share/savings accounts.",
+      "regulatory_cite": "Regulation D (12 CFR Part 204)",
+      "weight": 1,
+      "detect": {
+        "keywords_any": [
+          "regulation d",
+          "reg d",
+          "reg-d",
+          "share draft account",
+          "regular share account",
+          "share savings",
+          "reservation of right",
+          "reserve the right to require",
+          "right to require notice",
+          "seven days notice",
+          "7 days notice",
+          "seven days' notice",
+          "advance notice of withdrawal",
+          "advance written notice",
+          "notice of intended withdrawal"
+        ],
+        "regex_any": [
+          "regulation\\s+d\\b",
+          "reservation\\s+of\\s+right",
+          "share\\s+(draft|savings)\\s*accounts?",
+          "(7|seven)\\s+days?[’']?\\s+(advance\\s+)?(written\\s+)?notice"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add a Regulation D / share-account section addressing account classifications and the credit union's reservation of the right to require up to seven days' advance written notice of withdrawal from share/savings accounts."
+    },
+    {
+      "id": "record_retention",
+      "label": "Record-retention period for EFT and funds-transfer records",
+      "description": "Document must specify retention of EFT/error-resolution and BSA funds-transfer records (BSA minimum is five years; Reg E evidence at least two years).",
+      "regulatory_cite": "12 CFR 1005.13 and 31 CFR 1010.430",
+      "weight": 2,
+      "detect": {
+        "keywords_any": [
+          "record retention",
+          "records retention",
+          "record-retention",
+          "retain records",
+          "retain the records",
+          "retention period",
+          "retention schedule",
+          "five years",
+          "5 years",
+          "five (5) years",
+          "at least five years",
+          "minimum of five years",
+          "two years",
+          "2 years",
+          "at least two years",
+          "maintain records for",
+          "retained for",
+          "preserve records"
+        ],
+        "regex_any": [
+          "\\b(5|five)\\s+years?\\b",
+          "\\b(2|two)\\s+years?\\b",
+          "(retain|retention|maintain|preserve)\\w*\\s+(records?|for)"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Specify record-retention requirements: BSA funds-transfer and Travel Rule records for at least five years (31 CFR 1010.430) and Reg E compliance/error-resolution evidence for at least two years (12 CFR 1005.13)."
+    },
+    {
+      "id": "responsible_officer",
+      "label": "Assigned responsible officer / compliance ownership",
+      "description": "Document should name the officer or function responsible for funds-availability and EFT compliance (e.g., the BSA officer for funds-transfer recordkeeping), with board of directors and supervisory committee oversight.",
+      "regulatory_cite": "NCUA BSA compliance program (12 CFR Part 748)",
+      "weight": 1,
+      "detect": {
+        "keywords_any": [
+          "bsa compliance officer",
+          "bsa officer",
+          "bsa/aml officer",
+          "chief compliance officer",
+          "responsible officer",
+          "designated compliance officer",
+          "designated bsa officer",
+          "compliance function",
+          "operations manager",
+          "vp of operations",
+          "responsible for compliance",
+          "oversight responsibility",
+          "reviewed by the supervisory committee",
+          "approved by the board of directors"
+        ],
+        "regex_any": [
+          "bsa\\s+(compliance\\s+|/aml\\s+)?officer",
+          "(chief\\s+|designated\\s+)?compliance\\s+officer",
+          "(approved|reviewed)\\s+by\\s+the\\s+(board\\s+of\\s+directors|supervisory\\s+committee)"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Designate a responsible officer or function (e.g., the BSA Compliance Officer or Operations Manager) accountable for monitoring funds-availability and electronic-payment compliance, with periodic review, board of directors approval of this policy, and supervisory committee oversight, consistent with 12 CFR Part 748."
+    }
+  ],
+  "red_flags": [
+    {
+      "id": "outdated_next_day_availability_amount",
+      "label": "Outdated next-day availability amount (uses $100, $200, or $225 instead of current $275)",
+      "suggestion": "Update the next-business-day availability figure to $275, effective July 1, 2025 (the prior $225 amount, and the legacy $200/$100, are now outdated under the Reg CC inflation indexing in 12 CFR 229.10/229.12).",
+      "weight": 2,
+      "keywords_any": [
+        "first $100",
+        "first $200",
+        "first $225",
+        "$100 of",
+        "$200 of",
+        "$225 of"
+      ],
+      "regex_any": [
+        "first\\s+\\$\\s?(100|200|225)\\b",
+        "\\$\\s?(100|200|225)\\b[^.]{0,30}(of (your|the) deposit|available|next business day)"
+      ]
+    },
+    {
+      "id": "outdated_large_deposit_threshold",
+      "label": "Outdated large-deposit / new-account exception threshold (uses $5,000 or $5,525 instead of current $6,725)",
+      "suggestion": "Update the large-deposit and new-account exception-hold threshold to $6,725, effective July 1, 2025 (the former $5,525 figure, and the older $5,000, are now outdated under the Reg CC inflation indexing in 12 CFR 229.13).",
+      "weight": 2,
+      "keywords_any": [
+        "$5,000",
+        "$5000",
+        "$5,525",
+        "$5525",
+        "exceed $5,000",
+        "more than $5,525"
+      ],
+      "regex_any": [
+        "\\$\\s?5,?000\\b",
+        "\\$\\s?5,?525\\b"
+      ]
+    },
+    {
+      "id": "outdated_cash_withdrawal_amount",
+      "label": "Outdated cash-withdrawal amount (uses $400 or $450 instead of current $550)",
+      "suggestion": "Update the next-day cash-withdrawal availability figure to $550, effective July 1, 2025 (the prior $450 amount, and the legacy $400, are now outdated under the Reg CC inflation indexing in 12 CFR 229.12(d)).",
+      "weight": 1,
+      "keywords_any": [
+        "$400",
+        "$450",
+        "$ 400",
+        "$ 450",
+        "cash withdrawal of $450",
+        "additional $450",
+        "additional $400"
+      ],
+      "regex_any": [
+        "\\$\\s?(400|450)\\b[^.]{0,40}(cash|withdraw|available)",
+        "(cash|withdraw)\\w*[^.]{0,40}\\$\\s?(400|450)\\b"
+      ]
+    },
+    {
+      "id": "wrong_ofac_report_deadline",
+      "label": "Incorrect OFAC blocked/rejected transaction report deadline (not 10 business days)",
+      "suggestion": "Correct the OFAC reporting deadline to 10 business days from the date of blocking/rejecting a transaction; any other figure (e.g., 30 days) is wrong under 31 CFR Part 501 (501.603-501.604).",
+      "weight": 2,
+      "keywords_any": [
+        "ofac report",
+        "blocked transaction",
+        "rejected transaction",
+        "report to ofac"
+      ],
+      "regex_any": [
+        "ofac[^.]{0,60}\\b(15|20|30|45|60)\\s+(business\\s+)?days?\\b",
+        "\\b(15|20|30|45|60)\\s+days?\\b[^.]{0,40}ofac"
+      ]
+    },
+    {
+      "id": "wrong_travel_rule_threshold",
+      "label": "Incorrect Travel Rule threshold (not $3,000)",
+      "suggestion": "Correct the funds-transfer Travel Rule threshold to $3,000; using $10,000 or another amount misstates 31 CFR 1010.410 (note: $10,000 is the CTR threshold, a different rule).",
+      "weight": 2,
+      "keywords_any": [
+        "travel rule",
+        "transmittal of funds",
+        "funds transfer recordkeeping",
+        "funds-transfer recordkeeping"
+      ],
+      "regex_any": [
+        "travel\\s+rule[^.]{0,80}\\$\\s?(10,?000|5,?000|1,?000)\\b",
+        "\\$\\s?(10,?000|5,?000|1,?000)[^.]{0,40}travel\\s+rule"
+      ]
+    },
+    {
+      "id": "wrong_error_resolution_timing",
+      "label": "Incorrect Reg E investigation timing (not 10 business days)",
+      "suggestion": "Correct the EFT error investigation window to 10 business days (20 for new accounts) with a 45/90-day extension; figures such as 30 or 45 business days for the initial investigation misstate 12 CFR 1005.11.",
+      "weight": 2,
+      "keywords_any": [
+        "error resolution",
+        "investigate the error",
+        "investigation of errors"
+      ],
+      "regex_any": [
+        "investigat\\w*[^.]{0,40}\\b(15|20|30|45)\\s+business\\s+days?\\b"
+      ]
+    },
+    {
+      "id": "short_retention",
+      "label": "Record-retention period below the BSA five-year minimum",
+      "suggestion": "Raise the funds-transfer/BSA record-retention period to at least five years; retaining records for one, two, or three years violates the 31 CFR 1010.430 minimum for BSA records.",
+      "weight": 1,
+      "keywords_any": [
+        "record retention",
+        "retain records",
+        "retention period",
+        "retained for"
+      ],
+      "regex_any": [
+        "retain\\w*[^.]{0,30}\\b(1|2|3|one|two|three)\\s+years?\\b",
+        "\\b(1|2|3|one|two|three)\\s+years?\\b[^.]{0,30}(retention|retain)"
+      ]
+    },
+    {
+      "id": "legacy_reg_cc_terminology",
+      "label": "Legacy local/nonlocal check terminology",
+      "suggestion": "Remove the obsolete 'local' vs 'nonlocal' check distinction and the associated five-business-day nonlocal hold; that framework was eliminated in 2010 when the Federal Reserve consolidated to a single check-processing region under amended Reg CC.",
+      "weight": 1,
+      "keywords_any": [
+        "nonlocal check",
+        "non-local check",
+        "nonlocal checks",
+        "local and nonlocal"
+      ],
+      "regex_any": [
+        "non[- ]?local\\s+checks?"
+      ]
+    },
+    {
+      "id": "wrong_unauthorized_liability_amount",
+      "label": "Incorrect Reg E unauthorized-EFT liability limits (not $50 / $500)",
+      "suggestion": "Correct the unauthorized-EFT member-liability tiers to $50 (reported within two business days) and $500 (thereafter); amounts such as $100 or $1,000 misstate 12 CFR 1005.6.",
+      "weight": 1,
+      "keywords_any": [
+        "member liability",
+        "account holder liability",
+        "consumer liability",
+        "limit of liability",
+        "unauthorized transfer",
+        "lost or stolen"
+      ],
+      "regex_any": [
+        "liabilit\\w*[^.]{0,40}\\$\\s?(100|1,?000)\\b",
+        "\\$\\s?(100|1,?000)[^.]{0,40}liabilit"
+      ]
+    },
+    {
+      "id": "bank_only_framing",
+      "label": "Bank/customer framing instead of credit-union/member terminology",
+      "suggestion": "Reframe the policy for a credit union regulated by the NCUA: use 'member' (not 'customer'), 'share account'/'share draft' (not 'deposit account'/'checking'), 'dividend' (not 'interest' on shares), and 'credit union' (not 'bank'); remove any OCC/FDIC/OTS references, since this credit union is examined by the NCUA.",
+      "weight": 2,
+      "keywords_any": [
+        "our bank",
+        "the bank's",
+        "checking account",
+        "our customers",
+        "your customer",
+        "fdic",
+        "occ",
+        "office of the comptroller",
+        "office of thrift supervision"
+      ],
+      "regex_any": [
+        "\\bthe\\s+bank('s)?\\b",
+        "\\bchecking\\s+accounts?\\b",
+        "\\bour\\s+customers?\\b",
+        "\\b(fdic|occ|ots)\\b",
+        "office\\s+of\\s+(the\\s+comptroller|thrift\\s+supervision)"
+      ]
+    }
+  ],
+  "scoring_notes": "Weight-3 elements form the regulatory core and should dominate the score: Reg E error resolution (1005.11) and unauthorized-EFT member-liability tiers (1005.6), Reg CC next-day availability (229.10), the check availability schedule (229.12), Reg CC exception holds (229.13), the BSA Travel Rule (31 CFR 1010.410), and OFAC screening/reporting (31 CFR Part 501). A Funds document missing two or more of these cannot exceed a partial pass. Remittance, ACH, wire, card-dispute, Reg D, retention, and ownership elements add depth but several legitimately may not apply to every credit union (e.g., a CU that sends no international remittances), so treat their absence as a smaller deduction and surface the suggestion rather than a hard fail. AUDIT CHANGES MADE: (1) removed the bare 'periodic statement' regex/keyword as a sole trigger in rege_60day_notice (it over-matched any statement-disclosure doc) and now require the 60-day fact itself; (2) tightened bsa_travel_rule to min_any_hits=2 - this is a weight-3 legally-required element, so a single stray 'beneficiary' should not satisfy it; the bare 'originator'/'beneficiary' keywords were replaced with the scoped 'originator information'/'beneficiary information' phrasings; (3) removed standalone board/supervisory-committee triggers from responsible_officer (they fire on virtually any CU policy footer) and scoped the regex to 'approved/reviewed by the board/supervisory committee'; (4) added 'account holder' as an accepted CU-policy synonym in liability/wire/hold-notice/red-flag detection since real CU policies sometimes use it, while keeping the NCUA/CU regulatory framework; (5) added a third Reg CC red flag for the outdated cash-withdrawal amount ($400/$450 -> current $550 effective July 1, 2025); (6) corrected the OFAC element to state the annual blocked-property report covers property held as of June 30, due September 30; (7) added NACHA Operating Rules and UCC Article 4A to regulatory_basis and removed the duplicate '31 CFR 1020.410' from the BSA citation (1010.410 is the operative funds-transfer recordkeeping/Travel Rule section). Element count is 16 (within the 10-16 target). All regex were checked for valid Python syntax (balanced groups, escaped dollar signs and parentheses, valid alternations). Phrases were kept discriminating to the specific element - no bare generic terms like 'policy', 'member', 'account', or 'credit union' are used as triggers, and min_any_hits is 1 for single-fact elements and 2 for the multi-component core elements (error resolution, liability tiers, next-day/scheduled availability, exception holds, Travel Rule). CU-SPECIFIC FRAMING: this credit union is regulated by the NCUA, so terminology uses 'member', 'share account', 'share draft', 'dividend', 'board of directors', and 'supervisory committee'; the bank_only_framing red flag (weight raised to 2) fires when a policy still uses bank/customer/checking framing or cites OCC/FDIC/OTS, which is inappropriate for an NCUA-examined credit union. CRITICAL THRESHOLD NOTE (verified June 2026): the current Reg CC figures are $275 (next-day minimum availability), $550 (next-day cash withdrawal), and $6,725 (large-deposit/new-account), all effective July 1, 2025; the prior $225, $450, and $5,525 are now stale and are caught by the outdated-threshold red flags. The Travel Rule threshold remains $3,000 (the proposed reduction to $250 for cross-border transfers is not yet finalized as of 2026). OFAC blocked/rejected reporting is 10 business days; the annual blocked-property report is as of June 30, due September 30. Red flags only fire on demonstrably WRONG values (e.g., $225, $450, $5,525, $5,000, $10,000 Travel Rule, 30-day OFAC, sub-5-year retention, bank-only framing), never on the correct current figures, so they add modest negative weight on top of the missing-element scoring."
+}

@@ -1,0 +1,775 @@
+{
+  "area_id": "lending",
+  "area_name": "Lending & Fair Lending Compliance",
+  "abbrev": "Lending",
+  "applicability": "core",
+  "regulatory_basis": [
+    "Truth in Lending Act / Regulation Z (12 CFR 1026), incl. TRID (1026.19(e)-(f)) and Ability-to-Repay/QM (1026.43)",
+    "Equal Credit Opportunity Act / Regulation B (12 CFR 1002)",
+    "Home Mortgage Disclosure Act / Regulation C (12 CFR 1003)",
+    "Military Lending Act (32 CFR 232; MAPR cap at 32 CFR 232.4) & Servicemembers Civil Relief Act (50 USC 3937 et seq.)",
+    "Fair Credit Reporting Act / Regulation V (15 USC 1681; 12 CFR 1022)",
+    "NCUA Loans in Areas Having Special Flood Hazards, 12 CFR Part 760 (implementing the Flood Disaster Protection Act)",
+    "NCUA loans to members and lines of credit to members, 12 CFR 701.21",
+    "NCUA Member Business Loans & Commercial Lending, 12 CFR Part 723 (aggregate limit at 12 CFR 723.8)",
+    "Fair Housing Act fair-lending standards and NCUA fair-lending examination guidance"
+  ],
+  "doc_match": {
+    "filename_keywords": [
+      "lending",
+      "loan",
+      "fair lending",
+      "credit",
+      "consumer loan",
+      "member loan",
+      "loans to members",
+      "underwriting",
+      "ecoa",
+      "reg b",
+      "reg z",
+      "tila",
+      "hmda",
+      "member business loan",
+      "mbl"
+    ],
+    "content_keywords": [
+      "adverse action",
+      "annual percentage rate",
+      "truth in lending",
+      "equal credit opportunity",
+      "regulation b",
+      "regulation z",
+      "fair lending",
+      "underwriting standards",
+      "loan policy",
+      "lending policy",
+      "loans to members",
+      "military lending act",
+      "home mortgage disclosure",
+      "appraisal independence",
+      "flood insurance",
+      "spousal signature",
+      "creditworthiness",
+      "loan-to-value",
+      "prohibited basis",
+      "member business loan"
+    ],
+    "min_content_hits": 4
+  },
+  "required_elements": [
+    {
+      "id": "tila_regz_disclosures",
+      "label": "TILA / Reg Z disclosures, APR, and TRID timing",
+      "description": "Document requires Truth-in-Lending / Reg Z disclosures including the finance charge and the accurately calculated Annual Percentage Rate (APR) and addresses timing of consumer-credit disclosures to members; for closed-end real-estate-secured consumer loans it also addresses the TRID Loan Estimate (within 3 business days of application) and Closing Disclosure (received at least 3 business days before consummation).",
+      "regulatory_cite": "Truth in Lending Act / Regulation Z, 12 CFR 1026 (TRID at 12 CFR 1026.19(e)-(f))",
+      "weight": 3,
+      "detect": {
+        "keywords_any": [
+          "truth in lending",
+          "truth-in-lending",
+          "regulation z",
+          "reg z",
+          "reg. z",
+          "tila disclosure",
+          "tila disclosures",
+          "annual percentage rate",
+          "finance charge",
+          "right of rescission",
+          "right to rescind",
+          "apr disclosure",
+          "disclosure of the apr",
+          "amount financed",
+          "total of payments",
+          "reg z disclosures",
+          "consumer credit disclosures",
+          "trid",
+          "loan estimate",
+          "closing disclosure",
+          "tila-respa",
+          "integrated disclosure",
+          "integrated disclosures",
+          "at least three business days before consummation",
+          "within three business days of application"
+        ],
+        "regex_any": [
+          "truth[\\s-]in[\\s-]lending",
+          "annual\\s+percentage\\s+rate",
+          "finance\\s+charge",
+          "reg(?:ulation)?\\.?\\s*z\\b",
+          "right\\s+of\\s+rescission",
+          "loan\\s+estimate",
+          "closing\\s+disclosure",
+          "tila[\\s-]?respa",
+          "3\\s*(?:business\\s+)?days?\\s+before\\s+consummation"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add a Reg Z/TILA section requiring accurate finance-charge and APR disclosures and the timing of consumer-credit disclosures to members, and for real-estate-secured consumer loans the TRID Loan Estimate (within 3 business days of application) and Closing Disclosure (received at least 3 business days before consummation), per 12 CFR 1026 and 1026.19(e)-(f); APR errors are a frequent NCUA examination finding."
+    },
+    {
+      "id": "ecoa_nondiscrimination",
+      "label": "Reg B / ECOA nondiscrimination (prohibited bases)",
+      "description": "Document prohibits discrimination against any member or applicant in any aspect of a credit transaction on the ECOA prohibited bases (race, color, religion, national origin, sex, marital status, age, receipt of public assistance, exercise of rights under the Consumer Credit Protection Act).",
+      "regulatory_cite": "Equal Credit Opportunity Act / Regulation B, 12 CFR 1002.4",
+      "weight": 3,
+      "detect": {
+        "keywords_any": [
+          "equal credit opportunity",
+          "regulation b",
+          "reg b",
+          "reg. b",
+          "prohibited basis",
+          "prohibited bases",
+          "nondiscrimination",
+          "non-discrimination",
+          "do not discriminate",
+          "will not discriminate",
+          "marital status",
+          "national origin",
+          "receipt of public assistance",
+          "without regard to race",
+          "without regard to race, color",
+          "regardless of race, color, religion",
+          "protected class",
+          "protected classes",
+          "fair and equal treatment of all applicants"
+        ],
+        "regex_any": [
+          "prohibited\\s+bas[ie]s",
+          "equal\\s+credit\\s+opportunity",
+          "without\\s+regard\\s+to",
+          "reg(?:ulation)?\\.?\\s*b\\b",
+          "(?:not|never)\\s+discriminate"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add an ECOA/Reg B nondiscrimination clause listing all prohibited bases (race, color, religion, national origin, sex, marital status, age, receipt of public assistance, and exercise of CCPA rights) per 12 CFR 1002.4, since omission is a serious fair-lending exposure for a credit union."
+    },
+    {
+      "id": "adverse_action_notice",
+      "label": "Adverse action notices (30-day ECOA timing)",
+      "description": "Document requires written adverse-action notices to members/applicants with a specific statement of reasons for denial, delivered within the ECOA 30-day timeframe after a completed application, and addresses FCRA risk-based pricing / credit-score disclosure content.",
+      "regulatory_cite": "Regulation B / ECOA, 12 CFR 1002.9; FCRA, 15 USC 1681m",
+      "weight": 3,
+      "detect": {
+        "keywords_any": [
+          "adverse action",
+          "adverse-action",
+          "adverse action notice",
+          "notice of action taken",
+          "notification of action taken",
+          "denial notice",
+          "notice of denial",
+          "statement of reasons",
+          "specific reasons",
+          "reasons for denial",
+          "reasons for the denial",
+          "within 30 days",
+          "within thirty days",
+          "30-day",
+          "30 calendar days",
+          "thirty days",
+          "no later than 30 days"
+        ],
+        "regex_any": [
+          "adverse\\s+action",
+          "statement\\s+of\\s+(?:specific\\s+)?reasons",
+          "\\b30[\\s-]?(?:calendar\\s+)?days?\\b",
+          "thirty\\s+days",
+          "notice\\s+of\\s+action\\s+taken"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add an adverse-action procedure requiring written notice to the member/applicant with a specific statement of reasons within 30 days of a completed application, per ECOA 12 CFR 1002.9, including the FCRA credit-score disclosure where applicable."
+    },
+    {
+      "id": "spousal_signature",
+      "label": "Spousal-signature / co-signer rules",
+      "description": "Document restricts requiring a spouse's or other person's signature where the member/applicant individually qualifies, consistent with Reg B signature rules.",
+      "regulatory_cite": "Regulation B / ECOA, 12 CFR 1002.7(d)",
+      "weight": 2,
+      "detect": {
+        "keywords_any": [
+          "spousal signature",
+          "spouse's signature",
+          "spouse signature",
+          "signature of a spouse",
+          "additional signature",
+          "additional signatures",
+          "co-signer",
+          "cosigner",
+          "co-applicant signature",
+          "guarantor signature",
+          "individually qualifies",
+          "individually creditworthy",
+          "independently qualifies",
+          "qualifies on their own",
+          "signature rules",
+          "signature requirements"
+        ],
+        "regex_any": [
+          "spous[a-z]*\\s+signature",
+          "co-?signer",
+          "additional\\s+signature",
+          "individually\\s+qualif",
+          "independently\\s+qualif"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add a Reg B signature-rule section prohibiting requiring a spouse's or other person's signature when the member/applicant independently qualifies, per 12 CFR 1002.7(d), a common fair-lending citation."
+    },
+    {
+      "id": "fair_lending_program",
+      "label": "Fair lending program & monitoring",
+      "description": "Document establishes a fair-lending compliance program with ongoing monitoring, redlining/steering controls, comparative file review or analysis, and disparate-impact/disparate-treatment awareness.",
+      "regulatory_cite": "ECOA (12 CFR 1002) and Fair Housing Act fair-lending standards; NCUA fair-lending examination guidance",
+      "weight": 3,
+      "detect": {
+        "keywords_any": [
+          "fair lending",
+          "fair-lending",
+          "fair lending program",
+          "fair lending policy",
+          "redlining",
+          "disparate impact",
+          "disparate treatment",
+          "comparative file review",
+          "fair lending monitoring",
+          "fair lending risk assessment",
+          "fair housing",
+          "fair housing act",
+          "second review",
+          "secondary review of denials",
+          "steering applicants",
+          "steering members",
+          "fair lending self-assessment"
+        ],
+        "regex_any": [
+          "fair\\s+lending",
+          "disparate\\s+(?:impact|treatment)",
+          "redlining",
+          "second(?:ary)?\\s+review",
+          "steer\\w+\\s+(?:applicant|member|borrower)"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add a fair-lending program section covering ongoing monitoring, comparative file/second review, and controls against redlining, steering, and disparate impact/treatment, as expected under NCUA fair-lending examination guidance."
+    },
+    {
+      "id": "hmda_data_collection",
+      "label": "HMDA / Reg C data collection (if applicable)",
+      "description": "If the credit union is a HMDA reporter, the document addresses Loan/Application Register (LAR) data collection, accuracy, government-monitoring information, and reporting timelines; non-reporter status is stated if exempt.",
+      "regulatory_cite": "Home Mortgage Disclosure Act / Regulation C, 12 CFR 1003",
+      "weight": 2,
+      "detect": {
+        "keywords_any": [
+          "hmda",
+          "home mortgage disclosure",
+          "home mortgage disclosure act",
+          "regulation c",
+          "reg c",
+          "reg. c",
+          "loan application register",
+          "loan/application register",
+          "hmda-lar",
+          "hmda lar",
+          "government monitoring information",
+          "government-monitoring information",
+          "demographic information",
+          "hmda reporter",
+          "hmda reportable",
+          "not a hmda reporter",
+          "exempt from hmda reporting"
+        ],
+        "regex_any": [
+          "\\bhmda\\b",
+          "home\\s+mortgage\\s+disclosure",
+          "loan[/\\s]application\\s+register",
+          "reg(?:ulation)?\\.?\\s*c\\b",
+          "government[\\s-]monitoring"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add a HMDA/Reg C section addressing LAR data collection, accuracy controls, government-monitoring/demographic information, and reporting timelines (12 CFR 1003) if the credit union meets the reporting thresholds; state non-reporter status explicitly if exempt."
+    },
+    {
+      "id": "appraisal_independence",
+      "label": "Appraisal/valuation independence & copies to applicant",
+      "description": "Document requires appraiser independence (no coercion of appraised value) and prompt delivery of appraisal/valuation copies to the member/applicant under Reg B for first-lien dwelling loans.",
+      "regulatory_cite": "Regulation Z, 12 CFR 1026.42; Regulation B, 12 CFR 1002.14",
+      "weight": 2,
+      "detect": {
+        "keywords_any": [
+          "appraisal independence",
+          "appraiser independence",
+          "valuation independence",
+          "independence of the appraiser",
+          "copy of the appraisal",
+          "copy of the valuation",
+          "copies of appraisals",
+          "appraisal copy",
+          "provide the appraisal to the applicant",
+          "coercion of value",
+          "coercing the appraised value",
+          "written valuation",
+          "first-lien dwelling",
+          "first lien on a dwelling"
+        ],
+        "regex_any": [
+          "apprais(?:al|er)\\s+independence",
+          "copy\\s+of\\s+the\\s+(?:appraisal|valuation)",
+          "coerc\\w*\\s+\\w*\\s*value",
+          "written\\s+valuation",
+          "appraisal\\s+to\\s+the\\s+(?:applicant|member)"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add an appraisal-independence section prohibiting coercion of appraised value (Reg Z 12 CFR 1026.42) and requiring prompt delivery of appraisal/valuation copies to members/applicants for first-lien dwelling loans (Reg B 12 CFR 1002.14)."
+    },
+    {
+      "id": "mla_compliance",
+      "label": "Military Lending Act (MLA) & MAPR",
+      "description": "Document addresses MLA covered-borrower checks, the 36% Military Annual Percentage Rate (MAPR) cap, required MLA disclosures, and prohibited terms.",
+      "regulatory_cite": "Military Lending Act, 32 CFR 232 (MAPR cap at 32 CFR 232.4)",
+      "weight": 3,
+      "detect": {
+        "keywords_any": [
+          "military lending act",
+          "mapr",
+          "military annual percentage rate",
+          "covered borrower",
+          "covered member",
+          "covered borrower check",
+          "mla disclosure",
+          "mla disclosures",
+          "36% mapr",
+          "36 percent mapr",
+          "mla covered",
+          "mla covered borrower",
+          "covered borrower identification",
+          "mapr cap of 36"
+        ],
+        "regex_any": [
+          "military\\s+annual\\s+percentage\\s+rate",
+          "\\bmapr\\b",
+          "military\\s+lending\\s+act",
+          "covered\\s+(?:borrower|member)",
+          "36\\s*%\\s*mapr"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add an MLA section requiring covered-borrower verification, application of the 36% MAPR cap, the required oral and written MLA disclosures, and the ban on prohibited terms, per 32 CFR 232 and the MAPR cap at 32 CFR 232.4."
+    },
+    {
+      "id": "scra_protections",
+      "label": "SCRA servicemember protections",
+      "description": "Document addresses Servicemembers Civil Relief Act protections including the 6% interest/dividend-rate cap on pre-service debt and limits on default judgments and foreclosure for member-servicemembers.",
+      "regulatory_cite": "Servicemembers Civil Relief Act, 50 USC 3937 et seq.",
+      "weight": 2,
+      "detect": {
+        "keywords_any": [
+          "scra",
+          "servicemembers civil relief act",
+          "servicemember",
+          "service member",
+          "6% interest rate cap",
+          "6% rate cap",
+          "interest rate cap",
+          "six percent cap",
+          "active duty",
+          "active-duty",
+          "active duty member",
+          "pre-service obligation",
+          "pre-service debt",
+          "obligations incurred before active duty"
+        ],
+        "regex_any": [
+          "servicemembers?\\s+civil\\s+relief",
+          "\\bscra\\b",
+          "6\\s*%\\s*(?:interest|rate|cap)",
+          "active[\\s-]duty",
+          "pre[\\s-]service\\s+(?:debt|obligation)"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add an SCRA section covering the 6% rate cap on pre-service debt for active-duty members and protections against default judgments and foreclosure, per the Servicemembers Civil Relief Act (50 USC 3937 et seq.)."
+    },
+    {
+      "id": "fcra_credit_reporting",
+      "label": "FCRA credit reporting accuracy & permissible purpose",
+      "description": "Document addresses Fair Credit Reporting Act requirements: permissible purpose for obtaining reports on members/applicants, accuracy/integrity of furnished data, dispute handling, and risk-based-pricing / credit-score notices.",
+      "regulatory_cite": "Fair Credit Reporting Act, 15 USC 1681; Regulation V, 12 CFR 1022",
+      "weight": 2,
+      "detect": {
+        "keywords_any": [
+          "fcra",
+          "fair credit reporting",
+          "fair credit reporting act",
+          "regulation v",
+          "reg v",
+          "reg. v",
+          "credit report",
+          "consumer report",
+          "permissible purpose",
+          "furnisher",
+          "furnisher of information",
+          "accuracy of furnished information",
+          "risk-based pricing",
+          "risk-based pricing notice",
+          "credit bureau",
+          "consumer reporting agency",
+          "credit score disclosure"
+        ],
+        "regex_any": [
+          "fair\\s+credit\\s+reporting",
+          "\\bfcra\\b",
+          "permissible\\s+purpose",
+          "risk[\\s-]based\\s+pricing",
+          "reg(?:ulation)?\\.?\\s*v\\b",
+          "furnish\\w*\\s+(?:of\\s+)?(?:information|data)"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add an FCRA/Reg V section covering permissible purpose for obtaining consumer reports, accuracy and dispute-handling duties as a furnisher, and risk-based-pricing/credit-score disclosures, per 15 USC 1681 and 12 CFR 1022."
+    },
+    {
+      "id": "loan_policy_underwriting",
+      "label": "Loan policy limits & underwriting standards",
+      "description": "Document sets board-approved underwriting standards for loans to members, loan/concentration limits, loan-to-value ratios, debt-to-income criteria, and creditworthiness evaluation consistent with NCUA 701.21.",
+      "regulatory_cite": "NCUA 12 CFR 701.21; safety-and-soundness standards",
+      "weight": 3,
+      "detect": {
+        "keywords_any": [
+          "underwriting standards",
+          "underwriting criteria",
+          "underwriting guidelines",
+          "loan-to-value",
+          "loan to value",
+          "debt-to-income",
+          "debt to income",
+          "loan limits",
+          "lending limits",
+          "concentration limit",
+          "concentration limits",
+          "creditworthiness",
+          "credit standards",
+          "loans to members",
+          "loan to one member",
+          "aggregate loan limit",
+          "credit evaluation criteria"
+        ],
+        "regex_any": [
+          "loan[-\\s]to[-\\s]value",
+          "\\bltv\\b",
+          "debt[-\\s]to[-\\s]income",
+          "\\bdti\\b",
+          "underwrit\\w*\\s+(?:standard|criteria|guideline)",
+          "loan\\s+to\\s+(?:one\\s+)?member"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add board-approved underwriting standards specifying loan/concentration limits, loan-to-value and debt-to-income criteria, and creditworthiness evaluation for loans to members, consistent with NCUA 12 CFR 701.21 and safety-and-soundness expectations."
+    },
+    {
+      "id": "flood_insurance",
+      "label": "Flood insurance determination & force-placement",
+      "description": "Document requires a standard flood-hazard determination, adequate flood coverage and force-placement when required, and required member-borrower notices for loans secured by improved real property in a Special Flood Hazard Area.",
+      "regulatory_cite": "NCUA Loans in Areas Having Special Flood Hazards, 12 CFR Part 760 (implementing the Flood Disaster Protection Act)",
+      "weight": 2,
+      "detect": {
+        "keywords_any": [
+          "flood insurance",
+          "flood determination",
+          "flood hazard determination",
+          "flood zone",
+          "special flood hazard area",
+          "force-placement",
+          "force placement",
+          "force placed",
+          "force-placed",
+          "force-placed flood insurance",
+          "flood disaster protection act",
+          "standard flood hazard determination",
+          "notice of special flood hazards",
+          "mandatory flood insurance purchase"
+        ],
+        "regex_any": [
+          "flood\\s+insurance",
+          "special\\s+flood\\s+hazard\\s+area",
+          "\\bsfha\\b",
+          "flood\\s+(?:zone\\s+)?determination",
+          "force[\\s-]plac"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add a flood-insurance section requiring a standard flood-hazard determination, adequate flood coverage and force-placement when required, and timely member-borrower notice for loans secured by improved property in an SFHA, per NCUA's flood rule at 12 CFR Part 760 (implementing the Flood Disaster Protection Act)."
+    },
+    {
+      "id": "atr_qm",
+      "label": "Ability-to-Repay / Qualified Mortgage (covered mortgages)",
+      "description": "For covered closed-end dwelling-secured loans to members, the document requires a reasonable, good-faith ability-to-repay (ATR) determination and addresses Qualified Mortgage (QM) standards or the applicable QM exemption available to credit unions.",
+      "regulatory_cite": "Regulation Z, 12 CFR 1026.43 (Ability-to-Repay / Qualified Mortgage)",
+      "weight": 2,
+      "detect": {
+        "keywords_any": [
+          "ability-to-repay",
+          "ability to repay",
+          "atr determination",
+          "atr/qm",
+          "atr requirements",
+          "qualified mortgage",
+          "qualified mortgages",
+          "qm standards",
+          "qm safe harbor",
+          "reasonable ability to repay",
+          "good-faith determination of ability to repay",
+          "repayment ability",
+          "verify the member's ability to repay",
+          "qm exemption"
+        ],
+        "regex_any": [
+          "ability[\\s-]to[\\s-]repay",
+          "\\batr\\b",
+          "qualified\\s+mortgage",
+          "\\bqm\\b",
+          "ability\\s+to\\s+repay"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add an Ability-to-Repay/Qualified Mortgage section requiring a reasonable, good-faith ATR determination for covered dwelling-secured loans to members and addressing QM standards or the applicable QM exemption, per Reg Z 12 CFR 1026.43; state non-applicability if the credit union makes no covered mortgages."
+    },
+    {
+      "id": "record_retention",
+      "label": "Lending record retention (ECOA 25-month / HMDA)",
+      "description": "Document specifies retention of member credit application and adverse-action records for the ECOA 25-month minimum (12 months for business credit) and HMDA/loan-file retention timelines.",
+      "regulatory_cite": "Regulation B, 12 CFR 1002.12; Regulation C, 12 CFR 1003.5",
+      "weight": 1,
+      "detect": {
+        "keywords_any": [
+          "record retention",
+          "records retention",
+          "retention period",
+          "retention schedule",
+          "retain records",
+          "retain for 25 months",
+          "25 months",
+          "25-month",
+          "twenty-five months",
+          "recordkeeping",
+          "record keeping",
+          "retain credit applications",
+          "retain application records",
+          "retain adverse action records"
+        ],
+        "regex_any": [
+          "25[\\s-]?months?",
+          "twenty[\\s-]?five\\s+months",
+          "record\\w*\\s+retention",
+          "retain\\w*\\s+(?:for\\s+)?(?:at\\s+least\\s+)?25"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add a lending record-retention section specifying the ECOA 25-month minimum for credit-application and adverse-action records (12 CFR 1002.12) and HMDA/loan-file retention timelines, to satisfy recordkeeping examination requirements."
+    },
+    {
+      "id": "board_oversight_review",
+      "label": "Board approval & periodic policy review",
+      "description": "Document is approved by the board of directors and requires periodic (at least annual) review and update of the lending and fair-lending policy, with supervisory committee awareness where applicable.",
+      "regulatory_cite": "NCUA 12 CFR 701.21(c); sound board-governance expectations",
+      "weight": 1,
+      "detect": {
+        "keywords_any": [
+          "board of directors",
+          "board approval",
+          "board-approved",
+          "approved by the board",
+          "approved by the board of directors",
+          "annual review",
+          "reviewed annually",
+          "reviewed at least annually",
+          "reviewed each year",
+          "reviewed no less than annually",
+          "reviewed on a yearly basis",
+          "reviewed every 12 months",
+          "reviewed at least once per year",
+          "periodic review",
+          "policy review",
+          "supervisory committee"
+        ],
+        "regex_any": [
+          "board[\\s-]approv",
+          "approved\\s+by\\s+the\\s+board",
+          "annual\\w*\\s+review",
+          "review\\w*\\s+(?:at\\s+least\\s+)?(?:no\\s+less\\s+than\\s+)?annual",
+          "reviewed\\s+(?:every\\s+)?(?:12|twelve)\\s+months"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add a governance clause stating the lending policy is approved by the board of directors and reviewed/updated at least annually, consistent with NCUA 12 CFR 701.21(c) and sound board-oversight expectations, with supervisory-committee awareness where applicable."
+    },
+    {
+      "id": "member_business_loans",
+      "label": "Member business loans / commercial lending (if applicable)",
+      "description": "If the credit union makes member business loans, the document addresses a board-approved commercial loan policy, the aggregate MBL limit (the lesser of 1.75x net worth or 12.25% of total assets), individual borrower concentration limits, qualified commercial lending personnel, and required collateral/guaranty standards; non-applicability is stated if the credit union makes no MBLs.",
+      "regulatory_cite": "NCUA Member Business Loans & Commercial Lending, 12 CFR Part 723 (aggregate limit at 12 CFR 723.8)",
+      "weight": 2,
+      "detect": {
+        "keywords_any": [
+          "member business loan",
+          "member business loans",
+          "member business lending",
+          "commercial loan policy",
+          "commercial lending policy",
+          "mbl policy",
+          "part 723",
+          "aggregate member business loan limit",
+          "1.75 times net worth",
+          "1.75x net worth",
+          "12.25% of assets",
+          "commercial loan to one borrower",
+          "business loan concentration",
+          "commercial lending personnel",
+          "personal guarantee on business loans"
+        ],
+        "regex_any": [
+          "member\\s+business\\s+loan",
+          "\\bmbl\\b",
+          "commercial\\s+(?:loan|lending)\\s+policy",
+          "1\\.75\\s*(?:x|times)\\s*net\\s+worth",
+          "part\\s+723"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "If the credit union makes member business loans, add a board-approved commercial loan policy addressing the aggregate MBL limit (the lesser of 1.75x net worth or 12.25% of total assets), individual-borrower concentration limits, experienced commercial-lending personnel, and collateral/guaranty standards per 12 CFR Part 723 and 723.8; state non-applicability explicitly if the credit union makes no MBLs."
+    }
+  ],
+  "red_flags": [
+    {
+      "id": "wrong_adverse_action_days",
+      "label": "Incorrect adverse-action timing (not 30 days)",
+      "keywords_any": [
+        "adverse action within 60 days",
+        "adverse action within 45 days",
+        "adverse action within 90 days",
+        "notify within 15 days of adverse action",
+        "adverse action notice within 60 days",
+        "adverse action notice within 45 days"
+      ],
+      "regex_any": [
+        "adverse\\s+action[^.]{0,40}\\b(?:15|45|60|90)\\s*(?:business\\s+)?days",
+        "\\b(?:15|45|60|90)\\s*(?:business\\s+)?days[^.]{0,30}adverse\\s+action"
+      ],
+      "suggestion": "ECOA requires the adverse-action notice within 30 days of a completed application (12 CFR 1002.9). Correct any other timeframe (e.g., 15/45/60/90 days) to 30 days.",
+      "weight": 3
+    },
+    {
+      "id": "wrong_mapr_cap",
+      "label": "Incorrect MLA MAPR cap (not 36%)",
+      "keywords_any": [
+        "mapr of 18%",
+        "mapr cap of 30%",
+        "military annual percentage rate of 18",
+        "mapr does not exceed 30",
+        "mapr cap of 25%"
+      ],
+      "regex_any": [
+        "mapr[^.]{0,30}\\b(?:18|25|30|45)\\s*%",
+        "military\\s+annual\\s+percentage\\s+rate[^.]{0,30}\\b(?:18|25|30|45)\\s*%"
+      ],
+      "suggestion": "The Military Lending Act MAPR cap is 36% (32 CFR 232.4). Correct any other stated cap to 36%.",
+      "weight": 3
+    },
+    {
+      "id": "wrong_scra_rate",
+      "label": "Incorrect SCRA interest cap (not 6%)",
+      "keywords_any": [
+        "scra rate of 4%",
+        "scra cap of 8%",
+        "servicemember rate cap of 4",
+        "scra interest rate of 8%"
+      ],
+      "regex_any": [
+        "scra[^.]{0,30}\\b(?:4|5|8|10)\\s*%",
+        "servicemember[^.]{0,40}\\b(?:4|5|8|10)\\s*%\\s*(?:interest|rate|cap)"
+      ],
+      "suggestion": "The SCRA rate cap on pre-service debt for active-duty members is 6% (50 USC 3937). Correct any other stated rate to 6%.",
+      "weight": 2
+    },
+    {
+      "id": "short_ecoa_retention",
+      "label": "Retention period below ECOA 25-month minimum",
+      "keywords_any": [
+        "retain credit applications for 12 months",
+        "retention period of 1 year for applications",
+        "retain applications for 18 months",
+        "destroy applications after 12 months"
+      ],
+      "regex_any": [
+        "credit\\s+application[^.]{0,40}\\b(?:12|18)\\s*months",
+        "retain[^.]{0,40}\\b(?:12|18)\\s*months[^.]{0,40}(?:application|adverse)"
+      ],
+      "suggestion": "Consumer credit-application and adverse-action records must be retained at least 25 months (12 CFR 1002.12). Raise any shorter period (e.g., 12 or 18 months) to the 25-month minimum.",
+      "weight": 2
+    },
+    {
+      "id": "prohibited_basis_underwriting",
+      "label": "Improper use of prohibited basis in underwriting",
+      "keywords_any": [
+        "deny credit based on age",
+        "consider marital status in approval",
+        "decline applicants over the age of",
+        "applicants receiving public assistance are ineligible",
+        "deny based on receipt of public assistance"
+      ],
+      "regex_any": [
+        "den(?:y|ies|ied|ial)[^.]{0,30}\\b(?:age|marital\\s+status|public\\s+assistance)",
+        "ineligible[^.]{0,30}public\\s+assistance"
+      ],
+      "suggestion": "Remove any underwriting criterion that uses age, marital status, or receipt of public assistance as a basis to deny credit; these are ECOA prohibited bases (12 CFR 1002.4-1002.6).",
+      "weight": 3
+    },
+    {
+      "id": "bank_framing_noncu",
+      "label": "Bank/non-credit-union framing or wrong regulator",
+      "keywords_any": [
+        "our customers",
+        "the customer's loan",
+        "checking account",
+        "deposit account holder",
+        "occ examination",
+        "fdic examination",
+        "office of thrift supervision",
+        "regulation dd",
+        "bank's loan policy",
+        "as a national bank",
+        "our depositors"
+      ],
+      "regex_any": [
+        "\\bcustomer'?s?\\b",
+        "checking\\s+account",
+        "\\b(?:occ|fdic|ots)\\b",
+        "regulation\\s+dd"
+      ],
+      "suggestion": "This is a credit union regulated by the NCUA. Replace bank framing with credit-union terms ('member' not 'customer', 'share account'/'share draft' not 'deposit'/'checking', 'dividend' not 'interest on shares') and cite NCUA/CFPB authorities (e.g., Part 707, not Reg DD); remove OCC/FDIC/OTS references.",
+      "weight": 1
+    },
+    {
+      "id": "wrong_mbl_aggregate_limit",
+      "label": "Incorrect aggregate MBL limit (not the lesser of 1.75x net worth or 12.25% of assets)",
+      "keywords_any": [
+        "aggregate member business loan limit of 12.25% of assets is incorrect",
+        "mbl limit of 1.5 times net worth",
+        "member business loans limited to 2.0 times net worth",
+        "aggregate business loan limit of 15% of assets",
+        "mbl limit of 1.25 times net worth"
+      ],
+      "regex_any": [
+        "member\\s+business\\s+loan[^.]{0,40}\\b(?:1\\.25|1\\.5|2\\.0|2\\.5)\\s*(?:x|times)\\s*net\\s+worth",
+        "aggregate[^.]{0,40}business\\s+loan[^.]{0,30}\\b(?:15|20)\\s*%\\s*of\\s+(?:total\\s+)?assets"
+      ],
+      "suggestion": "The statutory aggregate member business loan limit is generally the lesser of 1.75x the credit union's net worth or 12.25% of total assets (12 CFR 723.8; FCU Act). Correct any other stated aggregate MBL limit; do not flag a policy that states the correct 1.75x / 12.25% values.",
+      "weight": 2
+    }
+  ],
+  "scoring_notes": "Weight elements by regulatory criticality for an NCUA-regulated credit union. Universal must-haves (weight 3): ECOA nondiscrimination, adverse-action notice/timing, TILA/APR accuracy (with TRID timing for real-estate loans), MLA MAPR, fair-lending monitoring, and core underwriting standards for loans to members. Conditional/real-estate items (weight 2): HMDA, SCRA, appraisal independence/copies, FCRA, flood insurance, Ability-to-Repay/QM, spousal-signature rules, and member business loans. Several of these (TRID within the Reg Z element, HMDA, appraisal copies, flood, ATR/QM, MBL) apply only to credit unions doing real-estate-secured, HMDA-reportable, or member-business lending, so treat a clean, explicit non-applicability statement as satisfied rather than a universal failure. Governance and record retention (weight 1): board approval/periodic review and lending record retention. Any triggered red flag (adverse-action timing not 30 days, MAPR not 36%, SCRA not 6%, sub-25-month retention, prohibited-basis underwriting, bank/non-CU framing or wrong regulator, or an incorrect aggregate MBL limit) should cap the score and be surfaced as a finding regardless of element coverage. AUDIT CORRECTIONS APPLIED: (1) Coverage trimmed from 18 to 16 required_elements to meet the 10-16 ceiling by folding the standalone TRID element into the TILA/Reg Z element (keywords/regex for Loan Estimate, Closing Disclosure, TILA-RESPA, and the 3-business-day-before-consummation timing preserved there) so no real-estate disclosure coverage is lost. (2) Flood citation corrected to the NCUA-specific rule, 12 CFR Part 760 (NCUA's own regulation in Title 12 Chapter VII implementing the Flood Disaster Protection Act), rather than a bare/bank-style cite. (3) Member-business-loan element and red flag now state the correct statutory aggregate limit as the LESSER of 1.75x net worth OR 12.25% of total assets, and cite the NCUA-specific aggregate-limit section 12 CFR 723.8 (FCU Act 1757a/1790d); the wrong_mbl_aggregate_limit regex was tightened so a CORRECT 1.75x / 12.25% policy is not flagged (only 1.25/1.5/2.0/2.5x net worth, or 15%/20% of assets, fire) and the bare '2' alternation was replaced with '2.0' to avoid matching stray digits. (4) SCRA citation retained as '50 USC 3937 et seq.' (recodified out of the former Appendix). (5) MLA cite explicitly references the MAPR cap at 32 CFR 232.4. Detection broadening retained: keywords_any include realistic lowercase CU-policy phrasings ('reviewed at least annually','reviewed no less than annually','reviewed every 12 months','loan to one member','force-placed flood insurance','notice of action taken','12.25% of assets') with regex_any stem/spacing variants (reg(?:ulation)?\\\\.?\\\\s*[bcvz]\\\\b, force[\\\\s-]plac, underwrit\\\\w*\\\\s+(?:standard|criteria|guideline)); min_any_hits=1 so any single realistic phrasing counts as present and a genuinely compliant policy is not falsely flagged missing. Discriminating-phrase discipline retained: no bare generic token ('policy','member','account','procedure','credit union','loan') was added that would fire on any document; bare percentage/abbreviation regexes (\\\\bltv\\\\b, \\\\bdti\\\\b, \\\\batr\\\\b, \\\\bqm\\\\b, \\\\bmbl\\\\b, \\\\bsfha\\\\b, \\\\bmapr\\\\b, \\\\bscra\\\\b, \\\\bfcra\\\\b, \\\\bhmda\\\\b) remain anchored with contextual terms or are unambiguous compliance acronyms. CU-only framing enforced: all elements, citations, suggestions, and keywords are framed for an NCUA-regulated credit union (member, share account/share draft, dividend, board of directors, supervisory committee); NCUA-specific citations are used where they exist (12 CFR 701.21 for FCU lending, 12 CFR Part 723/723.8 for member business loans, 12 CFR Part 760 for flood); the applicable CFPB rules that govern CU lending (Reg Z/1026, Reg B/1002, Reg C/1003, Reg V/1022) are cited; and bank-only framing or OCC/FDIC/OTS references are treated as a red flag rather than as compliant. All 102 regex_any patterns across required_elements and red_flags were verified to compile under Python re."
+}

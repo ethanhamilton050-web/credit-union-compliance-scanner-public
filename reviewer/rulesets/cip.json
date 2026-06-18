@@ -1,0 +1,813 @@
+{
+  "area_id": "cip",
+  "area_name": "Member Identification Program (CIP)",
+  "abbrev": "CIP",
+  "applicability": "core",
+  "regulatory_basis": [
+    "31 CFR 1020.220 (FinCEN Customer Identification Program rule — titled for banks but applicable to federally insured credit unions; implemented here as the credit union's Member Identification Program)",
+    "USA PATRIOT Act Section 326 (statutory basis for the CIP/MIP requirement)",
+    "31 CFR Part 1020 (FinCEN BSA rules applicable to credit unions, including CIP/MIP and recordkeeping)",
+    "12 CFR Part 748 (NCUA — Security Program, Suspicious Activity Reporting, and BSA compliance program for federally insured credit unions)",
+    "12 CFR 748.2 (NCUA — BSA compliance program: board-approved written program, designated BSA compliance officer, ongoing training, and independent testing)",
+    "12 CFR 748.1(c) (NCUA — Suspicious Activity Report filing requirement and timing for credit unions)",
+    "31 CFR 1010.230 (FinCEN Customer/Member Due Diligence and Beneficial Ownership rule for legal entity members)",
+    "31 CFR 1010.311 (FinCEN — Currency Transaction Report filing threshold)",
+    "FFIEC BSA/AML Examination Manual — Customer Identification Program (applied to the credit union's Member Identification Program); NCUA Examiner's Guide, Customer or Member Identification Program"
+  ],
+  "doc_match": {
+    "filename_keywords": [
+      "cip",
+      "customer identification",
+      "member identification",
+      "identification program",
+      "id program",
+      "mip",
+      "bsa",
+      "aml",
+      "bsa/aml",
+      "kyc",
+      "kym",
+      "account opening",
+      "new member",
+      "membership application"
+    ],
+    "content_keywords": [
+      "member identification program",
+      "customer identification program",
+      "31 cfr 1020.220",
+      "section 326",
+      "usa patriot act",
+      "identity verification",
+      "verify the identity",
+      "verify the identity of each member",
+      "documentary verification",
+      "non-documentary verification",
+      "nondocumentary verification",
+      "government list",
+      "true identity",
+      "reasonable belief",
+      "taxpayer identification number",
+      "before opening an account",
+      "opening a share account",
+      "membership application"
+    ],
+    "min_content_hits": 3
+  },
+  "required_elements": [
+    {
+      "id": "board_approval",
+      "label": "Written CIP/MIP approved by the board of directors and incorporated into the BSA/AML program",
+      "description": "The Member Identification Program must be a written program that is approved by the credit union's board of directors (or equivalent governing body) and incorporated into the credit union's broader BSA/AML compliance program.",
+      "regulatory_cite": "31 CFR 1020.220(a)(1); 12 CFR 748.2(b)(1)",
+      "weight": 3,
+      "detect": {
+        "keywords_any": [
+          "board of directors",
+          "board-approved",
+          "board approved",
+          "approved by the board",
+          "approved by the board of directors",
+          "board approval",
+          "adopted by the board",
+          "ratified by the board",
+          "approved by the supervisory committee",
+          "reviewed and approved by the board",
+          "written program",
+          "written customer identification program",
+          "written member identification program",
+          "this written cip",
+          "this written mip",
+          "this written program",
+          "part of the bsa",
+          "part of the bsa/aml program",
+          "incorporated into the credit union's bsa",
+          "incorporated into the bsa/aml compliance program",
+          "component of the bsa/aml program",
+          "part of the credit union's bsa/aml",
+          "bsa/aml compliance program",
+          "within the credit union's bsa program"
+        ],
+        "keywords_all": [],
+        "regex_any": [
+          "\\bboard\\b.{0,25}\\b(approv|adopt|ratif|director)",
+          "\\bwritten\\b.{0,30}\\b(cip|mip|customer identification|member identification|identification)\\b.{0,20}\\bprogram\\b",
+          "\\b(part|component|incorporated)\\b.{0,30}\\bbsa"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "State explicitly that the Member Identification Program (CIP) is a written program approved by the credit union's board of directors and incorporated as part of the credit union's BSA/AML compliance program, per 31 CFR 1020.220(a)(1) and 12 CFR 748.2(b)(1)."
+    },
+    {
+      "id": "min_identifying_info",
+      "label": "Minimum identifying information collected (name, DOB, address, ID/TIN number)",
+      "description": "Before opening an account, the program must require collecting at a minimum the member's name, date of birth (for individuals), a residential or business street address, and an identification number (for U.S. persons, a taxpayer identification number such as an SSN/EIN).",
+      "regulatory_cite": "31 CFR 1020.220(a)(2)(i)(A)",
+      "weight": 3,
+      "detect": {
+        "keywords_any": [
+          "name, date of birth, address",
+          "name, address, date of birth",
+          "name, date of birth, and address",
+          "minimum identifying information",
+          "required identifying information",
+          "four pieces of identifying information",
+          "name, dob, address",
+          "date of birth for individuals",
+          "residential or business street address",
+          "residential street address",
+          "business street address",
+          "street address",
+          "physical address",
+          "taxpayer identification number",
+          "identification number",
+          "social security number",
+          "ssn",
+          "employer identification number",
+          "ein",
+          "name, address, dob and identification",
+          "the member's name",
+          "legal name",
+          "full legal name",
+          "collect the following information",
+          "obtain the following information",
+          "prior to opening an account",
+          "before opening a share account"
+        ],
+        "keywords_all": [],
+        "regex_any": [
+          "\\bname\\b.{0,60}\\b(date of birth|dob)\\b.{0,80}\\baddress\\b",
+          "\\b(tin|ssn|ein|taxpayer identification number|social security number|employer identification number)\\b",
+          "\\bdate of birth\\b",
+          "\\bstreet address\\b"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add an explicit requirement that, before opening any account (including a share or share draft account), the credit union collect at a minimum the member's name, date of birth (for individuals), a residential or business street address, and an identification number (SSN/EIN/TIN for U.S. persons), per 31 CFR 1020.220(a)(2)(i)(A)."
+    },
+    {
+      "id": "identity_verification_general",
+      "label": "Risk-based procedures to verify member identity within a reasonable time",
+      "description": "The program must include risk-based procedures for verifying the identity of each member to the extent reasonable and practicable within a reasonable time after account opening, so the credit union can form a reasonable belief that it knows the true identity of each member.",
+      "regulatory_cite": "31 CFR 1020.220(a)(2)(ii)",
+      "weight": 3,
+      "detect": {
+        "keywords_any": [
+          "verify the identity",
+          "verify the identity of each member",
+          "verify the identity of each",
+          "verify the identity of every member",
+          "verifying the identity",
+          "verify each member's identity",
+          "verify the member's identity",
+          "verify the identity of the account holder",
+          "reasonable belief",
+          "reasonable belief that it knows",
+          "reasonable belief that the credit union knows",
+          "form a reasonable belief",
+          "forms a reasonable belief",
+          "true identity",
+          "true identity of each member",
+          "knows the true identity",
+          "within a reasonable time",
+          "within a reasonable time after the account is opened",
+          "within a reasonable period of time",
+          "risk-based procedures",
+          "risk based procedures",
+          "risk-based identity verification",
+          "reasonable and practicable",
+          "to the extent reasonable and practicable"
+        ],
+        "keywords_all": [],
+        "regex_any": [
+          "\\b(verify|verifying|verification of)\\b.{0,30}\\bidentity\\b",
+          "\\breasonable belief\\b",
+          "\\btrue identity\\b",
+          "\\brisk[- ]based\\b.{0,30}\\b(procedure|verification)"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add risk-based identity verification procedures that allow the credit union to form a reasonable belief that it knows the true identity of each member, completed within a reasonable time after account opening, per 31 CFR 1020.220(a)(2)(ii)."
+    },
+    {
+      "id": "documentary_verification",
+      "label": "Documentary verification methods (unexpired government-issued photo ID)",
+      "description": "The program must describe documentary methods of verification, such as reviewing an unexpired government-issued identification evidencing nationality or residence and bearing a photograph (e.g., driver's license or passport).",
+      "regulatory_cite": "31 CFR 1020.220(a)(2)(ii)(A)",
+      "weight": 3,
+      "detect": {
+        "keywords_any": [
+          "documentary verification",
+          "documentary method",
+          "documentary methods of verification",
+          "verify identity through documents",
+          "verify through documentary means",
+          "government-issued",
+          "government issued identification",
+          "government-issued photo id",
+          "government-issued identification document",
+          "unexpired",
+          "unexpired government-issued",
+          "unexpired identification",
+          "driver's license",
+          "drivers license",
+          "driver license",
+          "state-issued id",
+          "state-issued identification",
+          "state identification card",
+          "passport",
+          "u.s. passport",
+          "military id",
+          "permanent resident card",
+          "photo id",
+          "photo identification",
+          "bearing a photograph",
+          "evidencing nationality or residence",
+          "identification document",
+          "examine the identification",
+          "review of identification documents"
+        ],
+        "keywords_all": [],
+        "regex_any": [
+          "\\bunexpired\\b.{0,40}\\b(id|identification|license|passport|document)\\b",
+          "\\b(driver'?s? licen[cs]e|passport|government[- ]issued (id|identification|photo))\\b",
+          "\\bphoto(graph)?\\b.{0,20}\\b(id|identification)\\b"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add documentary verification procedures specifying review of an unexpired government-issued identification bearing a photograph (e.g., driver's license or passport) that evidences nationality or residence, per 31 CFR 1020.220(a)(2)(ii)(A)."
+    },
+    {
+      "id": "nondocumentary_verification",
+      "label": "Non-documentary verification methods",
+      "description": "The program must describe non-documentary verification methods (e.g., contacting the member, comparing information to a consumer reporting agency/credit bureau or independent public/third-party database, checking references with another financial institution or credit union) and when they are used (e.g., ID not present, member does not appear in person, or doubt about documents).",
+      "regulatory_cite": "31 CFR 1020.220(a)(2)(ii)(B)",
+      "weight": 3,
+      "detect": {
+        "keywords_any": [
+          "non-documentary",
+          "nondocumentary",
+          "non documentary",
+          "non-documentary verification",
+          "non-documentary method",
+          "non-documentary means",
+          "consumer reporting agency",
+          "credit bureau",
+          "credit report",
+          "public database",
+          "third-party database",
+          "third party database",
+          "independent source",
+          "independent third-party",
+          "independent public source",
+          "contacting the member",
+          "contact the member",
+          "contacting the account holder",
+          "checking references",
+          "checking references with another financial institution",
+          "checking references with another credit union",
+          "verifying information through",
+          "comparing information obtained",
+          "lexisnexis",
+          "chexsystems",
+          "telephone verification",
+          "verify through a database"
+        ],
+        "keywords_all": [],
+        "regex_any": [
+          "\\bnon[- ]?documentary\\b",
+          "\\b(credit bureau|consumer reporting agency|third[- ]party database|public database)\\b",
+          "\\bcontact(ing)?\\b.{0,20}\\b(the member|the account holder)\\b"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add non-documentary verification procedures (e.g., contacting the member, comparing data to a credit bureau or independent third-party database, checking references with another credit union or financial institution) and specify when they apply, such as when the member does not appear in person or ID cannot be examined, per 31 CFR 1020.220(a)(2)(ii)(B)."
+    },
+    {
+      "id": "lack_of_verification",
+      "label": "Procedures when identity cannot be verified",
+      "description": "The program must specify what the credit union will do when it cannot form a reasonable belief that it knows the true identity of a member: when an account will not be opened, terms under which a member may use an account while verification is pending, when the account will be closed, and whether and when to file a SAR.",
+      "regulatory_cite": "31 CFR 1020.220(a)(2)(iii)",
+      "weight": 3,
+      "detect": {
+        "keywords_any": [
+          "cannot be verified",
+          "unable to verify",
+          "identity cannot be verified",
+          "cannot verify the identity",
+          "when the credit union cannot form",
+          "cannot form a reasonable belief",
+          "not open the account",
+          "will not open the account",
+          "account will not be opened",
+          "decline to open the account",
+          "deny membership",
+          "close the account",
+          "close the share account",
+          "fail to verify",
+          "fails to verify",
+          "lack of verification",
+          "when verification is not successful",
+          "when verification cannot be completed",
+          "restrict the account",
+          "limit account activity pending verification",
+          "file a sar",
+          "file a suspicious activity report",
+          "suspicious activity report",
+          "consider filing a sar"
+        ],
+        "keywords_all": [],
+        "regex_any": [
+          "\\b(cannot|can not|unable to|fail(s|ed)? to|not able to)\\b.{0,30}\\bverif",
+          "\\b(close|not open|will not open|decline to open|restrict)\\b.{0,30}\\b(account|membership)\\b",
+          "\\bfile\\b.{0,15}\\bsar\\b"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add lack-of-verification procedures stating when an account will not be opened, the terms (if any) under which a member may use an account while identity is being verified, when an unverifiable account will be closed, and when a SAR will be considered, per 31 CFR 1020.220(a)(2)(iii)."
+    },
+    {
+      "id": "recordkeeping_retention",
+      "label": "Recordkeeping and 5-year retention of CIP records",
+      "description": "The program must require retaining the identifying information obtained at account opening for 5 years after the account is closed, and retaining for 5 years after the record is made a description of any document relied on, the methods and results of any non-documentary verification, and the resolution of any discrepancy.",
+      "regulatory_cite": "31 CFR 1020.220(a)(3); identifying information per (a)(3)(i)(A) (5 years after account closed) and document/method/discrepancy records per (a)(3)(i)(B)-(D) (5 years after record made), retention timing per (a)(3)(ii)",
+      "weight": 3,
+      "detect": {
+        "keywords_any": [
+          "recordkeeping",
+          "record keeping",
+          "record retention",
+          "retention period",
+          "retention of records",
+          "retain records",
+          "five years",
+          "5 years",
+          "for five years",
+          "for a period of five years",
+          "five (5) years",
+          "after the account is closed",
+          "five years after the account is closed",
+          "five years after the record is made",
+          "records of all identifying information",
+          "description of any document",
+          "description of the document relied",
+          "resolution of any discrepancy",
+          "methods and results",
+          "methods and results of any verification"
+        ],
+        "keywords_all": [],
+        "regex_any": [
+          "\\bfive\\s*\\(?5?\\)?\\s*years\\b",
+          "\\b5\\s*years\\b",
+          "retain.{0,40}\\b(5|five)\\s*years\\b",
+          "\\b(5|five)\\s*years\\b.{0,40}(after|following).{0,20}\\b(account|record)"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add recordkeeping procedures requiring retention of identifying information for 5 years after the account is closed (per 31 CFR 1020.220(a)(3)(i)(A)), and retention for 5 years after the record is made of any document relied upon, the methods/results of non-documentary verification, and the resolution of any discrepancy (per (a)(3)(i)(B)-(D))."
+    },
+    {
+      "id": "government_list_comparison",
+      "label": "Comparison against government lists (e.g., OFAC/designated terrorist lists)",
+      "description": "The program must include procedures for determining whether a member appears on any list of known or suspected terrorists or terrorist organizations issued by a federal government agency and designated as such by Treasury, within a reasonable time after account opening, and following any associated federal directives.",
+      "regulatory_cite": "31 CFR 1020.220(a)(4)",
+      "weight": 3,
+      "detect": {
+        "keywords_any": [
+          "government list",
+          "government-issued list",
+          "list of known or suspected terrorists",
+          "known or suspected terrorists",
+          "terrorist organizations",
+          "ofac",
+          "ofac screening",
+          "office of foreign assets control",
+          "sdn list",
+          "specially designated nationals",
+          "specially designated nationals list",
+          "314(a)",
+          "314a",
+          "section 314(a)",
+          "designated by treasury",
+          "designated by the department of the treasury",
+          "screening against",
+          "screen the member against",
+          "screened against government lists",
+          "watch list",
+          "watchlist",
+          "sanctions list",
+          "sanctions screening"
+        ],
+        "keywords_all": [],
+        "regex_any": [
+          "\\bofac\\b",
+          "\\b314\\s*\\(?a\\)?\\b",
+          "\\b(known or suspected )?terrorist\\b.{0,30}\\blist",
+          "\\b(sdn|specially designated nationals|sanctions)\\b.{0,15}\\blist"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add procedures for screening members against any government list of known or suspected terrorists/terrorist organizations (including OFAC SDN list screening) within a reasonable time of account opening and complying with any associated federal directives, per 31 CFR 1020.220(a)(4)."
+    },
+    {
+      "id": "member_notice",
+      "label": "Adequate member notice that identifying information is collected",
+      "description": "The program must provide members with adequate notice, before opening an account, that the credit union is requesting information to verify their identity (generally a posted notice and/or account-opening disclosure referencing the USA PATRIOT Act).",
+      "regulatory_cite": "31 CFR 1020.220(a)(5)",
+      "weight": 2,
+      "detect": {
+        "keywords_any": [
+          "adequate notice",
+          "member notice",
+          "notice to members",
+          "notice to the member",
+          "notice to new members",
+          "provide members with notice",
+          "important information about procedures for opening",
+          "important information about procedures",
+          "requesting information to verify",
+          "request information to verify your identity",
+          "usa patriot act",
+          "to help the government fight",
+          "to help the government fight the funding of terrorism",
+          "posted notice",
+          "lobby notice",
+          "provide notice",
+          "notice that the credit union is requesting",
+          "patriot act notice",
+          "account-opening disclosure"
+        ],
+        "keywords_all": [],
+        "regex_any": [
+          "\\b(adequate|provide|provides|posted|lobby|give)\\b.{0,20}\\bnotice\\b",
+          "\\busa patriot act\\b",
+          "\\bto help the government fight\\b"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add an adequate-notice provision requiring that members be notified (e.g., posted lobby notice and/or account-opening disclosure referencing the USA PATRIOT Act) that the credit union is requesting information to verify their identity, per 31 CFR 1020.220(a)(5)."
+    },
+    {
+      "id": "reliance_on_other_fi",
+      "label": "Reliance on another financial institution (optional reliance provision)",
+      "description": "If the credit union relies on another financial institution to perform any part of CIP, the program should set the conditions: reliance is reasonable, the other party is subject to a BSA/AML program and regulated by a Federal functional regulator, and the reliance is documented by contract and annual certification.",
+      "regulatory_cite": "31 CFR 1020.220(a)(6)",
+      "weight": 2,
+      "detect": {
+        "keywords_any": [
+          "reliance on another",
+          "rely on another financial institution",
+          "rely on another credit union",
+          "reliance provision",
+          "reliance arrangement",
+          "contract and annual certification",
+          "annual certification",
+          "another financial institution to perform",
+          "another credit union to perform",
+          "reasonable to rely",
+          "reasonable reliance",
+          "federal functional regulator",
+          "subject to a bsa/aml program",
+          "documented by contract"
+        ],
+        "keywords_all": [],
+        "regex_any": [
+          "\\brelian(ce|t)\\b.{0,40}\\b(financial institution|credit union|another|third party)\\b",
+          "\\bannual certification\\b",
+          "\\brely on\\b.{0,30}\\b(financial institution|credit union)\\b"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "If the credit union relies on a third party to perform any part of CIP, add a reliance provision requiring that reliance be reasonable, that the other party be subject to a BSA/AML program and regulated by a Federal functional regulator, and that the arrangement be documented by contract and annual certification, per 31 CFR 1020.220(a)(6)."
+    },
+    {
+      "id": "tin_application_pending",
+      "label": "Handling members who have applied for but not received a TIN",
+      "description": "For a member who has applied for, but not yet received, a taxpayer identification number, the program should require confirming that the application was filed before the account is opened and obtaining the TIN within a reasonable time after the account is opened.",
+      "regulatory_cite": "31 CFR 1020.220(a)(2)(i)(B)",
+      "weight": 1,
+      "detect": {
+        "keywords_any": [
+          "applied for",
+          "applied for a tin",
+          "applied for but not",
+          "applied for but not yet received",
+          "application for a taxpayer identification",
+          "application for a tin",
+          "pending tin",
+          "tin is pending",
+          "evidence of application",
+          "has not yet received",
+          "not yet received a tin",
+          "tin application",
+          "confirm the application was filed",
+          "obtain the tin within a reasonable time"
+        ],
+        "keywords_all": [],
+        "regex_any": [
+          "applied for.{0,40}\\b(tin|taxpayer identification number|ein|ssn)\\b",
+          "\\b(tin|taxpayer identification number|ein|ssn)\\b.{0,30}(pending|not yet received|applied for)"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add a procedure for members who have applied for but not yet received a TIN: confirm the application was filed before opening the account, and obtain the TIN within a reasonable time after the account is opened, per 31 CFR 1020.220(a)(2)(i)(B)."
+    },
+    {
+      "id": "definition_of_account_member",
+      "label": "Definitions of 'account' and 'member' and applicability scope",
+      "description": "The program should define what constitutes an 'account' and a 'member' under the rule, including which relationships trigger CIP and applicable exclusions (e.g., existing members, accounts acquired through merger or acquisition).",
+      "regulatory_cite": "31 CFR 1020.220(a)(2)(i); 31 CFR 1010.100",
+      "weight": 1,
+      "detect": {
+        "keywords_any": [
+          "definition of account",
+          "account means",
+          "account is defined",
+          "member means",
+          "definition of member",
+          "for purposes of this program",
+          "for purposes of this cip",
+          "new account",
+          "new member",
+          "each new member",
+          "each new account",
+          "applies to each new member",
+          "scope of the program",
+          "scope of this program",
+          "does not include",
+          "existing member",
+          "existing members are not subject",
+          "accounts acquired through merger"
+        ],
+        "keywords_all": [],
+        "regex_any": [
+          "\\b(account|member)\\s+means\\b",
+          "\\b(account|member)\\s+is\\s+defined\\b",
+          "\\bnew (account|member)\\b",
+          "\\bfor purposes of this (program|cip|mip)\\b"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add definitions clarifying what constitutes an 'account' and a 'member' for CIP purposes and the scope/exclusions of coverage (e.g., new vs. existing members, accounts acquired through merger), consistent with 31 CFR 1020.220(a)(2)(i) and the definitions in 31 CFR 1010.100."
+    },
+    {
+      "id": "responsible_officer_oversight",
+      "label": "Designated BSA officer responsibility, training, and independent testing of CIP",
+      "description": "The program should assign responsibility for CIP administration and oversight to the designated BSA compliance officer and address staff training and independent testing/audit of the CIP (e.g., by the supervisory committee or an independent party).",
+      "regulatory_cite": "12 CFR 748.2(b)(2)-(4); FFIEC BSA/AML Examination Manual",
+      "weight": 2,
+      "detect": {
+        "keywords_any": [
+          "bsa compliance officer",
+          "bsa officer",
+          "bsa/aml officer",
+          "designated bsa compliance officer",
+          "compliance officer",
+          "responsible for the administration",
+          "responsible for administering the cip",
+          "designated to oversee",
+          "responsible for ensuring compliance",
+          "independent testing",
+          "independent test",
+          "independent audit",
+          "audited by the supervisory committee",
+          "supervisory committee review",
+          "annual training",
+          "ongoing training",
+          "staff training",
+          "employee training",
+          "training of staff"
+        ],
+        "keywords_all": [],
+        "regex_any": [
+          "\\bbsa\\b.{0,20}\\b(compliance )?officer\\b",
+          "\\bindependent (testing|test|audit)\\b",
+          "\\bsupervisory committee\\b.{0,25}\\b(audit|review|test)",
+          "\\b(staff|employee|annual|ongoing)\\b.{0,10}\\btraining\\b"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Assign responsibility for administering and overseeing the CIP to the designated BSA compliance officer, and reference periodic staff training and independent testing of the CIP (e.g., by the supervisory committee or an independent party), consistent with 12 CFR 748.2(b)(2)-(4) and the FFIEC BSA/AML Examination Manual."
+    },
+    {
+      "id": "discrepancy_resolution",
+      "label": "Resolving discrepancies in identifying information",
+      "description": "The program should describe how the credit union resolves any discrepancy between the identifying information a member provides and the results of verification, and how that resolution is documented.",
+      "regulatory_cite": "31 CFR 1020.220(a)(2)(ii); recordkeeping of the resolution per 31 CFR 1020.220(a)(3)(i)(D)",
+      "weight": 1,
+      "detect": {
+        "keywords_any": [
+          "resolve any discrepancy",
+          "resolve discrepancies",
+          "resolution of any discrepancy",
+          "resolving discrepancies",
+          "conflicting information",
+          "inconsistent information",
+          "investigate the discrepancy",
+          "discrepancies between",
+          "discrepancy between the information",
+          "document the resolution",
+          "address discrepancies"
+        ],
+        "keywords_all": [],
+        "regex_any": [
+          "\\bresolv\\w*\\b.{0,30}\\bdiscrepanc(y|ies)\\b",
+          "\\bdiscrepanc(y|ies)\\b.{0,30}\\bresolv",
+          "\\b(conflicting|inconsistent)\\b.{0,20}\\binformation\\b"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add procedures for identifying and resolving discrepancies between the information a member provides and the results of verification, and for documenting that resolution, consistent with 31 CFR 1020.220(a)(2)(ii) and the recordkeeping requirement at (a)(3)(i)(D)."
+    },
+    {
+      "id": "cdd_beneficial_owner_link",
+      "label": "Linkage to CDD / beneficial ownership for legal entity members",
+      "description": "For legal entity members, the program should reference the related Customer/Member Due Diligence and beneficial ownership requirements (identifying and verifying each individual owning 25% or more and one control person) under 31 CFR 1010.230.",
+      "regulatory_cite": "31 CFR 1010.230 (Beneficial Ownership / CDD Rule)",
+      "weight": 1,
+      "detect": {
+        "keywords_any": [
+          "beneficial owner",
+          "beneficial ownership",
+          "beneficial owners of legal entity",
+          "legal entity customer",
+          "legal entity member",
+          "customer due diligence",
+          "member due diligence",
+          "cdd rule",
+          "cdd",
+          "1010.230",
+          "controlling individual",
+          "control prong",
+          "ownership prong",
+          "25 percent",
+          "25%",
+          "certify the beneficial owners",
+          "identify and verify the beneficial owners"
+        ],
+        "keywords_all": [],
+        "regex_any": [
+          "\\bbeneficial owner(s|ship)?\\b",
+          "\\b1010\\.230\\b",
+          "\\b(customer|member) due diligence\\b",
+          "\\blegal entity (customer|member)\\b"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add a reference linking the CIP to the Customer/Member Due Diligence and beneficial ownership requirements for legal entity members (identifying and verifying each individual owning 25% or more and at least one control person), per 31 CFR 1010.230."
+    }
+  ],
+  "red_flags": [
+    {
+      "id": "wrong_retention_period",
+      "label": "CIP record retention stated as less than 5 years",
+      "suggestion": "Correct the retention period: CIP records must be retained for 5 years after the account is closed (identifying info, 31 CFR 1020.220(a)(3)(i)(A)) or 5 years after the record is made (verification records, (a)(3)(i)(B)-(D)). Periods under 5 years are non-compliant.",
+      "weight": 3,
+      "keywords_any": [
+        "retain for one year",
+        "retain for two years",
+        "retain for three years",
+        "retain for four years",
+        "retained for 1 year",
+        "retained for 2 years",
+        "retained for 3 years",
+        "retained for 4 years",
+        "one-year retention",
+        "two-year retention",
+        "three-year retention",
+        "four-year retention",
+        "retain records for 4 years"
+      ],
+      "regex_any": [
+        "retain(ed)?\\s+(records\\s+)?(for\\s+)?(one|two|three|four|1|2|3|4)\\s*year",
+        "retention\\s+period\\s+of\\s+(one|two|three|four|1|2|3|4)\\s*year"
+      ]
+    },
+    {
+      "id": "wrong_ctr_threshold",
+      "label": "CTR currency threshold stated as a value other than $10,000",
+      "suggestion": "Correct the CTR threshold: Currency Transaction Reports are required for cash transactions aggregating more than $10,000 in a business day, per 31 CFR 1010.311. Any other threshold is incorrect.",
+      "weight": 2,
+      "keywords_any": [
+        "ctr threshold of $3,000",
+        "ctr threshold of $5,000",
+        "ctr threshold of $25,000",
+        "currency transaction report for transactions over $5,000",
+        "report cash transactions over $5,000",
+        "report cash transactions over $3,000"
+      ],
+      "regex_any": [
+        "currency transaction report.{0,40}\\$(3,000|5,000|15,000|25,000|3000|5000|15000|25000)\\b",
+        "\\bctr\\b.{0,30}\\$(3,000|5,000|25,000|3000|5000|25000)\\b"
+      ]
+    },
+    {
+      "id": "wrong_ofac_blocked_report_deadline",
+      "label": "OFAC blocked/rejected transaction report deadline stated as other than 10 business days",
+      "suggestion": "Correct the OFAC reporting deadline: blocked and rejected transactions must be reported to OFAC within 10 business days, per 31 CFR 501.603 and 501.604. A different deadline is incorrect.",
+      "weight": 2,
+      "keywords_any": [
+        "report to ofac within 30 days",
+        "report to ofac within 15 days",
+        "ofac report within 5 days",
+        "report blocked transactions within 30 days",
+        "ofac within 20 business days"
+      ],
+      "regex_any": [
+        "ofac.{0,40}within\\s+(5|15|20|30|45|60)\\s*(business\\s*)?days",
+        "blocked.{0,40}within\\s+(5|15|20|30|45|60)\\s*(business\\s*)?days"
+      ]
+    },
+    {
+      "id": "wrong_sar_filing_deadline",
+      "label": "SAR filing deadline stated as other than 30 days (60 with no suspect)",
+      "suggestion": "Correct the SAR filing deadline: a SAR must generally be filed within 30 calendar days of initial detection of facts that may constitute a basis for filing (up to 60 days if no suspect is identified), per 12 CFR 748.1(c) and 31 CFR 1020.320. Other deadlines are incorrect.",
+      "weight": 2,
+      "keywords_any": [
+        "file a sar within 15 days",
+        "sar within 10 days",
+        "sar must be filed within 45 days",
+        "suspicious activity report within 90 days",
+        "sar within 14 days"
+      ],
+      "regex_any": [
+        "\\bsar\\b.{0,40}within\\s+(10|14|15|45|90)\\s*(calendar\\s*)?days",
+        "suspicious activity report.{0,40}within\\s+(10|14|15|45|90)\\s*(calendar\\s*)?days"
+      ]
+    },
+    {
+      "id": "expired_id_allowed",
+      "label": "Policy explicitly accepts expired identification",
+      "suggestion": "Documentary verification should rely on an unexpired government-issued photo ID (31 CFR 1020.220(a)(2)(ii)(A)). Remove any language permitting expired identification as primary documentary evidence.",
+      "weight": 2,
+      "keywords_any": [
+        "expired identification is acceptable",
+        "expired id is acceptable",
+        "accept expired",
+        "expired license may be used",
+        "expired identification may be accepted",
+        "expired driver's license is acceptable"
+      ],
+      "regex_any": [
+        "accept(s|ed|able)?\\s+expired\\s+(id|identification|license|passport)"
+      ]
+    },
+    {
+      "id": "no_dob_for_individuals",
+      "label": "Explicitly omits date of birth for individual members",
+      "suggestion": "Date of birth is a mandatory minimum data element for individual members under 31 CFR 1020.220(a)(2)(i)(A). Remove any statement that DOB is optional or not collected for individuals.",
+      "weight": 2,
+      "keywords_any": [
+        "date of birth is optional",
+        "do not collect date of birth",
+        "dob is not required",
+        "date of birth not required",
+        "date of birth is not collected"
+      ],
+      "regex_any": [
+        "date of birth\\s+(is\\s+)?(optional|not\\s+required|not\\s+collected)",
+        "\\bdob\\b\\s+(is\\s+)?(optional|not\\s+required|not\\s+collected)"
+      ]
+    },
+    {
+      "id": "bank_only_framing",
+      "label": "Uses bank/customer framing or names a bank regulator (OCC/FDIC/OTS/Federal Reserve) instead of NCUA/credit union",
+      "suggestion": "Reframe the program for a credit union supervised by the NCUA: use 'member' (not 'customer'), 'share/share draft account' (not 'deposit/checking'), 'dividend' (not 'interest' on shares), and 'board of directors/supervisory committee'. Replace any OCC/FDIC/OTS/'the Bank' references with NCUA / 'the credit union'. The CIP rule still applies via 31 CFR 1020.220, but the supervisory framework is NCUA (12 CFR Part 748).",
+      "weight": 1,
+      "keywords_any": [
+        "occ",
+        "office of the comptroller of the currency",
+        "fdic",
+        "federal deposit insurance corporation",
+        "office of thrift supervision",
+        "the bank's policy",
+        "this bank",
+        "our bank",
+        "bank's board",
+        "checking account",
+        "savings account customer",
+        "depositor"
+      ],
+      "regex_any": [
+        "\\b(occ|fdic|ots)\\b",
+        "\\bthe bank('s)?\\b",
+        "\\boffice of the comptroller\\b",
+        "\\boffice of thrift supervision\\b"
+      ]
+    },
+    {
+      "id": "outdated_part_103_citation",
+      "label": "Cites obsolete 31 CFR Part 103 instead of current Chapter X (1020.x)",
+      "suggestion": "Update regulatory citations from the obsolete 31 CFR Part 103 to the current FinCEN Chapter X structure; the CIP rule is now codified at 31 CFR 1020.220.",
+      "weight": 1,
+      "keywords_any": [
+        "31 cfr 103.121",
+        "31 cfr part 103",
+        "section 103.121"
+      ],
+      "regex_any": [
+        "31\\s*cfr\\s*(part\\s*)?103\\b"
+      ]
+    }
+  ],
+  "scoring_notes": "Weight each detected required element by its weight (3 = core 31 CFR 1020.220 mandates, 2 = important program/structural items, 1 = supporting detail) and compute completeness as the weighted fraction of elements detected. The weight-3 mandates (written board-approved CIP/MIP, minimum identifying information, risk-based identity verification, documentary and non-documentary methods, lack-of-verification procedures, government-list comparison, and 5-year recordkeeping/retention) should dominate the score; a document missing any of these is materially deficient regardless of other coverage. Subtract red-flag penalties (scaled by weight) for outdated or incorrect content, since wrong thresholds/deadlines (CTR more than $10,000 per 31 CFR 1010.311, OFAC 10 business days, SAR 30 days / 60 with no suspect per 12 CFR 748.1(c), 5-year retention) or obsolete Part 103 citations indicate a stale or erroneous policy even when topically complete. CREDIT-UNION FRAMING: this checklist is for a federally insured credit union supervised by the NCUA; the supervisory anchor is 12 CFR Part 748 (BSA program, designated BSA officer, training, independent testing; SAR timing at 748.1(c)) while the substantive CIP mandates flow from 31 CFR 1020.220 and USA PATRIOT Act Section 326. Detection keywords are written to match how real CU policies are worded (member, share/share draft account, supervisory committee, board of directors), but also tolerate 'account holder' and residual 'customer' wording that appears in vendor templates (the rule itself is bank-titled, so 'customer identification program' commonly survives in CU policies); the bank_only_framing red flag (weight 1) flags policies that still carry OCC/FDIC/OTS or 'the Bank' framing so they can be reframed for the NCUA without auto-failing an otherwise compliant program. min_any_hits is set to 1 for every element so any single realistic phrasing counts the element as present, reducing false 'missing' findings on genuinely compliant CU policies. CITATION ACCURACY (corrected from the prior draft): the recordkeeping subsection labels 31 CFR 1020.220(a)(3)(i)(A) through (D) are REAL and current — (a)(3)(i)(A) covers identifying information (retained 5 years after the account is closed), and (a)(3)(i)(B), (C), and (D) cover the description of any document relied on, the methods/results of verification, and the resolution of any substantive discrepancy (each retained 5 years after the record is made, with retention timing at (a)(3)(ii)). The earlier note that these subsections were 'invented' was incorrect and has been removed; only deeper fabricated labels such as (a)(2)(ii)(A)(1) or (a)(2)(i)(A)(4) (which do not exist in the regulation) should be treated as invented. All cited subsections in this ruleset — (a)(1), (a)(2)(i)(A), (a)(2)(i)(B), (a)(2)(ii), (a)(2)(ii)(A), (a)(2)(ii)(B), (a)(2)(iii), (a)(3) with (a)(3)(i)(A)-(D), (a)(4), (a)(5), and (a)(6) — match the actual structure of 31 CFR 1020.220, and 31 CFR 1010.230 (beneficial ownership; 25% ownership prong plus one control person) is correctly cited for legal entity members."
+}

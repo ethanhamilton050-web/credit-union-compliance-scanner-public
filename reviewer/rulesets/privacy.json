@@ -1,0 +1,776 @@
+{
+  "area_id": "privacy",
+  "area_name": "Privacy of Member/Consumer Financial Information (GLBA / NCUA 12 CFR Part 716 / Regulation P)",
+  "abbrev": "Privacy",
+  "applicability": "core",
+  "regulatory_basis": [
+    "Gramm-Leach-Bliley Act (GLBA) Title V, Subtitle A (15 U.S.C. 6801-6809)",
+    "NCUA 12 CFR Part 716 (Privacy of Consumer Financial Information) -- the NCUA privacy rule implementing GLBA Title V for federally insured credit unions",
+    "Regulation P, 12 CFR Part 1016 (CFPB republication of the GLBA privacy rule following the Dodd-Frank transfer of rulemaking authority; the credit-union privacy obligations are read together with NCUA Part 716)",
+    "FAST Act annual privacy notice exception, 12 CFR 1016.5(e) (parallel NCUA provision at 12 CFR 716.5)",
+    "GLBA Section 501(b) safeguards (15 U.S.C. 6801(b)); NCUA 12 CFR Part 748 and Part 748, Appendix A (Guidelines for Safeguarding Member Information)"
+  ],
+  "doc_match": {
+    "filename_keywords": [
+      "privacy",
+      "reg p",
+      "regp",
+      "regulation p",
+      "glba",
+      "member privacy",
+      "consumer privacy",
+      "privacy notice",
+      "privacy policy",
+      "nonpublic",
+      "npi",
+      "part 716",
+      "716",
+      "1016"
+    ],
+    "content_keywords": [
+      "nonpublic personal information",
+      "privacy notice",
+      "opt out",
+      "opt-out",
+      "nonaffiliated third party",
+      "nonaffiliated third parties",
+      "regulation p",
+      "reg p",
+      "part 716",
+      "12 cfr 716",
+      "12 cfr 1016",
+      "glba",
+      "gramm-leach-bliley",
+      "annual privacy notice",
+      "initial privacy notice",
+      "categories of information",
+      "joint marketing",
+      "reuse and redisclosure",
+      "affiliate sharing",
+      "member financial information",
+      "consumer financial information",
+      "personally identifiable financial information",
+      "safeguarding member information"
+    ],
+    "min_content_hits": 4
+  },
+  "required_elements": [
+    {
+      "id": "scope_definitions",
+      "label": "Scope and key definitions (consumer vs. member, NPI, PII)",
+      "description": "The policy defines who is covered and the core GLBA / Part 716 / Reg P terms, distinguishing a 'consumer' from a 'member' (a 'customer'/'account holder' with a continuing relationship), and defines nonpublic personal information (NPI) and personally identifiable financial information.",
+      "regulatory_cite": "12 CFR 716.3 (definitions); republished at 12 CFR 1016.3",
+      "weight": 2,
+      "detect": {
+        "keywords_any": [
+          "nonpublic personal information",
+          "nonpublic personal financial information",
+          "personally identifiable financial information",
+          "definition of consumer",
+          "consumer versus member",
+          "consumer versus customer",
+          "consumer and member",
+          "consumer and customer",
+          "consumer or member",
+          "member relationship",
+          "customer relationship",
+          "account holder relationship",
+          "publicly available information",
+          "consumer means",
+          "member means",
+          "customer means",
+          "npi means",
+          "what is nonpublic personal information",
+          "covered information"
+        ],
+        "keywords_all": [],
+        "min_any_hits": 1,
+        "regex_any": [
+          "nonpublic\\s+personal\\s+(financial\\s+)?information",
+          "personally\\s+identifiable\\s+financial\\s+information",
+          "\\bnpi\\b",
+          "consumer\\s+(versus|vs\\.?|or|and)\\s+(member|customer|account\\s+holder)"
+        ]
+      },
+      "suggestion_if_missing": "Add a definitions section that distinguishes a 'consumer' from a 'member' (a customer/account holder with a continuing relationship), and defines 'nonpublic personal information (NPI)' and 'personally identifiable financial information' consistent with 12 CFR 716.3, because the entire scope of notice and opt-out obligations turns on these terms."
+    },
+    {
+      "id": "initial_notice",
+      "label": "Initial privacy notice (timing and delivery)",
+      "description": "Procedure to deliver the initial privacy notice to a member not later than when the member relationship is established, and to a consumer before NPI is disclosed to a nonaffiliated third party.",
+      "regulatory_cite": "12 CFR 716.4 (initial notice); republished at 12 CFR 1016.4",
+      "weight": 3,
+      "detect": {
+        "keywords_any": [
+          "initial privacy notice",
+          "initial notice",
+          "initial disclosure of privacy",
+          "at the time the member relationship is established",
+          "when the member relationship is established",
+          "no later than when the member relationship is established",
+          "not later than when",
+          "when you become a member",
+          "notice at membership opening",
+          "notice at account opening",
+          "notice when you open an account",
+          "before disclosing nonpublic",
+          "prior to disclosing",
+          "provide a notice of our privacy policies",
+          "provide our privacy notice",
+          "deliver the initial notice",
+          "give you a copy of this notice"
+        ],
+        "keywords_all": [],
+        "min_any_hits": 1,
+        "regex_any": [
+          "initial\\s+(privacy\\s+)?(notice|disclosure)",
+          "when\\s+the\\s+(member|customer|account\\s+holder)\\s+relationship\\s+is\\s+established",
+          "(at|by|before|prior\\s+to)\\s+(the\\s+time\\s+of\\s+)?(account|membership)\\s+opening"
+        ]
+      },
+      "suggestion_if_missing": "Add a procedure for delivering the initial privacy notice no later than when the member relationship is established (and before sharing a consumer's NPI with a nonaffiliated third party), as required by 12 CFR 716.4; failure to deliver the initial notice is a core privacy-rule violation."
+    },
+    {
+      "id": "annual_notice_or_exception",
+      "label": "Annual privacy notice OR FAST Act annual-notice exception",
+      "description": "The policy either commits to delivering an annual privacy notice for the duration of the member relationship (at least once in any period of 12 consecutive months), or documents reliance on the FAST Act exception (no sharing that triggers an opt-out and no change from the policies disclosed in the most recent notice).",
+      "regulatory_cite": "12 CFR 716.5; FAST Act annual-notice exception at 12 CFR 1016.5(e)",
+      "weight": 3,
+      "detect": {
+        "keywords_any": [
+          "annual privacy notice",
+          "annual notice",
+          "yearly privacy notice",
+          "provided annually",
+          "delivered annually",
+          "at least annually",
+          "no less than annually",
+          "not less than annually",
+          "once a year",
+          "once each year",
+          "once per year",
+          "once in any period of 12 consecutive months",
+          "once in any 12-month period",
+          "12 consecutive months",
+          "every 12 months",
+          "on an annual basis",
+          "on a yearly basis",
+          "for the duration of the member relationship",
+          "annual notice exception",
+          "fast act",
+          "fast act exception",
+          "exception to the annual notice",
+          "no longer required to deliver an annual",
+          "qualify for the annual notice exception"
+        ],
+        "keywords_all": [],
+        "min_any_hits": 1,
+        "regex_any": [
+          "annual\\s+(privacy\\s+)?notice",
+          "(at\\s+least|no\\s+less\\s+than|not\\s+less\\s+than)\\s+annually",
+          "12\\s+consecutive\\s+months",
+          "once\\s+(a|each|per)\\s+year",
+          "on\\s+an?\\s+(annual|yearly)\\s+basis"
+        ]
+      },
+      "suggestion_if_missing": "State whether the credit union delivers an annual privacy notice (at least once in any period of 12 consecutive months) or qualifies for the FAST Act annual-notice exception under 12 CFR 1016.5(e); document the conditions relied on (sharing only under the exceptions in 12 CFR 716.13/.14/.15 and no change to the policies disclosed in the most recent notice) so the exception is defensible on exam."
+    },
+    {
+      "id": "categories_collected",
+      "label": "Categories of NPI collected",
+      "description": "The notice content describes the categories of nonpublic personal information the credit union collects (e.g., from membership and loan applications, share/loan transactions and account activity, and consumer/credit reporting agencies).",
+      "regulatory_cite": "12 CFR 716.6(a)(1); republished at 12 CFR 1016.6(a)(1)",
+      "weight": 2,
+      "detect": {
+        "keywords_any": [
+          "categories of information we collect",
+          "information we collect",
+          "information we gather",
+          "categories of nonpublic personal information we collect",
+          "categories of npi we collect",
+          "collect about you",
+          "we collect information about you",
+          "from your applications",
+          "from your membership application",
+          "from your loan applications",
+          "from your transactions",
+          "from your account activity",
+          "from consumer reporting agencies",
+          "consumer reporting agencies",
+          "credit reporting agencies",
+          "from a credit bureau",
+          "from others such as"
+        ],
+        "keywords_all": [],
+        "min_any_hits": 1,
+        "regex_any": [
+          "categories\\s+of\\s+(nonpublic\\s+personal\\s+|npi\\s+)?information\\s+(we|that\\s+we)\\s+collect",
+          "information\\s+(we|that\\s+we)\\s+(collect|gather|obtain)",
+          "from\\s+your\\s+(applications?|transactions?|account)"
+        ]
+      },
+      "suggestion_if_missing": "Add a section listing the categories of NPI the credit union collects (e.g., from membership and loan applications, share/loan transaction and account activity, and consumer/credit reporting agencies), as required for privacy notice content under 12 CFR 716.6(a)(1)."
+    },
+    {
+      "id": "categories_disclosed",
+      "label": "Categories of NPI disclosed and to whom",
+      "description": "The notice describes the categories of NPI disclosed and the categories of affiliates and nonaffiliated third parties to whom information is or may be disclosed (or an affirmative no-share statement).",
+      "regulatory_cite": "12 CFR 716.6(a)(2),(a)(3); republished at 12 CFR 1016.6(a)(2),(a)(3)",
+      "weight": 2,
+      "detect": {
+        "keywords_any": [
+          "categories of information we disclose",
+          "information we disclose",
+          "information we share",
+          "categories of nonpublic personal information we disclose",
+          "categories of npi we disclose",
+          "categories of affiliates and nonaffiliated",
+          "parties to whom we disclose",
+          "to whom we disclose",
+          "we do not disclose",
+          "we do not share",
+          "we do not sell",
+          "we may disclose",
+          "we may share",
+          "share your information",
+          "disclose your information",
+          "reasons we can share"
+        ],
+        "keywords_all": [],
+        "min_any_hits": 1,
+        "regex_any": [
+          "categories\\s+of\\s+(nonpublic\\s+personal\\s+|npi\\s+)?information\\s+(we|that\\s+we)\\s+disclose",
+          "we\\s+(do\\s+not|may)\\s+(disclose|share|sell)",
+          "(reasons|parties)\\s+.{0,20}\\s+(share|disclose)"
+        ]
+      },
+      "suggestion_if_missing": "Add a section describing the categories of NPI disclosed and the categories of affiliates and nonaffiliated third parties to whom it is or may be disclosed (or an affirmative statement that the credit union does not share NPI except as permitted by law), per 12 CFR 716.6(a)(2)-(3)."
+    },
+    {
+      "id": "optout_right_and_method",
+      "label": "Opt-out right and reasonable opt-out method for nonaffiliated sharing",
+      "description": "Where applicable, the policy explains the member/consumer's right to opt out of NPI sharing with nonaffiliated third parties and provides a reasonable means to opt out (toll-free number, reply form, electronic means) and a reasonable opt-out period.",
+      "regulatory_cite": "12 CFR 716.7 and 716.6(a)(6); republished at 12 CFR 1016.7 and 1016.6(a)(6)",
+      "weight": 3,
+      "detect": {
+        "keywords_any": [
+          "right to opt out",
+          "right to opt-out",
+          "your right to limit",
+          "opt out of",
+          "opt-out right",
+          "opt out of sharing",
+          "opt out of disclosure",
+          "reasonable means to opt out",
+          "reasonable opt-out method",
+          "toll-free",
+          "toll free number",
+          "opt-out form",
+          "opt out form",
+          "opt out notice",
+          "direct us not to share",
+          "tell us not to share",
+          "ask us not to share",
+          "you may limit",
+          "you can limit",
+          "ways to opt out",
+          "how to opt out",
+          "to limit our sharing"
+        ],
+        "keywords_all": [],
+        "min_any_hits": 1,
+        "regex_any": [
+          "opt[-\\s]?out",
+          "(right|ability)\\s+to\\s+(opt[-\\s]?out|limit)",
+          "(direct|tell|ask)\\s+us\\s+not\\s+to\\s+share",
+          "you\\s+(may|can)\\s+limit"
+        ]
+      },
+      "suggestion_if_missing": "Add the member/consumer's right to opt out of NPI disclosure to nonaffiliated third parties along with at least one reasonable opt-out method (e.g., toll-free number, mail-in form, or electronic option) and the reasonable time to opt out, as required by 12 CFR 716.7; absent sharing that triggers an opt-out, state that affirmatively."
+    },
+    {
+      "id": "optout_honoring_timing",
+      "label": "Honoring opt-out directions and continuing effect",
+      "description": "Procedure to comply with a member/consumer's opt-out as soon as reasonably practicable, treat the opt-out as continuing until revoked in writing, and not share NPI after an opt-out except under a permitted exception.",
+      "regulatory_cite": "12 CFR 716.7(e)-(g); republished at 12 CFR 1016.7(e)-(g)",
+      "weight": 2,
+      "detect": {
+        "keywords_any": [
+          "honor the opt-out",
+          "honor the opt out",
+          "honor your opt out",
+          "comply with the opt out",
+          "comply with your opt-out",
+          "as soon as reasonably practicable",
+          "promptly comply",
+          "opt out continues",
+          "opt-out continues",
+          "continues until",
+          "remains in effect until",
+          "until you revoke",
+          "until you cancel",
+          "stop sharing",
+          "cease sharing",
+          "discontinue sharing",
+          "process opt-out requests",
+          "implement your opt out"
+        ],
+        "keywords_all": [],
+        "min_any_hits": 1,
+        "regex_any": [
+          "as\\s+soon\\s+as\\s+reasonably\\s+practicable",
+          "(honor|comply\\s+with|implement)\\s+(the|your)\\s+opt[-\\s]?out",
+          "(continues?|remains?\\s+in\\s+effect)\\s+until\\s+(you|the\\s+member|revoked)",
+          "(stop|cease|discontinue)\\s+sharing"
+        ]
+      },
+      "suggestion_if_missing": "Add a procedure to honor opt-out elections as soon as reasonably practicable, treat each opt-out as continuing until revoked in writing, and suppress further nonaffiliated sharing, consistent with 12 CFR 716.7(e)-(g)."
+    },
+    {
+      "id": "reuse_redisclosure",
+      "label": "Reuse and redisclosure limits on information received",
+      "description": "The policy limits how the credit union may reuse and redisclose NPI it receives from a nonaffiliated financial institution, and constrains how third parties may reuse NPI received from the credit union.",
+      "regulatory_cite": "12 CFR 716.11 (limits on redisclosure and reuse of information); republished at 12 CFR 1016.11",
+      "weight": 2,
+      "detect": {
+        "keywords_any": [
+          "reuse and redisclosure",
+          "reuse and re-disclosure",
+          "redisclosure",
+          "re-disclosure",
+          "reuse of information",
+          "limits on reuse",
+          "limits on redisclosure",
+          "limitations on reuse",
+          "redisclose",
+          "re-disclose",
+          "information we receive from",
+          "information received from a nonaffiliated",
+          "may only use and disclose",
+          "use it only as permitted"
+        ],
+        "keywords_all": [],
+        "min_any_hits": 1,
+        "regex_any": [
+          "re-?disclos",
+          "reuse\\s+(and|of)",
+          "limit(ations|s)?\\s+on\\s+(reuse|re-?disclosure)"
+        ]
+      },
+      "suggestion_if_missing": "Add limits on reuse and redisclosure of NPI: when the credit union receives NPI from a nonaffiliated financial institution it may use/disclose it only as the source could, and recipients of NPI from the credit union are similarly limited, per 12 CFR 716.11."
+    },
+    {
+      "id": "permitted_exceptions",
+      "label": "Exceptions to notice and opt-out (716.13/.14/.15)",
+      "description": "The policy identifies permitted disclosures that do not require an opt-out, including joint marketing / service providers under a confidentiality contract (716.13), processing/servicing transactions (716.14), and other legally permitted purposes such as fraud prevention, legal compliance, and member consent (716.15).",
+      "regulatory_cite": "12 CFR 716.13, 716.14, 716.15; republished at 12 CFR 1016.13-.15",
+      "weight": 2,
+      "detect": {
+        "keywords_any": [
+          "joint marketing",
+          "joint marketing agreement",
+          "service provider",
+          "service providers",
+          "exceptions to the opt out",
+          "exceptions to the opt-out",
+          "exceptions to notice and opt out",
+          "exceptions to notice and opt-out",
+          "processing and servicing transactions",
+          "to process or service",
+          "to service or process",
+          "with your consent",
+          "with the member's consent",
+          "as permitted by law",
+          "as required by law",
+          "fraud prevention",
+          "to prevent fraud",
+          "confidentiality agreement",
+          "confidentiality contract",
+          "nondisclosure agreement",
+          "non-disclosure agreement"
+        ],
+        "keywords_all": [],
+        "min_any_hits": 1,
+        "regex_any": [
+          "joint\\s+marketing",
+          "service\\s+providers?",
+          "exceptions?\\s+to\\s+(the\\s+)?(notice\\s+and\\s+)?opt[-\\s]?out",
+          "as\\s+(permitted|required)\\s+by\\s+law"
+        ]
+      },
+      "suggestion_if_missing": "Add the permitted exceptions to notice/opt-out: joint marketing and service-provider arrangements under a confidentiality contract (12 CFR 716.13), processing/servicing transactions (716.14), and other permitted purposes such as fraud prevention, legal compliance, and member consent (716.15)."
+    },
+    {
+      "id": "safeguarding_npi",
+      "label": "Safeguarding NPI / information security program",
+      "description": "The policy references administrative, technical, and physical safeguards to protect NPI, cross-referencing the credit union's information security program under NCUA 12 CFR Part 748 and Part 748, Appendix A (Guidelines for Safeguarding Member Information) / GLBA Safeguards.",
+      "regulatory_cite": "GLBA Sec. 501(b) (15 U.S.C. 6801(b)); NCUA 12 CFR Part 748 and Part 748, Appendix A (Guidelines for Safeguarding Member Information)",
+      "weight": 3,
+      "detect": {
+        "keywords_any": [
+          "safeguard",
+          "safeguards",
+          "safeguarding",
+          "information security program",
+          "information security policy",
+          "security program",
+          "administrative, technical, and physical",
+          "administrative, technical and physical",
+          "physical, electronic, and procedural",
+          "physical, electronic and procedural",
+          "protect the confidentiality",
+          "protect the security and confidentiality",
+          "security of nonpublic",
+          "security of member information",
+          "part 748",
+          "12 cfr 748",
+          "appendix a",
+          "physical and electronic safeguards",
+          "restrict access to nonpublic",
+          "restrict access to member information"
+        ],
+        "keywords_all": [],
+        "min_any_hits": 1,
+        "regex_any": [
+          "safeguard(s|ing)?",
+          "information\\s+security\\s+(program|policy)",
+          "administrative,?\\s+technical,?\\s+and\\s+physical",
+          "physical,?\\s+electronic,?\\s+and\\s+procedural",
+          "(part\\s+748|12\\s*cfr\\s*748)",
+          "restrict\\s+access\\s+to\\s+(nonpublic|your|member)"
+        ]
+      },
+      "suggestion_if_missing": "Add a safeguarding section committing to administrative, technical, and physical safeguards for NPI and cross-reference the credit union's information security program under NCUA 12 CFR Part 748, Appendix A (Guidelines for Safeguarding Member Information) and GLBA Section 501(b)."
+    },
+    {
+      "id": "notice_content_confidentiality_security",
+      "label": "Required notice content: confidentiality/security and no-share (simplified) statement",
+      "description": "The privacy notice includes the required confidentiality/security content describing the credit union's policies and practices for protecting NPI, and, where the credit union does not share, the simplified-notice model statement that it does not disclose NPI except as authorized/permitted by law.",
+      "regulatory_cite": "12 CFR 716.6(a)(8) and (c)(6) (confidentiality/security content); 12 CFR 716.6(c)(5) (simplified no-share notice); republished at 12 CFR 1016.6(a)(8), (c)(6), (c)(5)",
+      "weight": 1,
+      "detect": {
+        "keywords_any": [
+          "confidentiality and security",
+          "security and confidentiality",
+          "policies and practices with respect to protecting",
+          "policies and practices to protect",
+          "do not disclose any nonpublic personal information",
+          "do not disclose nonpublic personal information about you",
+          "except as permitted by law",
+          "except as required or permitted by law",
+          "we restrict access",
+          "restrict access to nonpublic personal information",
+          "maintain physical, electronic, and procedural safeguards",
+          "maintain physical electronic and procedural safeguards",
+          "our security procedures",
+          "trained to safeguard"
+        ],
+        "keywords_all": [],
+        "min_any_hits": 1,
+        "regex_any": [
+          "(confidentiality\\s+and\\s+security|security\\s+and\\s+confidentiality)",
+          "except\\s+as\\s+(required\\s+or\\s+)?permitted\\s+by\\s+law",
+          "do\\s+not\\s+disclose\\s+(any\\s+)?nonpublic\\s+personal\\s+information"
+        ]
+      },
+      "suggestion_if_missing": "Include the required notice content describing the credit union's policies and practices for protecting the confidentiality and security of NPI (12 CFR 716.6(a)(8), (c)(6)), and -- if the credit union does not share -- the simplified-notice model statement that it does not disclose NPI about members/consumers except as authorized/permitted by law (12 CFR 716.6(c)(5))."
+    },
+    {
+      "id": "affiliate_sharing_fcra_optout",
+      "label": "Affiliate information sharing and FCRA opt-out interplay",
+      "description": "The policy addresses sharing of information among affiliates and the related FCRA opt-outs that operate alongside the privacy rule: the affiliate-sharing opt-out for certain consumer-report information (FCRA Sec. 603(d)/615(b)) and the affiliate-marketing solicitation opt-out (FCRA Sec. 624, Regulation V).",
+      "regulatory_cite": "FCRA Sec. 624 (15 U.S.C. 1681s-3) and Sec. 603(d)(2)(A)(iii); Regulation V, 12 CFR 1022.20-.27",
+      "weight": 1,
+      "detect": {
+        "keywords_any": [
+          "affiliate marketing",
+          "affiliate marketing opt-out",
+          "sharing among affiliates",
+          "share information with our affiliates",
+          "share information among affiliates",
+          "share with affiliates",
+          "fcra",
+          "fair credit reporting act",
+          "affiliate sharing",
+          "affiliate sharing opt-out",
+          "solicitation opt out",
+          "solicitation opt-out",
+          "section 624",
+          "regulation v",
+          "limit affiliate marketing"
+        ],
+        "keywords_all": [],
+        "min_any_hits": 1,
+        "regex_any": [
+          "affiliate\\s+(marketing|sharing|solicitation)",
+          "fair\\s+credit\\s+reporting\\s+act",
+          "\\bfcra\\b",
+          "regulation\\s+v"
+        ]
+      },
+      "suggestion_if_missing": "Address affiliate information sharing and the FCRA opt-outs that operate alongside the privacy rule -- the affiliate-sharing opt-out for certain consumer-report information (FCRA Sec. 603(d)/615(b)) and the affiliate-marketing solicitation opt-out (FCRA Sec. 624 / Regulation V, 12 CFR 1022.20-.27) -- so members are properly notified of any affiliate opt-out rights."
+    },
+    {
+      "id": "delivery_methods",
+      "label": "Acceptable delivery methods for notices",
+      "description": "The policy specifies how notices are delivered so each recipient can reasonably be expected to receive actual notice in writing or electronically (with consent for electronic delivery).",
+      "regulatory_cite": "12 CFR 716.9; republished at 12 CFR 1016.9",
+      "weight": 1,
+      "detect": {
+        "keywords_any": [
+          "delivery of notices",
+          "how we deliver notices",
+          "reasonably expect",
+          "reasonably be expected to receive",
+          "actual notice",
+          "hand-deliver",
+          "hand deliver",
+          "mail to the last known address",
+          "mailed to your address of record",
+          "e-sign",
+          "esign",
+          "e-sign act",
+          "electronic delivery",
+          "deliver electronically",
+          "post the notice",
+          "receive actual notice",
+          "provided in writing or electronically"
+        ],
+        "keywords_all": [],
+        "min_any_hits": 1,
+        "regex_any": [
+          "actual\\s+notice",
+          "electronic(ally)?\\s+(deliver|provide|sen[dt])",
+          "e-?sign(\\s+act)?",
+          "(reasonably\\s+expect|reasonably\\s+be\\s+expected)\\s+to\\s+receive"
+        ]
+      },
+      "suggestion_if_missing": "Specify acceptable delivery methods (written or, with E-SIGN consent, electronic) so each member/consumer can reasonably be expected to receive actual notice, per 12 CFR 716.9."
+    },
+    {
+      "id": "roles_training_review",
+      "label": "Responsibility, training, and periodic board review",
+      "description": "The policy assigns ownership (compliance officer / privacy officer), provides for staff training, and commits to periodic (at least annual) review and board of directors approval of the privacy program, with supervisory committee oversight as applicable.",
+      "regulatory_cite": "NCUA examination expectations for program governance under 12 CFR Part 716 / Reg P; board oversight of the information security program under NCUA 12 CFR Part 748 and Part 748, Appendix A",
+      "weight": 1,
+      "detect": {
+        "keywords_any": [
+          "compliance officer",
+          "privacy officer",
+          "information security officer",
+          "responsible for the privacy program",
+          "responsible for administering this policy",
+          "staff training",
+          "employee training",
+          "trained on this policy",
+          "annual review",
+          "reviewed annually",
+          "reviewed at least annually",
+          "reviewed at least once per year",
+          "reviewed on a yearly basis",
+          "reviewed each year",
+          "reviewed no less than annually",
+          "reviewed every 12 months",
+          "board of directors",
+          "approved by the board",
+          "board approval",
+          "approved by the board of directors",
+          "supervisory committee",
+          "periodic review",
+          "periodically reviewed"
+        ],
+        "keywords_all": [],
+        "min_any_hits": 1,
+        "regex_any": [
+          "(privacy|compliance|information\\s+security)\\s+officer",
+          "reviewed\\s+(at\\s+least\\s+)?(annually|each\\s+year|every\\s+12\\s+months|no\\s+less\\s+than\\s+annually|on\\s+a\\s+yearly\\s+basis)",
+          "(board\\s+of\\s+directors|supervisory\\s+committee)",
+          "approved\\s+by\\s+the\\s+board"
+        ]
+      },
+      "suggestion_if_missing": "Assign responsibility for the privacy program (e.g., compliance/privacy officer), require staff training, and commit to at least annual review with board of directors approval (and supervisory committee oversight as applicable), consistent with NCUA examination expectations for program governance and board oversight under Part 748."
+    },
+    {
+      "id": "recordkeeping_retention",
+      "label": "Recordkeeping and retention of notices and opt-outs",
+      "description": "The policy commits to retaining copies of privacy notices, opt-out elections, and delivery evidence for a defined period to demonstrate compliance, consistent with the credit union's records preservation program.",
+      "regulatory_cite": "NCUA recordkeeping/examination expectations under 12 CFR Part 716 / Reg P; cf. NCUA 12 CFR Part 749 (Records Preservation Program)",
+      "weight": 1,
+      "detect": {
+        "keywords_any": [
+          "records retention",
+          "record retention",
+          "records preservation",
+          "maintain records",
+          "retain records",
+          "copies of notices",
+          "copies of privacy notices",
+          "opt-out records",
+          "opt out records",
+          "retain copies",
+          "retain a copy",
+          "retention schedule",
+          "retention period",
+          "retained for a period of",
+          "keep records of opt-out"
+        ],
+        "keywords_all": [],
+        "min_any_hits": 1,
+        "regex_any": [
+          "record(s)?\\s+(retention|preservation)",
+          "retention\\s+(schedule|period)",
+          "retain\\s+(a\\s+)?cop(y|ies)",
+          "(maintain|retain|keep)\\s+records\\s+of\\s+(opt[-\\s]?out|notices?)"
+        ]
+      },
+      "suggestion_if_missing": "Add a recordkeeping provision to retain privacy notices, opt-out elections, and proof of delivery for a defined minimum period (commonly at least five years) to evidence privacy-rule compliance on examination, consistent with the credit union's records preservation program under NCUA 12 CFR Part 749."
+    },
+    {
+      "id": "model_form_or_notice_use",
+      "label": "Use of the model privacy form / standardized notice",
+      "description": "The policy or program indicates the credit union uses the GLBA model privacy form (or a compliant notice in the standardized format) to deliver its privacy disclosures, supporting the safe harbor for notice content.",
+      "regulatory_cite": "12 CFR 716, Appendix A (Model Privacy Form / safe harbor); republished at 12 CFR Part 1016, Appendix (Model Privacy Form)",
+      "weight": 1,
+      "detect": {
+        "keywords_any": [
+          "model privacy form",
+          "model privacy notice",
+          "model form",
+          "standardized privacy notice",
+          "what does this credit union do with your personal information",
+          "facts what does",
+          "facts—what does",
+          "safe harbor",
+          "appendix a model form",
+          "uses the model form"
+        ],
+        "keywords_all": [],
+        "min_any_hits": 1,
+        "regex_any": [
+          "model\\s+privacy\\s+(form|notice)",
+          "what\\s+does\\s+.{0,40}\\s+do\\s+with\\s+your\\s+(personal|nonpublic)\\s+information",
+          "facts[\\s—:-]+what\\s+does"
+        ]
+      },
+      "suggestion_if_missing": "Indicate that the credit union delivers its privacy notice using the GLBA model privacy form (the standardized 'FACTS - What does [credit union] do with your personal information?' format) to obtain the notice-content safe harbor under 12 CFR 716, Appendix A."
+    }
+  ],
+  "red_flags": [
+    {
+      "id": "wrong_annual_period",
+      "label": "Annual notice period stated as something other than 12 months / annually",
+      "suggestion": "The privacy rule requires the annual privacy notice at least once in any period of 12 consecutive months; a longer interval (e.g., every 18 or 24 months, biennially) is noncompliant unless the FAST Act exception under 12 CFR 1016.5(e) applies. Correct the stated interval or document the exception.",
+      "weight": 2,
+      "keywords_any": [
+        "every 18 months",
+        "every 24 months",
+        "every two years",
+        "every three years",
+        "biennial privacy notice",
+        "biennially",
+        "every other year"
+      ],
+      "regex_any": [
+        "every\\s+(18|24|36)\\s+months",
+        "every\\s+(two|three|other)\\s+years?",
+        "bienni"
+      ]
+    },
+    {
+      "id": "wrong_regulator_reg_p_part",
+      "label": "Cites another agency's Reg P part (Fed 12 CFR 216, OCC 12 CFR 40, FDIC 12 CFR 332, OTS 12 CFR 573) instead of the NCUA credit-union rule",
+      "suggestion": "For an NCUA-supervised credit union the privacy-rule authority is NCUA 12 CFR Part 716 (read together with the CFPB republication at 12 CFR Part 1016). '12 CFR 216' is the Federal Reserve Board's Regulation P, '12 CFR 40' is the OCC's, '12 CFR 332' is the FDIC's, and '12 CFR 573' is the former OTS's -- these are bank/thrift versions, not the credit-union rule. Replace any such cite with NCUA Part 716 / Part 1016; their presence usually signals a privacy notice copied from a bank.",
+      "weight": 2,
+      "keywords_any": [
+        "12 cfr 216",
+        "12 cfr part 216",
+        "regulation p (12 cfr 216)",
+        "12 cfr 40",
+        "12 cfr part 40",
+        "12 cfr 332",
+        "12 cfr part 332",
+        "12 cfr 573",
+        "12 cfr part 573"
+      ],
+      "regex_any": [
+        "12\\s*cfr\\s*(part\\s*)?216\\b",
+        "12\\s*cfr\\s*(part\\s*)?(40|332|573)\\b"
+      ]
+    },
+    {
+      "id": "bank_or_other_regulator_framing",
+      "label": "Bank-only framing or wrong supervisory authority (OCC/FDIC/OTS/Federal Reserve, 'bank', 'depositor')",
+      "suggestion": "This is an NCUA-supervised credit union; remove bank/thrift framing and references to the OCC, FDIC, OTS, or Federal Reserve as the privacy regulator. Use 'credit union' (not 'bank'/'institution'), 'member' (not 'customer'/'depositor'), 'share account'/'share draft' (not 'deposit'/'checking account'), and cite NCUA 12 CFR Part 716 / Part 1016.",
+      "weight": 1,
+      "keywords_any": [
+        "occ",
+        "office of the comptroller",
+        "fdic",
+        "office of thrift supervision",
+        "federal reserve",
+        "our bank",
+        "the bank's privacy",
+        "depositor",
+        "checking account customer"
+      ],
+      "regex_any": [
+        "\\b(occ|fdic|ots)\\b",
+        "office\\s+of\\s+the\\s+comptroller",
+        "office\\s+of\\s+thrift\\s+supervision",
+        "(our|the)\\s+bank('s)?\\s+(privacy|policy|notice)",
+        "\\bdepositors?\\b"
+      ]
+    },
+    {
+      "id": "claims_no_optout_but_shares",
+      "label": "States it shares/sells NPI with nonaffiliated third parties for marketing but provides no opt-out method",
+      "suggestion": "If the credit union discloses NPI to nonaffiliated third parties outside a permitted exception (716.13/.14/.15), it must provide a clear opt-out notice and a reasonable means to opt out under 12 CFR 716.7; add the opt-out mechanism or restrict sharing to permitted exceptions.",
+      "weight": 3,
+      "keywords_any": [
+        "share with nonaffiliated",
+        "sell your information",
+        "sell your personal information",
+        "sell your nonpublic personal information",
+        "share for marketing purposes",
+        "disclose to nonaffiliated third parties for marketing"
+      ],
+      "regex_any": [
+        "sell\\s+your\\s+(personal\\s+|nonpublic\\s+|nonpublic\\s+personal\\s+)?information",
+        "share\\s+.{0,30}\\s+nonaffiliated\\s+.{0,30}\\s+marketing"
+      ]
+    },
+    {
+      "id": "weak_retention",
+      "label": "Retention period for privacy notices/opt-outs set below a defensible minimum",
+      "suggestion": "Retain privacy notices, opt-out elections, and delivery evidence for a sufficient period (commonly at least five years) to demonstrate privacy-rule compliance across an exam cycle; periods of one year or less are typically inadequate.",
+      "weight": 1,
+      "keywords_any": [
+        "retain for 6 months",
+        "retain for one year",
+        "retain for 1 year",
+        "retention period of 6 months",
+        "retention period of one year"
+      ],
+      "regex_any": [
+        "retain(ed)?\\s+(?:notices?\\s+|records?\\s+|them\\s+)?(?:for\\s+)?(?:a\\s+period\\s+of\\s+)?(?:6|six)\\s+months",
+        "retain(ed)?\\s+(?:notices?\\s+|records?\\s+|them\\s+)?(?:for\\s+)?(?:a\\s+period\\s+of\\s+)?(?:1|one)\\s+year\\b",
+        "retention\\s+period\\s+of\\s+(?:6|six)\\s+months"
+      ]
+    },
+    {
+      "id": "no_safeguards_reference",
+      "label": "References sharing/disclosure heavily but omits any safeguarding/security commitment",
+      "suggestion": "A privacy policy should pair disclosure practices with a commitment to administrative, technical, and physical safeguards under GLBA 501(b) and NCUA Part 748, Appendix A (Guidelines for Safeguarding Member Information); add the safeguarding cross-reference.",
+      "weight": 2,
+      "keywords_any": [
+        "no safeguards",
+        "security not addressed",
+        "no information security program"
+      ],
+      "regex_any": [
+        "no\\s+(information\\s+)?(security|safeguard)"
+      ]
+    }
+  ],
+  "scoring_notes": "Weight reflects regulatory criticality. Weight-3 elements (initial notice, annual notice/exception, opt-out right and method, safeguarding) are core obligations under NCUA 12 CFR Part 716 (read with the CFPB republication at 12 CFR Part 1016) and should dominate a pass/fail determination; weight-2 elements complete the required notice content and disclosure controls; weight-1 elements cover governance, delivery, recordkeeping, the affiliate/FCRA interplay, the confidentiality/no-share notice content, and model-form usage. Detection is deliberately broadened with realistic lowercase synonym/variant phrasings and stem/spacing regex so a genuinely compliant credit-union policy is not falsely flagged 'missing'; min_any_hits is 1 so any one realistic phrasing counts as present, while bare generic words ('policy','member','account','procedure','credit union') were intentionally excluded to keep each phrase discriminating. Framing is NCUA/credit-union throughout (member, share account/share draft, dividend, board of directors, supervisory committee, safeguarding member information); because real CU privacy notices and the GLBA model form also use 'customer'/'account holder'/'consumer', those variants are retained in detection while the regulatory framework stays NCUA Part 716 / Reg P. Many compliant credit unions do not share NPI and thus legitimately have limited opt-out content -- treat an affirmative simplified-notice statement ('we do not disclose NPI except as permitted by law', 12 CFR 716.6(c)(5)) as satisfying the opt-out-related elements. Audit corrections applied to this ruleset: (1) the former 'outdated_reg_citation' red flag wrongly called 12 CFR 216 'a non-existent Reg P part' -- 12 CFR Part 216 is in fact the Federal Reserve Board's Regulation P, so the flag was relabeled 'wrong_regulator_reg_p_part', re-weighted to 2, and broadened to also catch the OCC (Part 40), FDIC (Part 332), and former-OTS (Part 573) bank/thrift Reg P parts, which signal a privacy notice copied from a bank; (2) the confidentiality/no-share element citation was corrected to distinguish 716.6(a)(8)/(c)(6) (confidentiality and security content) from 716.6(c)(5) (the simplified no-share notice), since the 'do not disclose except as permitted by law' short-form is (c)(5), not (c)(6); (3) reuse/redisclosure confirmed at 716.11 and exceptions at 716.13/.14/.15; (4) labels/descriptions/suggestions reframed member-first while keeping customer/account-holder detection variants. All 77 regex_any patterns were compiled-tested in Python (0 errors). Citation note: NCUA's Part 716 is the credit-union privacy rule implementing GLBA Title V; following Dodd-Frank the CFPB republished the rule at 12 CFR Part 1016, so both are cited. FCRA affiliate opt-outs (Sec. 603(d) sharing and Sec. 624 / Regulation V marketing) operate alongside but are distinct from the privacy rule."
+}

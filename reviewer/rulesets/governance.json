@@ -1,0 +1,803 @@
+{
+  "area_id": "governance",
+  "area_name": "Policy Governance & Document Hygiene",
+  "abbrev": "GOV",
+  "applicability": "core",
+  "regulatory_basis": [
+    "12 CFR 701.4 (General authorities and duties of Federal credit union directors - board direction and control; the FCU board's ultimate responsibility for the credit union's general direction and control is non-delegable)",
+    "12 CFR Part 749 (Records Preservation Program and Appendices - Record Retention Guidelines; Vital Records Center; Catastrophic Act Preparedness Guidelines)",
+    "12 CFR Part 748 (Security Program, Suspicious Transactions, Catastrophic Acts, Cyber Incident Notification, and Bank Secrecy Act Compliance for federally insured credit unions; SAR filing under 12 CFR 748.1)",
+    "12 CFR Part 741 (Requirements for Insurance - standards applied to federally insured state-chartered credit unions, including Sec. 741.3 records preservation)",
+    "12 CFR Part 715 (Supervisory Committee Audits and Verifications - independent oversight of the credit union)",
+    "12 CFR 701.21 / 12 CFR Part 723 (lending and member business / commercial loan policy governance, where applicable to the document under review)",
+    "NCUA Examiner's Guide (board oversight, management, internal controls, and policy governance - safety and soundness)"
+  ],
+  "doc_match": {
+    "filename_keywords": [
+      "policy",
+      "procedure",
+      "policies",
+      "procedures",
+      "program",
+      "charter",
+      "manual",
+      "guideline",
+      "guidelines",
+      "plan",
+      "standard",
+      "bylaws",
+      "board",
+      "supervisory",
+      "governance"
+    ],
+    "content_keywords": [
+      "board of directors",
+      "supervisory committee",
+      "credit union",
+      "approved by the board",
+      "effective date",
+      "purpose",
+      "scope",
+      "responsible",
+      "review",
+      "revision",
+      "version",
+      "record retention",
+      "ncua",
+      "membership",
+      "share account",
+      "share draft",
+      "member"
+    ],
+    "min_content_hits": 2
+  },
+  "required_elements": [
+    {
+      "id": "gov_board_approval",
+      "label": "Board / Supervisory Committee approval",
+      "description": "Explicit statement that the document was reviewed and approved (adopted/ratified) by the credit union's Board of Directors or, where appropriate, the Supervisory Committee, evidencing board-level adoption rather than staff-only sign-off.",
+      "regulatory_cite": "12 CFR 701.4 (FCU board direction and control; non-delegable); NCUA Examiner's Guide (board oversight)",
+      "weight": 3,
+      "detect": {
+        "keywords_any": [
+          "board of directors",
+          "board approval",
+          "approved by the board",
+          "approved by the board of directors",
+          "board approved",
+          "board-approved",
+          "adopted by the board",
+          "adopted by the board of directors",
+          "ratified by the board",
+          "board ratification",
+          "board resolution",
+          "approved by resolution of the board",
+          "approved by the credit union board",
+          "supervisory committee approval",
+          "approved by the supervisory committee",
+          "reviewed and approved by the board",
+          "the board of directors has approved",
+          "the board approves",
+          "board of directors approved this policy",
+          "approved at a meeting of the board",
+          "approval of the board of directors"
+        ],
+        "regex_any": [
+          "(approved|adopted|ratified)\\s+by\\s+(the\\s+)?(credit\\s+union\\s+)?board(\\s+of\\s+directors)?",
+          "board\\s+of\\s+directors[^.]{0,40}(approv|adopt|ratif)",
+          "supervisory\\s+committee[^.]{0,30}(approv|review)"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add an explicit board-adoption statement (e.g., 'This policy was reviewed and approved by the Board of Directors on [date]'). Under 12 CFR 701.4 the credit union board's responsibility for the general direction and control of the credit union is non-delegable, so examiners look for documented board-level ownership rather than staff-only sign-off."
+    },
+    {
+      "id": "gov_effective_date",
+      "label": "Effective date",
+      "description": "A clearly stated date on which the policy/procedure takes (or took) effect, distinct from the printing or draft date.",
+      "regulatory_cite": "NCUA Examiner's Guide (document governance / safety and soundness)",
+      "weight": 2,
+      "detect": {
+        "keywords_any": [
+          "effective date",
+          "effective as of",
+          "date effective",
+          "in effect on",
+          "in effect as of",
+          "this policy is effective",
+          "this policy takes effect",
+          "this policy becomes effective",
+          "effective beginning",
+          "date adopted",
+          "adoption date",
+          "date of adoption",
+          "becomes effective on",
+          "takes effect on",
+          "shall take effect"
+        ],
+        "regex_any": [
+          "effective\\s*(date)?\\s*[:\\-]?\\s*(\\d{1,2}[/-]\\d{1,2}[/-]\\d{2,4}|[a-z]+\\s+\\d{1,2},?\\s+\\d{4})",
+          "(adopt|effective|takes?\\s+effect)\\D{0,15}(\\d{1,2}[/-]\\d{1,2}[/-]\\d{2,4}|[a-z]+\\s+\\d{1,2},?\\s+\\d{4})"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add an explicit 'Effective Date' on the cover or header so staff and examiners can establish when the controls became operative and tie audit/testing periods to the correct policy version."
+    },
+    {
+      "id": "gov_review_frequency_annual",
+      "label": "Review frequency (at least annual)",
+      "description": "A stated cadence requiring the document to be reviewed at least annually (or more frequently) by the Board or its designee, establishing an ongoing review obligation rather than a one-time adoption.",
+      "regulatory_cite": "12 CFR 701.4 (ongoing board oversight); NCUA Examiner's Guide (periodic policy review)",
+      "weight": 3,
+      "detect": {
+        "keywords_any": [
+          "reviewed annually",
+          "reviewed at least annually",
+          "reviewed each year",
+          "reviewed every year",
+          "reviewed no less than annually",
+          "reviewed on a yearly basis",
+          "reviewed on an annual basis",
+          "reviewed every 12 months",
+          "reviewed at least once per year",
+          "reviewed at least once a year",
+          "reviewed not less than annually",
+          "annual review",
+          "annual review cycle",
+          "annually reviewed",
+          "at least annually",
+          "review at least annually",
+          "on an annual basis",
+          "no less than annually",
+          "once each year",
+          "once per year",
+          "yearly review",
+          "reviewed by the board annually",
+          "the board will review this policy annually",
+          "subject to annual review",
+          "reviewed and reaffirmed annually",
+          "reviewed at least annually by the board of directors",
+          "reviewed periodically and at least annually"
+        ],
+        "regex_any": [
+          "review(ed|s)?\\s+(this\\s+policy\\s+)?(at\\s+least\\s+|no\\s+less\\s+than\\s+|not\\s+less\\s+than\\s+)?(annual|yearly|each\\s+year|every\\s+(12|twelve)\\s+months|once\\s+(per|a|each)\\s+year)",
+          "(annual|yearly)\\s+(policy\\s+)?review",
+          "review[^.]{0,40}(at\\s+least\\s+)?annual"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "State a minimum review cadence (e.g., 'This policy will be reviewed by the Board of Directors at least annually and upon any material regulatory change'). Examiners expect documented, recurring board-level policy review consistent with 12 CFR 701.4, not a static one-time adoption."
+    },
+    {
+      "id": "gov_last_reviewed_revision_date",
+      "label": "Last-reviewed / revision date",
+      "description": "A field showing when the document was last reviewed or revised (last review date, revised date, or a dated revision history), demonstrating the at-least-annual review obligation has actually been performed.",
+      "regulatory_cite": "12 CFR Part 749 (records preservation); NCUA Examiner's Guide (document governance)",
+      "weight": 2,
+      "detect": {
+        "keywords_any": [
+          "last reviewed",
+          "last review date",
+          "date last reviewed",
+          "most recently reviewed",
+          "revision date",
+          "last revised",
+          "date revised",
+          "date of last revision",
+          "last updated",
+          "date last updated",
+          "revision history",
+          "reviewed on",
+          "last reviewed by the board",
+          "last board review",
+          "date of last board review",
+          "most recent review date"
+        ],
+        "regex_any": [
+          "(last\\s+review(ed)?|most\\s+recently\\s+reviewed|revis(ed|ion)|last\\s+updated)\\s*(date)?\\s*[:\\-]?\\s*(\\d{1,2}[/-]\\d{1,2}[/-]\\d{2,4}|[a-z]+\\s+\\d{1,2},?\\s+\\d{4})",
+          "reviewed\\s*[:\\-]?\\s*(\\d{1,2}[/-]\\d{1,2}[/-]\\d{2,4}|[a-z]+\\s+\\d{1,2},?\\s+\\d{4})"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add a dated 'Last Reviewed / Revised' field (and ideally a revision-history table) so examiners can verify the annual-review requirement was actually performed by the Board and not just promised in narrative text."
+    },
+    {
+      "id": "gov_version_control",
+      "label": "Version control / revision history",
+      "description": "A version number or revision-history mechanism (version, rev., document control table, change log) identifying which iteration of the document is authoritative.",
+      "regulatory_cite": "12 CFR Part 749 (records preservation); NCUA Examiner's Guide (document governance)",
+      "weight": 2,
+      "detect": {
+        "keywords_any": [
+          "version number",
+          "version control",
+          "version history",
+          "revision history",
+          "document control",
+          "document control number",
+          "version no",
+          "document version",
+          "policy version",
+          "change log",
+          "changelog",
+          "revision number",
+          "revision log",
+          "version and revision"
+        ],
+        "regex_any": [
+          "version\\s*(no\\.?|number|#)?\\s*[:\\-]?\\s*\\d",
+          "\\brev(ision)?\\.?\\s*(no\\.?|#)?\\s*[:\\-]?\\s*\\d",
+          "\\bv\\d+(\\.\\d+)?\\b",
+          "document\\s+control[^.]{0,20}\\d"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add version control (a version number and/or revision-history table) so the credit union can prove which iteration is in force and demonstrate a controlled change process for policy documents."
+    },
+    {
+      "id": "gov_responsible_owner",
+      "label": "Named responsible officer / owner",
+      "description": "A named role or position accountable for the policy (policy owner, responsible officer, department head, or specific compliance officer such as the BSA Compliance Officer) rather than an anonymous document.",
+      "regulatory_cite": "12 CFR 701.4; 12 CFR Part 748 (designated BSA compliance officer); NCUA Examiner's Guide (accountability / internal controls)",
+      "weight": 3,
+      "detect": {
+        "keywords_any": [
+          "responsible officer",
+          "officer responsible",
+          "responsible for this policy",
+          "policy owner",
+          "owner of this policy",
+          "document owner",
+          "responsible party",
+          "responsible individual",
+          "compliance officer",
+          "bsa compliance officer",
+          "bsa officer",
+          "chief compliance officer",
+          "chief executive officer responsible",
+          "responsible department",
+          "policy administrator",
+          "accountable for this policy",
+          "designated officer",
+          "designated to administer",
+          "maintained by the",
+          "owned and maintained by",
+          "this policy is owned by",
+          "the following position is responsible",
+          "responsible management official",
+          "senior management official responsible"
+        ],
+        "regex_any": [
+          "(policy\\s+)?owner\\s*[:\\-]",
+          "responsible\\s+(officer|party|individual|department|management)",
+          "(bsa|compliance|chief\\s+compliance)\\s+officer[^.]{0,40}(responsible|owns|maintain|administer)"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Name the responsible owner (a specific role/officer, e.g., 'The BSA Compliance Officer owns and maintains this policy'). Clear accountability for maintenance and enforcement is an internal-control expectation under 12 CFR 701.4 and the NCUA Examiner's Guide."
+    },
+    {
+      "id": "gov_purpose",
+      "label": "Purpose statement",
+      "description": "A purpose/objective section explaining why the document exists and what risk or regulatory obligation it addresses for the credit union.",
+      "regulatory_cite": "NCUA Examiner's Guide (policy structure)",
+      "weight": 1,
+      "detect": {
+        "keywords_any": [
+          "the purpose of this policy",
+          "the purpose of this procedure",
+          "purpose of this policy is",
+          "this policy establishes",
+          "this policy is established to",
+          "purpose statement",
+          "intent of this policy",
+          "the intent of this policy",
+          "is intended to",
+          "this policy sets forth",
+          "this policy is intended",
+          "purpose and objective",
+          "purpose and scope",
+          "objective of this policy",
+          "this policy provides",
+          "the goal of this policy"
+        ],
+        "regex_any": [
+          "purpose\\s+of\\s+this\\s+(policy|procedure|program)",
+          "this\\s+(policy|procedure|program)\\s+(establish|set[s]?\\s+forth|is\\s+intended|provides)"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add a 'Purpose' section stating the objective the policy serves and the risk/regulatory obligation it addresses; a clear purpose anchors examiner review and staff understanding of intent."
+    },
+    {
+      "id": "gov_scope",
+      "label": "Scope / applicability",
+      "description": "A scope or applicability section defining which members, share accounts, employees, departments, products, or activities the document governs.",
+      "regulatory_cite": "NCUA Examiner's Guide (policy structure)",
+      "weight": 1,
+      "detect": {
+        "keywords_any": [
+          "applies to",
+          "this policy applies",
+          "this policy applies to",
+          "covered by this policy",
+          "scope of this policy",
+          "this procedure applies",
+          "applicable to",
+          "this policy covers",
+          "scope and applicability",
+          "applicability of this policy",
+          "this policy governs",
+          "shall apply to",
+          "applies to all employees",
+          "applies to all members",
+          "applies to all staff",
+          "this policy is applicable to"
+        ],
+        "regex_any": [
+          "(this\\s+)?(policy|procedure|program)\\s+(applies|is\\s+applicable|covers|governs)",
+          "scope[^.]{0,20}(of\\s+this\\s+)?(policy|procedure)",
+          "applies\\s+to\\s+(all\\s+)?(employees|members|staff|departments)"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add a 'Scope' section defining who and what the policy covers (employees, members, departments, products, activities) so there is no ambiguity about applicability during examination or audit testing."
+    },
+    {
+      "id": "gov_defined_terms",
+      "label": "Defined terms / definitions",
+      "description": "A definitions section or glossary clarifying key terms used in the document.",
+      "regulatory_cite": "NCUA Examiner's Guide (policy structure)",
+      "weight": 1,
+      "detect": {
+        "keywords_any": [
+          "definitions",
+          "defined terms",
+          "glossary",
+          "for purposes of this policy",
+          "for the purposes of this policy",
+          "as defined in",
+          "shall mean",
+          "shall have the meaning",
+          "the following terms",
+          "key terms",
+          "definitions and terms",
+          "terms and definitions"
+        ],
+        "regex_any": [
+          "\\bdefinitions?\\b\\s*[:\\-]",
+          "shall\\s+mean\\b",
+          "for\\s+(the\\s+)?purpose[s]?\\s+of\\s+this\\s+(policy|procedure)",
+          "the\\s+following\\s+(terms|definitions)"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add a 'Definitions' section for key terms (and any acronyms) so the policy is interpreted consistently across staff, the supervisory committee, internal/external auditors, and examiners, avoiding disputes over ambiguous language."
+    },
+    {
+      "id": "gov_regulatory_citations",
+      "label": "Regulatory citations present",
+      "description": "Explicit references to the governing law/regulation (NCUA 12 CFR parts, BSA/FinCEN 31 CFR, U.S.C., state credit union statute) tying the policy to its legal basis.",
+      "regulatory_cite": "12 CFR Part 749; general safety-and-soundness governance expectations",
+      "weight": 2,
+      "detect": {
+        "keywords_any": [
+          "12 cfr",
+          "cfr part",
+          "31 cfr",
+          "ncua rules and regulations",
+          "ncua regulation",
+          "national credit union administration",
+          "regulatory requirement",
+          "regulatory citation",
+          "bank secrecy act",
+          "u.s.c.",
+          "fincen",
+          "federal regulation",
+          "code of federal regulations",
+          "pursuant to",
+          "as required by regulation",
+          "federal credit union act",
+          "12 u.s.c. 1751",
+          "applicable laws and regulations",
+          "in accordance with ncua"
+        ],
+        "regex_any": [
+          "\\d{1,2}\\s*c\\.?f\\.?r\\.?\\s*(part\\s*|§\\s*)?\\d",
+          "12\\s*cfr\\s*(part\\s*)?\\d",
+          "31\\s*cfr\\s*\\d",
+          "12\\s*u\\.?s\\.?c\\.?\\s*\\d",
+          "ncua[^.]{0,30}(part|regulation|rule)\\s*\\d?"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Cite the governing authority (e.g., the relevant 12 CFR part, an NCUA rule, or a BSA/FinCEN 31 CFR provision) so the policy is demonstrably grounded in its legal basis and stays aligned when the underlying rule changes."
+    },
+    {
+      "id": "gov_record_retention",
+      "label": "Record retention / records preservation",
+      "description": "A statement of how long records related to this area are retained and where/how they are preserved, consistent with the credit union's records preservation program (Part 749 / Part 741.3) and applicable BSA minimums.",
+      "regulatory_cite": "12 CFR Part 749 (records preservation program and record retention guidelines); 31 CFR 1010.430 (BSA 5-year retention)",
+      "weight": 3,
+      "detect": {
+        "keywords_any": [
+          "record retention",
+          "records retention",
+          "retention period",
+          "retention schedule",
+          "records preservation",
+          "records preservation program",
+          "retain records",
+          "records will be retained",
+          "preservation of records",
+          "document retention",
+          "vital records",
+          "vital records center",
+          "recordkeeping requirements",
+          "maintained for a period",
+          "records shall be retained",
+          "retained in accordance with",
+          "record retention schedule",
+          "destruction of records",
+          "records management"
+        ],
+        "regex_any": [
+          "retain(ed|ing)?\\s+(for\\s+)?(a\\s+(minimum\\s+)?period\\s+of\\s+)?\\d+\\s*(year|month|day)",
+          "retention\\s+period\\s+of\\s+\\d+\\s*(year|month)",
+          "records?\\s+(shall\\s+be\\s+|will\\s+be\\s+)?retain(ed)?\\s+for"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add a record-retention provision specifying retention periods and preservation method consistent with the credit union's records preservation program (12 CFR Part 749; for FISCUs, 12 CFR 741.3), and meet the BSA five-year minimum for BSA/AML records (31 CFR 1010.430). Examiners treat undefined retention as a records-preservation deficiency."
+    },
+    {
+      "id": "gov_enforcement_exception",
+      "label": "Enforcement / exception process",
+      "description": "A statement of consequences for non-compliance and/or a defined process for requesting, approving, and documenting exceptions or waivers to the policy.",
+      "regulatory_cite": "NCUA Examiner's Guide (management and internal controls)",
+      "weight": 2,
+      "detect": {
+        "keywords_any": [
+          "enforcement",
+          "non-compliance",
+          "noncompliance",
+          "violation of this policy",
+          "violations of this policy",
+          "disciplinary action",
+          "subject to disciplinary action",
+          "exceptions to this policy",
+          "exception process",
+          "exception request",
+          "exception approval",
+          "subject to discipline",
+          "failure to comply",
+          "failure to adhere",
+          "consequences of non-compliance",
+          "deviations from this policy",
+          "waiver of this policy",
+          "policy exception",
+          "exceptions must be approved",
+          "up to and including termination"
+        ],
+        "regex_any": [
+          "(violation|breach|failure\\s+to\\s+comply)[^.]{0,40}(disciplin|terminat|enforce)",
+          "exception[s]?\\s+(to\\s+this\\s+(policy|procedure)|must\\s+be\\s+(approved|documented|requested))",
+          "deviation[s]?\\s+from\\s+this\\s+(policy|procedure)"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add an enforcement/exception section stating consequences of non-compliance and a documented process for approving and tracking exceptions (who approves, how logged). This demonstrates the policy is actually controlled by management and not merely advisory."
+    },
+    {
+      "id": "gov_distribution_training",
+      "label": "Distribution / training / acknowledgment",
+      "description": "A provision for how the policy is communicated to affected staff and, where relevant, training or acknowledgment of receipt/understanding.",
+      "regulatory_cite": "12 CFR Part 748 / Appendix A (BSA and security training program); NCUA Examiner's Guide (communication of policies)",
+      "weight": 1,
+      "detect": {
+        "keywords_any": [
+          "annual training",
+          "ongoing training",
+          "distributed to",
+          "communicated to staff",
+          "communicated to all staff",
+          "communicated to employees",
+          "acknowledgment",
+          "acknowledgement",
+          "all employees will",
+          "staff will be trained",
+          "employees will be trained",
+          "made available to",
+          "made available to all staff",
+          "employee acknowledgment",
+          "acknowledgment of receipt",
+          "training requirement",
+          "training and awareness",
+          "dissemination",
+          "appropriate personnel will be trained",
+          "staff training",
+          "annual employee training"
+        ],
+        "regex_any": [
+          "(annual|ongoing|periodic)\\s+training",
+          "(communicat|distribut|disseminat)[a-z]*\\s+to\\s+(all\\s+)?(staff|employees|personnel)",
+          "(employee|staff)\\s+acknowledg(e)?ment",
+          "(staff|employees|personnel)\\s+will\\s+be\\s+trained"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add a distribution/training provision describing how affected staff are made aware of the policy (and acknowledge it). Examiners look for evidence policies are communicated and that staff are trained (e.g., the BSA training expectation in 12 CFR Part 748, Appendix A), not just filed."
+    },
+    {
+      "id": "gov_signature_block",
+      "label": "Approval signature / sign-off block",
+      "description": "A signature or sign-off block (signature line, approver name, title such as Board Chair or CEO, and approval date) that makes the board/officer approval verifiable on the face of the document.",
+      "regulatory_cite": "12 CFR 701.4; NCUA Examiner's Guide (evidence of board adoption)",
+      "weight": 2,
+      "detect": {
+        "keywords_any": [
+          "signature of",
+          "signed by",
+          "approved by:",
+          "board chair signature",
+          "board chairperson signature",
+          "chairman of the board",
+          "ceo signature",
+          "president/ceo",
+          "approval signature",
+          "sign-off",
+          "signoff",
+          "authorized signature",
+          "/s/",
+          "name and title",
+          "secretary of the board",
+          "board secretary attestation",
+          "attested by"
+        ],
+        "regex_any": [
+          "approved\\s+by\\s*[:\\-]",
+          "signature\\s*(of\\s+\\w+)?\\s*[:\\-]",
+          "(board\\s+chair(person)?|chairman|ceo|president|secretary)\\s*[:\\-]?\\s*_{3,}",
+          "_{4,}\\s*(date|signature|title)"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add an approval sign-off block (signature line, name, title such as Board Chair or CEO, and approval date) so the board/officer approval is verifiable on the face of the document rather than asserted only in narrative text."
+    },
+    {
+      "id": "gov_supervisory_committee_oversight",
+      "label": "Supervisory committee / internal audit oversight",
+      "description": "A provision recognizing the Supervisory Committee's (or internal audit's) role in independent oversight, review, or audit of the area the policy governs - a credit-union-specific governance control distinct from board approval.",
+      "regulatory_cite": "12 CFR Part 715 (Supervisory Committee Audits and Verifications); 12 CFR 701.4; NCUA Examiner's Guide (independent oversight)",
+      "weight": 2,
+      "detect": {
+        "keywords_any": [
+          "supervisory committee",
+          "supervisory committee review",
+          "supervisory committee audit",
+          "supervisory committee oversight",
+          "supervisory committee will review",
+          "supervisory committee responsibilities",
+          "internal audit",
+          "internal auditor",
+          "independent audit",
+          "audit committee",
+          "subject to supervisory committee",
+          "reviewed by the supervisory committee",
+          "supervisory committee shall",
+          "annual supervisory committee audit"
+        ],
+        "regex_any": [
+          "supervisory\\s+committee[^.]{0,40}(review|audit|oversee|oversight|verif|examine)",
+          "(internal|independent)\\s+audit[^.]{0,30}(review|oversee|test|examine)"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Reference the Supervisory Committee's independent oversight/audit role (or internal audit) for this area, consistent with 12 CFR Part 715. Examiners expect a credit union to show independent review of controls separate from the board's approval and management's day-to-day operation."
+    }
+  ],
+  "red_flags": [
+    {
+      "id": "gov_rf_stale_review",
+      "label": "Stale / past-due review date",
+      "suggestion": "The last-reviewed date appears to be older than one year (as of the 2026 review cycle this includes 2024 and earlier). Re-present the policy to the Board of Directors for review and update the review date; an overdue review undercuts the at-least-annual review obligation expected under 12 CFR 701.4.",
+      "weight": 2,
+      "regex_any": [
+        "last\\s+review(ed)?\\s*(date)?\\s*[:\\-]?\\s*(\\d{1,2}[/-]\\d{1,2}[/-]\\s*20(0\\d|1\\d|2[0-4]))",
+        "(reviewed|revised)\\s*[:\\-]?\\s*[a-z]+\\s+\\d{1,2},?\\s+20(0\\d|1\\d|2[0-4])",
+        "review\\s+date\\s*[:\\-]?\\s*(\\d{1,2}[/-]\\d{1,2}[/-]\\s*)?20(0\\d|1\\d|2[0-4])"
+      ],
+      "keywords_any": [
+        "last reviewed: 201",
+        "last reviewed: 2020",
+        "last reviewed: 2021",
+        "last reviewed: 2022",
+        "last reviewed: 2023",
+        "last reviewed: 2024",
+        "revised: 2019",
+        "revised: 2022",
+        "revised: 2023",
+        "revised: 2024",
+        "review date: 2022",
+        "review date: 2023",
+        "review date: 2024",
+        "last board review: 2023",
+        "last board review: 2024"
+      ]
+    },
+    {
+      "id": "gov_rf_review_biennial_or_longer",
+      "label": "Review cadence longer than annual",
+      "suggestion": "The stated policy review cadence is longer than annual (e.g., every two/three years, biennial, or triennial). Tighten the policy to require board review at least annually, consistent with 12 CFR 701.4 and examiner expectations for credit-union policy governance. (Note: the Part 715 supervisory-committee member-account verification cycle of at least once every two years is a separate, legitimate requirement and should not be confused with policy-review cadence.)",
+      "weight": 2,
+      "regex_any": [
+        "review(ed)?\\s+(this\\s+policy\\s+)?(every\\s+)?(two|three|four|five|2|3|4|5|24|36|48|60)\\s*(years|months)",
+        "(biennial|biannual|every\\s+other\\s+year|triennial|every\\s+two\\s+years|every\\s+three\\s+years)\\s+review",
+        "review(ed)?\\s+(on\\s+a\\s+)?(biennial|triennial|every-other-year)\\s+basis"
+      ],
+      "keywords_any": [
+        "reviewed every two years",
+        "reviewed every three years",
+        "reviewed every five years",
+        "biennial review",
+        "triennial review",
+        "reviewed every 24 months",
+        "reviewed every 36 months",
+        "policy reviewed every other year",
+        "policy reviewed on a biennial basis",
+        "reviewed once every two years"
+      ]
+    },
+    {
+      "id": "gov_rf_retention_too_short",
+      "label": "Retention period under the required minimum",
+      "suggestion": "A stated retention period appears shorter than required. BSA/AML records generally require a five-year minimum (31 CFR 1010.430), and certain records under the credit union's records preservation program (12 CFR Part 749) must be kept longer. Confirm the period meets the longest applicable legal minimum and correct if short.",
+      "weight": 3,
+      "regex_any": [
+        "retain(ed)?\\s+(for\\s+)?(a\\s+(minimum\\s+)?period\\s+of\\s+)?(one|two|three|four|1|2|3|4)\\s*years?",
+        "retention\\s+period\\s+of\\s+(one|two|three|four|1|2|3|4)\\s*years?",
+        "records?\\s+(shall\\s+be\\s+|will\\s+be\\s+)?(retained|kept|maintained)\\s+for\\s+(one|two|three|four|1|2|3|4)\\s*years?"
+      ],
+      "keywords_any": [
+        "retained for 1 year",
+        "retained for 2 years",
+        "retained for 3 years",
+        "retained for 4 years",
+        "retention period of 2 years",
+        "retention period of 3 years",
+        "retain for one year",
+        "retained for two years",
+        "retained for three years",
+        "kept for two years",
+        "maintained for three years"
+      ]
+    },
+    {
+      "id": "gov_rf_ctr_threshold_wrong",
+      "label": "Incorrect CTR threshold (not more than $10,000)",
+      "suggestion": "A Currency Transaction Report threshold other than more than $10,000 is stated. A credit union must file a CTR for currency transactions of more than $10,000 in aggregate cash in or cash out by or on behalf of one member in one business day (31 CFR 1010.311); correct the figure.",
+      "weight": 3,
+      "regex_any": [
+        "ctr[^.]{0,40}\\$\\s?(5,?000|7,?500|15,?000|20,?000|25,?000)",
+        "currency\\s+transaction\\s+report[^.]{0,40}\\$\\s?(5,?000|7,?500|15,?000|20,?000)"
+      ],
+      "keywords_any": [
+        "ctr threshold of $5,000",
+        "ctr threshold of $15,000",
+        "ctr threshold of $20,000",
+        "currency transaction report over $5,000",
+        "ctr for transactions over $5,000",
+        "ctr for cash over $15,000"
+      ]
+    },
+    {
+      "id": "gov_rf_ofac_deadline_wrong",
+      "label": "Incorrect OFAC blocked/rejected report deadline (not 10 business days)",
+      "suggestion": "An OFAC reporting deadline other than 10 business days is stated. Blocked and rejected transactions must be reported to OFAC within 10 business days of the action (31 CFR 501.603 and 501.604); correct the deadline.",
+      "weight": 2,
+      "regex_any": [
+        "ofac[^.]{0,60}within\\s+(5|7|15|20|30)\\s*(business\\s+)?days",
+        "block(ed)?[^.]{0,40}report[^.]{0,40}within\\s+(5|7|15|20|30)\\s*(business\\s+)?days"
+      ],
+      "keywords_any": [
+        "ofac within 30 days",
+        "ofac within 15 business days",
+        "report to ofac within 20 days",
+        "ofac within 5 business days",
+        "ofac within 7 business days"
+      ]
+    },
+    {
+      "id": "gov_rf_travel_rule_wrong",
+      "label": "Incorrect Travel Rule threshold (not $3,000)",
+      "suggestion": "A Funds Transfer / Travel Rule recordkeeping threshold other than $3,000 is stated. The BSA recordkeeping and Travel Rule apply to transmittals of funds of $3,000 or more (31 CFR 1010.410); correct the figure.",
+      "weight": 2,
+      "regex_any": [
+        "travel\\s+rule[^.]{0,40}\\$\\s?(1,?000|2,?000|5,?000|10,?000)",
+        "transmittal[^.]{0,40}\\$\\s?(1,?000|2,?000|5,?000|10,?000)\\s+or\\s+more"
+      ],
+      "keywords_any": [
+        "travel rule threshold of $1,000",
+        "travel rule threshold of $5,000",
+        "travel rule of $10,000",
+        "transmittals of $5,000 or more",
+        "travel rule threshold of $2,000"
+      ]
+    },
+    {
+      "id": "gov_rf_sar_deadline_wrong",
+      "label": "Incorrect SAR filing deadline (not 30 days)",
+      "suggestion": "A SAR filing deadline other than 30 calendar days is stated. A federally insured credit union must file a SAR within 30 calendar days of initial detection (up to 60 days if no suspect is identified) under 12 CFR 748.1 and 31 CFR 1020.320; correct the deadline.",
+      "weight": 2,
+      "regex_any": [
+        "(sar|suspicious\\s+activity\\s+report)[^.]{0,60}within\\s+(10|15|20|45|90)\\s*(calendar\\s+)?days",
+        "file[^.]{0,40}(sar|suspicious\\s+activity\\s+report)[^.]{0,40}within\\s+(45|90)\\s*days"
+      ],
+      "keywords_any": [
+        "sar within 45 days",
+        "sar within 90 days",
+        "file a sar within 15 days",
+        "file a sar within 10 days",
+        "suspicious activity report within 45 days",
+        "sar within 20 days"
+      ]
+    },
+    {
+      "id": "gov_rf_draft_watermark",
+      "label": "Document still marked DRAFT / not approved",
+      "suggestion": "The document appears to be marked DRAFT or 'pending approval'. Finalize and obtain documented Board of Directors approval; an unapproved draft cannot serve as the credit union's governing policy under 12 CFR 701.4.",
+      "weight": 2,
+      "regex_any": [
+        "\\bdraft\\b\\s+(version|document|policy|copy|-\\s*not)",
+        "draft\\s*[\\-—]\\s*not\\s+for",
+        "pending\\s+(board\\s+)?approval",
+        "awaiting\\s+board\\s+approval",
+        "not\\s+yet\\s+approved",
+        "for\\s+discussion\\s+only",
+        "watermark[^.]{0,20}draft"
+      ],
+      "keywords_any": [
+        "draft - not for distribution",
+        "draft version",
+        "working draft",
+        "draft policy",
+        "pending board approval",
+        "awaiting board approval",
+        "not yet approved",
+        "for discussion only",
+        "subject to board approval",
+        "proposed policy - draft"
+      ]
+    },
+    {
+      "id": "gov_rf_bank_framing",
+      "label": "Bank / non-credit-union framing or wrong regulator",
+      "suggestion": "The document uses bank-only framing or references a regulator that does not supervise credit unions (e.g., 'the Bank', 'depositors', 'checking account', OCC/FDIC/OTS, Regulation DD). Re-frame for a credit union: use 'the Credit Union', 'members', 'share/share draft accounts', 'dividends', 'NCUA', and the corresponding NCUA rule (e.g., Part 707 truth-in-savings, not Reg DD). Mismatched framing suggests the policy was copied from a bank template and not adapted to a credit union.",
+      "weight": 1,
+      "regex_any": [
+        "\\boffice\\s+of\\s+the\\s+comptroller\\b",
+        "\\b(occ|ots)\\b",
+        "(fdic)[^.]{0,30}(insured|insurance|member\\s+fdic)",
+        "regulation\\s+dd\\b",
+        "\\bthe\\s+bank\\s+(shall|will|must|requires|maintains)",
+        "checking\\s+account[s]?",
+        "\\bdepositor[s]?\\b"
+      ],
+      "keywords_any": [
+        "member fdic",
+        "fdic insured",
+        "the bank shall",
+        "the bank will",
+        "our bank",
+        "bank customers",
+        "checking account",
+        "depositors",
+        "regulation dd",
+        "office of the comptroller of the currency",
+        "occ examination",
+        "office of thrift supervision"
+      ]
+    }
+  ],
+  "scoring_notes": "Universal hygiene area applied to every credit-union policy/procedure document and framed entirely for an NCUA-regulated credit union (member, share/share draft, dividend, board of directors, supervisory committee, NCUA). The CU governance anchor is 12 CFR 701.4 (FCU board direction and control, non-delegable) and 12 CFR Part 749 (records preservation; for FISCUs, 12 CFR 741.3). Weight-3 elements (board approval, at-least-annual review cadence, named responsible owner, record retention) are the load-bearing governance controls and should dominate the score; weight-2 elements (effective date, last-reviewed date, version control, regulatory citations, enforcement/exception, signature block, supervisory-committee oversight) are strong supporting controls; weight-1 structural elements (purpose, scope, definitions, distribution/training) are best-practice and should not sink an otherwise compliant policy. 16 required elements, within the 10-16 target band. Detection was deliberately broadened: each required element carries many realistic lowercase CU-worded synonym/variant phrases plus stem/spacing regex, with min_any_hits=1 so any single genuine phrasing counts as present, so a genuinely compliant CU policy is not falsely flagged 'missing'. Phrases are kept discriminating for their element - no bare generic words ('policy','member','account','procedure','credit union') are used as standalone detectors. AUDIT CORRECTIONS APPLIED: (1) gov_defined_terms - removed over-broad generic keywords ('the term','means the','is defined as','as defined') and tightened the bare-'definitions' regex to require a trailing colon/dash so it keys on a real Definitions heading rather than any passing mention; (2) gov_rf_ofac_deadline_wrong - rewrote the regex to require 'within <N> ... days' so it can no longer false-positive on an unrelated calendar date (e.g., 'September 30') near the word OFAC, and dropped the floating bare number alternative; (3) gov_rf_review_biennial_or_longer - anchored the cadence regex to 'review[ed] ... <N> years/months' (plural only) and clarified that the Part 715 supervisory-committee verification cycle of at least once every two years is a separate legitimate requirement, not a policy-review defect, so the flag does not misfire on a compliant Part 715 reference; (4) gov_rf_retention_too_short - made the trailing 'year(s)' optional-plural so '...for 2 year' and '...for 2 years' both match; (5) added Part 715 and Part 741 to regulatory_basis and added 'share draft'/'member' to doc_match content_keywords; (6) refined gov_record_retention and gov_distribution_training suggestions to cite Part 741.3 (FISCU) and Part 748 Appendix A respectively. Red flags are penalties applied ONLY when offending content is PRESENT (stale/biennial review, sub-minimum retention, wrong BSA thresholds for CTR/Travel Rule/OFAC/SAR, DRAFT status, bank/wrong-regulator framing) and must never by themselves satisfy any required element. Threshold red flags fire on WRONG values only (CTR not >$10,000; Travel Rule not $3,000; OFAC not 10 business days; SAR not 30 days; retention under 5 years) and never on correct ones - the correct values (10000/3000/10/30/5) are deliberately excluded from every threshold alternation. The gov_rf_bank_framing flag catches bank templates that were not adapted to a credit union (OCC/FDIC/OTS, Reg DD, 'the Bank', 'depositors', 'checking account') - weighted 1 because some CU policies legitimately mention NCUSIF/FDIC-comparison language, so it is a soft nudge rather than a heavy penalty. The stale-review year ranges are anchored to the 2026 review cycle (2024 and earlier) and should be advanced as the current year advances so they keep catching reviews older than one year. All citations verified against current eCFR/NCUA sources (12 CFR 701.4, Part 715, Part 748/748.1, Part 749, Part 741.3; 31 CFR 1010.430, 1010.311, 1010.410, 501.603/604, 1020.320) - no fabricated sub-sections; OCC/FDIC/OTS bank-only references have been removed from the regulatory framework entirely (they appear only inside the gov_rf_bank_framing detector, as anti-patterns to penalize)."
+}

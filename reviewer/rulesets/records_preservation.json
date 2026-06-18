@@ -1,0 +1,782 @@
+{
+  "area_id": "records_preservation",
+  "area_name": "Records Preservation Program",
+  "abbrev": "Records",
+  "applicability": "core",
+  "regulatory_basis": [
+    "NCUA 12 CFR Part 749 (Records Preservation Program and Appendices)",
+    "12 CFR 749.0 (purpose and scope)",
+    "12 CFR 749.1 (definitions: vital records, vital member services, catastrophic act)",
+    "12 CFR 749.2 (vital records preservation program - written program: designated staff, storage/destruction schedule, records preservation log)",
+    "12 CFR 749.3 (vital records center - storage facility far enough from the credit union's offices to avoid simultaneous loss)",
+    "12 CFR 749.4 (format for vital records preservation)",
+    "12 CFR Part 749, Appendix A (Record Retention Guidelines - permanent and periodically destroyable records)",
+    "12 CFR Part 749, Appendix B (Catastrophic Act Preparedness Guidelines - business resumption plan reviewed at least annually)",
+    "12 CFR 748.0(b)/748.1(b) (catastrophic act definition and notification of NCUA regional director within 5 business days)",
+    "NCUA Examiner's Guide (records preservation, vital records, and disaster/business continuity expectations)"
+  ],
+  "doc_match": {
+    "filename_keywords": [
+      "records preservation",
+      "records_preservation",
+      "vital records",
+      "vital_records",
+      "record retention",
+      "records retention",
+      "record_retention",
+      "catastrophic act",
+      "catastrophic_act",
+      "749",
+      "preservation program"
+    ],
+    "content_keywords": [
+      "records preservation program",
+      "vital records preservation program",
+      "vital records",
+      "vital records center",
+      "vital member services",
+      "record retention schedule",
+      "records retention schedule",
+      "records preservation log",
+      "catastrophic act",
+      "part 749",
+      "12 cfr 749",
+      "off-site storage",
+      "offsite storage",
+      "reconstruct vital records",
+      "preservation of records",
+      "record retention guidelines",
+      "appendix a",
+      "appendix b",
+      "duplicate vital records",
+      "far enough"
+    ],
+    "min_content_hits": 3
+  },
+  "required_elements": [
+    {
+      "id": "rp_board_approved_program",
+      "label": "Board-approved written records preservation program",
+      "description": "Explicit statement that the credit union maintains a WRITTEN vital records preservation program that has been reviewed and approved (adopted/ratified) by the Board of Directors, evidencing board-level ownership rather than staff-only sign-off. 12 CFR 749.2 requires the program to be in writing; board adoption reflects the board's non-delegable direction-and-control responsibility under 12 CFR 701.4.",
+      "regulatory_cite": "12 CFR 749.2 (program must be in writing); 12 CFR 701.4 (board direction and control)",
+      "weight": 3,
+      "detect": {
+        "keywords_any": [
+          "records preservation program",
+          "vital records preservation program",
+          "written records preservation program",
+          "written vital records preservation program",
+          "approved by the board",
+          "board of directors approved",
+          "board-approved",
+          "adopted by the board",
+          "ratified by the board",
+          "board approval",
+          "this program was approved by the board",
+          "board of directors adopted",
+          "approved by the board of directors",
+          "program is in writing"
+        ],
+        "regex_any": [
+          "(vital\\s+)?records?\\s+preservation\\s+program",
+          "(approv|adopt|ratif)\\w*\\s+by\\s+the\\s+board",
+          "written\\s+(vital\\s+)?records?\\s+preservation\\s+program"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "State that the credit union maintains a WRITTEN vital records preservation program approved by the Board of Directors (e.g., 'This Records Preservation Program was reviewed and approved by the Board of Directors on [date]'). 12 CFR 749.2 requires the program to be in writing, and under 12 CFR 701.4 the board's responsibility for the credit union's direction and control is non-delegable."
+    },
+    {
+      "id": "rp_identify_vital_records",
+      "label": "Identification of vital records",
+      "description": "The program identifies the credit union's vital records as defined in 12 CFR 749.1 - the member account balance lists, financial reports (asset/liability accounts and reconcilements), the list of the credit union's accounts at financial institutions, insurance policies and investments, and emergency contact information - rather than leaving 'vital records' undefined.",
+      "regulatory_cite": "12 CFR 749.1 (definition of vital records and vital member services); 12 CFR Part 749, Appendix A",
+      "weight": 3,
+      "detect": {
+        "keywords_any": [
+          "vital records",
+          "identification of vital records",
+          "identify vital records",
+          "records considered vital",
+          "vital records include",
+          "list of vital records",
+          "vital records are defined",
+          "vital records inventory",
+          "member account balance",
+          "share, deposit, and loan balances",
+          "reconstruct the financial condition",
+          "categories of vital records",
+          "vital member records",
+          "vital member services"
+        ],
+        "regex_any": [
+          "vital\\s+records?",
+          "(identif|defin|list|inventor)\\w*\\s+(of\\s+)?vital\\s+records?",
+          "(member\\s+account|share[, ].{0,20}loan)\\s+balanc\\w*",
+          "vital\\s+member\\s+services"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Identify the credit union's VITAL RECORDS as defined in 12 CFR 749.1: the list of share/deposit and loan balances for each member's account, a financial report of the credit union's asset and liability accounts with reconcilements, the list of the credit union's accounts at other financial institutions plus insurance policies and investments, and emergency contact information - the records needed to reconstruct the credit union's records and restore vital member services."
+    },
+    {
+      "id": "rp_designated_staff",
+      "label": "Designated staff responsible for vital records preservation",
+      "description": "The program designates the staff responsible for maintaining the vital records preservation program, as expressly required by 12 CFR 749.2. This is the named-responsibility element the regulation mandates inside the written program (distinct from a board-level program owner).",
+      "regulatory_cite": "12 CFR 749.2 (designated staff responsible for vital records preservation)",
+      "weight": 3,
+      "detect": {
+        "keywords_any": [
+          "designated staff",
+          "staff responsible for vital records",
+          "responsible for vital records preservation",
+          "records custodian",
+          "records preservation officer",
+          "records officer",
+          "person responsible for vital records",
+          "designated personnel",
+          "designated employee",
+          "staff member responsible",
+          "employee responsible for the program",
+          "management official responsible",
+          "responsible for maintaining the program",
+          "records management officer"
+        ],
+        "regex_any": [
+          "designat\\w+\\s+(staff|personnel|employee|official)",
+          "(staff|employee|person|official)\\s+responsible\\s+for\\s+(the\\s+)?(vital\\s+records?|records?\\s+preservation|program)",
+          "records?\\s+(custodian|officer|preservation\\s+officer|management\\s+officer)"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Designate the STAFF responsible for the vital records preservation program (a specific role/position, e.g., 'The Records Preservation Officer is responsible for maintaining this program'). 12 CFR 749.2 requires the written program to designate the staff responsible for vital records preservation."
+    },
+    {
+      "id": "rp_storage_destruction_schedule",
+      "label": "Schedule for storage and destruction of records",
+      "description": "The program contains a schedule for the storage of vital records and for the destruction of records, as expressly required by 12 CFR 749.2, consistent with the retention guidance in Appendix A (records kept permanently vs. records appropriate for periodic destruction).",
+      "regulatory_cite": "12 CFR 749.2 (schedule for storage and destruction); 12 CFR Part 749, Appendix A (Record Retention Guidelines)",
+      "weight": 3,
+      "detect": {
+        "keywords_any": [
+          "records retention schedule",
+          "record retention schedule",
+          "retention schedule",
+          "schedule for storage and destruction",
+          "storage and destruction schedule",
+          "schedule for storage",
+          "destruction schedule",
+          "retention period",
+          "retention periods",
+          "retained permanently",
+          "permanent retention",
+          "retention guidelines",
+          "how long records are kept",
+          "minimum retention",
+          "schedule of retention",
+          "appendix a"
+        ],
+        "regex_any": [
+          "(retention|storage(\\s+and\\s+destruction)?|destruction)\\s+(schedule|period|periods|guidelines)",
+          "retain(ed)?\\s+(records?\\s+)?(for\\s+)?(a\\s+(minimum\\s+)?period\\s+of\\s+)?(\\d+|one|two|three|five|six|seven|ten)\\s*(year|month)",
+          "retain(ed)?\\s+permanently"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add a schedule for the STORAGE and DESTRUCTION of records (how long each class of record is kept, including records retained permanently). 12 CFR 749.2 requires the written program to contain a schedule for storage and destruction of records, and Appendix A lists which records are kept permanently versus those appropriate for periodic destruction."
+    },
+    {
+      "id": "rp_preservation_log",
+      "label": "Records preservation log",
+      "description": "The program maintains a records preservation log documenting, for each preserved record, the name of the record, its storage location, the date it was stored, and the name of the person submitting it - the log expressly required by 12 CFR 749.2.",
+      "regulatory_cite": "12 CFR 749.2 (records preservation log)",
+      "weight": 3,
+      "detect": {
+        "keywords_any": [
+          "records preservation log",
+          "preservation log",
+          "records log",
+          "log of vital records",
+          "record name, storage location",
+          "name of the record stored",
+          "date the record was stored",
+          "log documenting each record",
+          "logs each vital record",
+          "inventory log",
+          "storage log",
+          "name of the person submitting"
+        ],
+        "regex_any": [
+          "records?\\s+preservation\\s+log",
+          "preservation\\s+log",
+          "log\\s+(documenting|of|that\\s+records?|each\\s+(vital\\s+)?record)",
+          "(storage|inventory)\\s+log"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add a RECORDS PRESERVATION LOG that documents, for each preserved record, the record's name, its storage location, the date it was stored, and the name of the person who submitted it. 12 CFR 749.2 expressly requires the written program to include such a log."
+    },
+    {
+      "id": "rp_vital_records_center",
+      "label": "Designated vital records center / off-site storage location",
+      "description": "The program designates a vital records center (a storage facility - which may be another federally insured credit union or an approved electronic/cloud alternative) where duplicate vital records are maintained away from the main office, per 12 CFR 749.3.",
+      "regulatory_cite": "12 CFR 749.2 (maintain duplicate vital records at a vital records center); 12 CFR 749.3 (vital records center)",
+      "weight": 3,
+      "detect": {
+        "keywords_any": [
+          "vital records center",
+          "records center",
+          "off-site storage",
+          "offsite storage",
+          "off site storage",
+          "off-site location",
+          "offsite location",
+          "alternate storage location",
+          "secondary location",
+          "remote storage",
+          "storage facility",
+          "designated storage location",
+          "off-site backup location",
+          "cloud storage",
+          "third-party storage provider",
+          "backup site",
+          "another federally insured credit union",
+          "duplicate vital records"
+        ],
+        "regex_any": [
+          "vital\\s+records?\\s+center",
+          "off[-\\s]?site\\s+(storage|location|facility|backup)",
+          "(alternate|secondary|remote|backup)\\s+(storage\\s+)?(location|site|facility)",
+          "storage\\s+facility"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Designate a vital records center or off-site storage location (a storage facility - which 12 CFR 749.3 says may include another federally insured credit union, or an approved electronic/cloud alternative) where duplicate vital records are kept. 12 CFR 749.2 requires duplicate vital records to be maintained at a vital records center, and that location must be identified in the program."
+    },
+    {
+      "id": "rp_safe_distance",
+      "label": "Storage located far enough from the main office to avoid simultaneous loss",
+      "description": "The vital records center / off-site storage is located far enough from the credit union's offices that the same catastrophic act is unlikely to destroy both sets of records - the 'far enough to avoid the simultaneous loss of both sets of records' standard of 12 CFR 749.3.",
+      "regulatory_cite": "12 CFR 749.3 (location far enough to avoid the simultaneous loss of both sets of records)",
+      "weight": 2,
+      "detect": {
+        "keywords_any": [
+          "safe distance",
+          "located a safe distance",
+          "far enough",
+          "far enough from the credit union",
+          "sufficient distance",
+          "geographically separate",
+          "geographically distant",
+          "geographic separation",
+          "avoid the simultaneous loss",
+          "simultaneous loss of both sets",
+          "different geographic area",
+          "outside the immediate area",
+          "not subject to the same disaster",
+          "remote from the main office",
+          "physically separated from the main office"
+        ],
+        "regex_any": [
+          "safe\\s+distance",
+          "far\\s+enough",
+          "(sufficient|reasonable|adequate)\\s+distance",
+          "simultaneous\\s+loss",
+          "geographic\\w*\\s+(separat|distant|distinct|area)",
+          "(far|distant|remote)\\s+(enough\\s+)?from\\s+the\\s+(main|home|credit\\s+union)\\s+(office|offices)?"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "State that the vital records center / off-site storage is located FAR ENOUGH from the credit union's offices to avoid the simultaneous loss of both sets of records in a catastrophic act (e.g., in a different geographic area), as 12 CFR 749.3 requires the vital records center to be at a location far enough from the credit union's offices to avoid simultaneous loss."
+    },
+    {
+      "id": "rp_format_medium",
+      "label": "Format / medium of preserved records",
+      "description": "The program specifies the format or medium in which records are preserved - any format that can be used to reconstruct the credit union's records, that accurately reflects the information, remains accessible to those entitled by law, and is capable of reproduction by transmission, printing, or otherwise - consistent with 12 CFR 749.4.",
+      "regulatory_cite": "12 CFR 749.4 (format for vital records preservation)",
+      "weight": 2,
+      "detect": {
+        "keywords_any": [
+          "format of records",
+          "format for records",
+          "format for vital records",
+          "medium",
+          "microfilm",
+          "microfiche",
+          "electronic format",
+          "electronic images",
+          "digital images",
+          "digital format",
+          "imaged records",
+          "scanned records",
+          "machine-readable",
+          "optical disk",
+          "magnetic media",
+          "paper copy",
+          "electronic copy",
+          "capable of reproduction",
+          "accurately reflect the information",
+          "any format that can be",
+          "stored electronically"
+        ],
+        "regex_any": [
+          "format\\s+(of|for)\\s+(the\\s+)?(vital\\s+)?records?",
+          "(microfilm|microfiche|electronic|digital|imaged|scanned|optical|magnetic)\\s+(records?|images?|format|copy|media|copies)",
+          "capable\\s+of\\s+reproduction",
+          "accurately\\s+reflect"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Specify the FORMAT/MEDIUM in which vital records are preserved. Per 12 CFR 749.4, records may be preserved in any format that can be used to reconstruct the credit union's records, provided the format accurately reflects the information, remains accessible to all persons entitled to access by law, and is capable of reproduction by transmission, printing, or otherwise (e.g., original, paper duplicate, microfilm/microfiche, or electronic/digital images)."
+    },
+    {
+      "id": "rp_reconstruction_procedures",
+      "label": "Reconstruction of records / restoration of vital member services",
+      "description": "The program addresses reconstructing the credit union's vital records and restoring vital member services (informational account inquiries, share withdrawals and deposits, and loan payments and disbursements) after loss or destruction of originals - the core purpose of Part 749 and the method recommended by 12 CFR 749.2 and Appendix B.",
+      "regulatory_cite": "12 CFR 749.0 (purpose - reconstruct records); 12 CFR 749.2 (method for using duplicate records to restore vital member services); 12 CFR Part 749, Appendix B",
+      "weight": 2,
+      "detect": {
+        "keywords_any": [
+          "reconstruct",
+          "reconstruction",
+          "reconstruct vital records",
+          "reconstruct the records",
+          "reconstruct member accounts",
+          "reconstruct account balances",
+          "restore vital member services",
+          "restore member services",
+          "re-establish",
+          "reestablish",
+          "restore the records",
+          "restoration of records",
+          "rebuild the records",
+          "recreate records",
+          "procedures to reconstruct",
+          "reconstruction procedures",
+          "recovery procedures"
+        ],
+        "regex_any": [
+          "recon(struct|struction)\\w*",
+          "re-?establish\\w*",
+          "(restore|restoration|rebuild|recreate)\\w*\\s+(of\\s+)?(the\\s+)?(records?|(vital\\s+)?member\\s+services)",
+          "reconstruct\\s+(member|account|share|loan)\\s+\\w*"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add procedures to RECONSTRUCT vital records and RESTORE vital member services (informational account inquiries, share withdrawals and deposits, and loan payments and disbursements) after a loss. Reconstruction is the core purpose of Part 749 (12 CFR 749.0), and 12 CFR 749.2 recommends including a method for using the duplicate records to restore vital member services in the event of a catastrophic act."
+    },
+    {
+      "id": "rp_periodic_storage",
+      "label": "Periodic storage / updating of off-site vital records",
+      "description": "Vital records are stored off-site on a periodic (e.g., monthly or quarterly) basis so the off-site duplicate stays current; the regulation requires member account balance lists and financial reports to be current as of the last business day / most recent month-end, which drives a regular off-site storage cycle.",
+      "regulatory_cite": "12 CFR 749.1 (vital records current as of last business day/month-end); 12 CFR 749.2 (schedule for storage)",
+      "weight": 2,
+      "detect": {
+        "keywords_any": [
+          "stored monthly",
+          "monthly basis",
+          "stored quarterly",
+          "quarterly basis",
+          "periodically stored",
+          "stored periodically",
+          "on a periodic basis",
+          "updated periodically",
+          "regular intervals",
+          "at least monthly",
+          "no less than monthly",
+          "backed up monthly",
+          "frequency of storage",
+          "vital records are updated",
+          "refreshed periodically",
+          "rotated off-site",
+          "sent off-site monthly",
+          "current as of the most recent month-end",
+          "preserved within 30 days"
+        ],
+        "regex_any": [
+          "(stored|store|update|updated|back(ed)?\\s*up|backup|rotat\\w+|sent)\\s+(off-?site\\s+)?(at\\s+least\\s+)?(month|quarter|periodic|regular)\\w*",
+          "(monthly|quarterly|periodic|regular)\\s+(basis|interval|storage|backup|update)",
+          "current\\s+as\\s+of\\s+the\\s+(last\\s+business\\s+day|most\\s+recent\\s+month-?end)",
+          "within\\s+(30|thirty)\\s+days"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "State how often vital records are stored/refreshed off-site (e.g., 'duplicate vital records are stored off-site at least monthly') so the off-site copy stays current. 12 CFR 749.1 requires member account balance lists and financial reports to be current (as of the last business day / most recent month-end), which requires a regular off-site storage cycle under the storage schedule in 12 CFR 749.2."
+    },
+    {
+      "id": "rp_catastrophic_act_plan",
+      "label": "Catastrophic act / business resumption preparedness and recovery",
+      "description": "The program addresses preparedness for a catastrophic act (any disaster, natural or otherwise, causing physical destruction or an interruption in vital member services projected to last more than two consecutive business days) and how the credit union resumes vital member services through alternate operating locations or mediums, consistent with Appendix B.",
+      "regulatory_cite": "12 CFR 749.1 / 748.0(b) (definition of catastrophic act); 12 CFR Part 749, Appendix B (Catastrophic Act Preparedness Guidelines)",
+      "weight": 3,
+      "detect": {
+        "keywords_any": [
+          "catastrophic act",
+          "catastrophic event",
+          "disaster recovery",
+          "disaster preparedness",
+          "business continuity",
+          "continuity of operations",
+          "business resumption",
+          "resume operations",
+          "resume vital member services",
+          "restore vital member services",
+          "emergency preparedness",
+          "natural disaster",
+          "preparedness guidelines",
+          "recovery plan",
+          "contingency plan",
+          "appendix b",
+          "disaster plan",
+          "alternate operating location",
+          "shared service center"
+        ],
+        "regex_any": [
+          "catastroph\\w+\\s+(act|event)",
+          "disaster\\s+(recovery|preparedness|plan)",
+          "business\\s+(continuity|resumption)",
+          "continuity\\s+of\\s+operations",
+          "(resume|restore)\\s+(operations|(vital\\s+)?member\\s+services)",
+          "alternate\\s+operating\\s+(location|medium)"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Address CATASTROPHIC ACT / business-resumption preparedness: how the credit union prepares for a disaster (natural or otherwise) that destroys records or interrupts vital member services for more than two consecutive business days, and how it resumes vital member services through alternate operating locations or mediums, following the Catastrophic Act Preparedness Guidelines in 12 CFR Part 749, Appendix B."
+    },
+    {
+      "id": "rp_emergency_contacts",
+      "label": "Emergency contacts / persons authorized to enact the plan",
+      "description": "The program identifies the emergency contact information (for employees, officials, regulators, and vendors) and the persons with authority to enact the recovery plan after a catastrophic act, with up-to-date contact details (an emergency contact list / call tree), as recommended by Appendix B and included in the 749.1 vital records definition.",
+      "regulatory_cite": "12 CFR 749.1 (emergency contact information as a vital record); 12 CFR Part 749, Appendix B (persons with authority to enact the plan)",
+      "weight": 2,
+      "detect": {
+        "keywords_any": [
+          "emergency contact",
+          "emergency contacts",
+          "contact list",
+          "call tree",
+          "call list",
+          "emergency contact list",
+          "persons with authority to enact",
+          "authority to enact the plan",
+          "recovery team",
+          "recovery coordinator",
+          "responsible staff",
+          "designated personnel",
+          "vendor contact information",
+          "contact information in an emergency",
+          "key personnel",
+          "contact information for employees, officials",
+          "responsibilities during a disaster"
+        ],
+        "regex_any": [
+          "emergency\\s+contact\\w*",
+          "call\\s+(tree|list)",
+          "recovery\\s+(team|coordinator|personnel)",
+          "authority\\s+to\\s+enact\\s+(the\\s+)?plan",
+          "persons?\\s+with\\s+authority",
+          "contact\\s+information\\s+for\\s+(employees|officials|vendors|regulators)"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Identify the EMERGENCY CONTACTS (employees, officials, regulators, and vendors) and the persons with authority to enact the recovery plan after a catastrophic act, with an up-to-date contact list / call tree. Emergency contact information is part of the 12 CFR 749.1 vital records definition, and Appendix B expects the plan to name the persons authorized to enact it."
+    },
+    {
+      "id": "rp_ncua_catastrophic_notice",
+      "label": "Notification of NCUA after a catastrophic act (within 5 business days)",
+      "description": "The program states that the credit union will notify the NCUA regional director within 5 business days of any catastrophic act that occurs at its office(s), as required by 12 CFR 748.1(b), and will prepare and file the related catastrophic act record at its main office.",
+      "regulatory_cite": "12 CFR 748.1(b) (catastrophic act report - notify regional director within 5 business days); 12 CFR 748.0(b) (definition)",
+      "weight": 2,
+      "detect": {
+        "keywords_any": [
+          "notify the regional director",
+          "notify ncua",
+          "notification to ncua",
+          "within 5 business days",
+          "within five business days",
+          "catastrophic act report",
+          "catastrophic act notification",
+          "report to the regional director",
+          "748.1(b)",
+          "notify the ncua regional director",
+          "file a catastrophic act report",
+          "notify within 5 business days"
+        ],
+        "regex_any": [
+          "notif\\w+\\s+(the\\s+)?(ncua\\s+)?(regional\\s+director|ncua)",
+          "within\\s+(5|five)\\s+business\\s+days",
+          "catastrophic\\s+act\\s+(report|notification)",
+          "748\\.1\\(b\\)"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "State that the credit union will notify the NCUA regional director within 5 BUSINESS DAYS of any catastrophic act at its office(s) and will prepare and file the related catastrophic act record at its main office, as required by 12 CFR 748.1(b)."
+    },
+    {
+      "id": "rp_annual_review",
+      "label": "At least annual review of the program / recovery plan",
+      "description": "A stated cadence requiring the records preservation / catastrophic-act recovery plan (and the vital records list and storage/destruction schedule) to be reviewed at least annually and updated as the credit union's operations change, consistent with the internal-control recommendation in Appendix B - rather than a one-time adoption.",
+      "regulatory_cite": "12 CFR Part 749, Appendix B (internal controls for reviewing the plan at least annually); NCUA Examiner's Guide",
+      "weight": 2,
+      "detect": {
+        "keywords_any": [
+          "reviewed annually",
+          "reviewed at least annually",
+          "at least annually",
+          "annual review",
+          "reviewed each year",
+          "reviewed on a yearly basis",
+          "reviewed periodically",
+          "periodic review",
+          "reviewed no less than annually",
+          "reviewed every 12 months",
+          "reviewed at least once per year",
+          "reviewed at least once a year",
+          "program will be reviewed",
+          "plan is reviewed at least annually",
+          "updated as circumstances warrant"
+        ],
+        "regex_any": [
+          "review(ed)?\\s+(at\\s+least\\s+)?(once\\s+)?(annual\\w*|yearly|each\\s+year|every\\s+(12|twelve)\\s+months|once\\s+(a|per)\\s+year)",
+          "(annual|periodic)\\s+review",
+          "at\\s+least\\s+annually"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "State a minimum review cadence: 12 CFR Part 749, Appendix B recommends internal controls for reviewing the plan AT LEAST ANNUALLY and updating it as the credit union's operations change. Add language such as 'This program and the catastrophic-act recovery plan are reviewed and updated at least annually by the Board/management.' (Note: Part 749 does not impose a two-year review minimum - annual review is the operative guideline.)"
+    },
+    {
+      "id": "rp_security_confidentiality",
+      "label": "Security and confidentiality of stored records",
+      "description": "Stored and off-site records are protected by physical and electronic safeguards (controlled/restricted access, encryption of electronic vital records, fire-resistant or secure media) so member nonpublic information stays confidential and the duplicates are protected against loss, theft, or alteration.",
+      "regulatory_cite": "12 CFR Part 748, Appendix A (Guidelines for Safeguarding Member Information); 12 CFR Part 716 (privacy of consumer/member financial information)",
+      "weight": 1,
+      "detect": {
+        "keywords_any": [
+          "physical and electronic safeguards",
+          "access controls",
+          "restricted access",
+          "secure storage",
+          "encrypted",
+          "encryption",
+          "confidentiality of member",
+          "protect member information",
+          "safeguard member information",
+          "secured against",
+          "physical security",
+          "logical security",
+          "controlled access",
+          "fireproof",
+          "fire-resistant",
+          "locked storage",
+          "tamper",
+          "protected from unauthorized access"
+        ],
+        "regex_any": [
+          "(physical|electronic|logical)\\s+(and\\s+(electronic|physical|logical)\\s+)?(safeguard|security|access\\s+control)",
+          "encrypt\\w+",
+          "(restrict|control|secure|lock)\\w*\\s+access",
+          "safeguard\\w*\\s+member\\s+information"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add a security/confidentiality provision: protect stored and off-site vital records with physical and electronic safeguards (controlled/restricted access, encryption of electronic vital records, fire-resistant or secure media) so member nonpublic information stays confidential, consistent with the Guidelines for Safeguarding Member Information in 12 CFR Part 748, Appendix A and the privacy obligations under 12 CFR Part 716."
+    },
+    {
+      "id": "rp_record_destruction",
+      "label": "Secure records destruction / disposal procedures",
+      "description": "Procedures for the secure destruction or disposal of records once their retention period has expired, including proper disposal of sensitive member/consumer information, so records are neither destroyed prematurely (before supervisory committee audits and NCUA examinations are complete) nor disposed of insecurely.",
+      "regulatory_cite": "12 CFR 749.2 / Part 749, Appendix A (destruction after retention); 12 CFR 717.83 (FACTA disposal of consumer information)",
+      "weight": 1,
+      "detect": {
+        "keywords_any": [
+          "destruction of records",
+          "record destruction",
+          "records destruction",
+          "disposal of records",
+          "secure disposal",
+          "secure destruction",
+          "shredding",
+          "shredded",
+          "destroyed when",
+          "destroy records",
+          "disposal procedures",
+          "purge records",
+          "destruction schedule",
+          "proper disposal",
+          "disposal of consumer information",
+          "destroyed after the retention period"
+        ],
+        "regex_any": [
+          "(destruction|disposal|destroy|dispos\\w+|shred\\w+|purg\\w+)\\s+(of\\s+)?(the\\s+)?records?",
+          "secure(ly)?\\s+(destroy|dispos|shred)\\w*",
+          "destroyed?\\s+(after|once|when)\\s+\\w*\\s*(retention|period|expir)"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add records DESTRUCTION/DISPOSAL procedures: securely destroy records (e.g., shredding paper, wiping electronic media) only after the retention period in Appendix A expires and after the supervisory committee audit and NCUA examination for that period are complete, and dispose of sensitive member/consumer information consistent with the FACTA disposal rule (12 CFR 717.83)."
+    }
+  ],
+  "red_flags": [
+    {
+      "id": "rp_rf_bank_framing",
+      "label": "Bank / non-credit-union framing (customer, deposits, FDIC/OCC)",
+      "suggestion": "This program uses bank framing (e.g., 'customer', 'depositor', 'checking account', or references to FDIC/OCC/OTS). For an NCUA-supervised credit union, use 'member', 'share account/share draft', 'dividend', 'credit union', and cite NCUA 12 CFR Part 749; replace bank-only terminology and regulator references.",
+      "weight": 1,
+      "keywords_any": [
+        "fdic",
+        "occ",
+        "office of the comptroller",
+        "office of thrift supervision",
+        "our depositors",
+        "the depositor",
+        "checking account holders",
+        "our customers' deposits",
+        "bank's vital records",
+        "the bank shall"
+      ],
+      "regex_any": [
+        "\\bfdic\\b",
+        "\\bocc\\b",
+        "office\\s+of\\s+the\\s+comptroller",
+        "the\\s+bank('s|\\s+(shall|will|must))",
+        "\\bdepositor(s)?\\b"
+      ]
+    },
+    {
+      "id": "rp_rf_offsite_too_close",
+      "label": "Off-site storage at the main office or 'across the street' (not far enough)",
+      "suggestion": "Storing duplicate vital records in the same building, on-site, or immediately adjacent to the main office defeats the purpose of Part 749. 12 CFR 749.3 requires the vital records center to be FAR ENOUGH from the credit union's offices to avoid the simultaneous loss of both sets of records; relocate the off-site copy to a geographically separated location.",
+      "weight": 2,
+      "keywords_any": [
+        "stored in the same building",
+        "stored on-site",
+        "stored on site",
+        "kept at the main office",
+        "stored at the credit union",
+        "in the vault at the main office",
+        "across the street",
+        "next door",
+        "adjacent building",
+        "same premises",
+        "in the same location as the originals"
+      ],
+      "regex_any": [
+        "stored?\\s+(on-?site|in\\s+the\\s+same\\s+building|at\\s+the\\s+(main|home)\\s+office)",
+        "(across\\s+the\\s+street|next\\s+door|adjacent\\s+building|same\\s+premises)"
+      ]
+    },
+    {
+      "id": "rp_rf_review_longer_than_annual",
+      "label": "Program/plan review cadence longer than annual",
+      "suggestion": "12 CFR Part 749, Appendix B recommends reviewing the catastrophic-act recovery plan at least ANNUALLY. A stated cadence longer than one year (e.g., every two, three, or five years) is weaker than the NCUA guideline; tighten the review cycle to at least annually. (Note: Part 749 does not contain a 'two-year' review minimum - do not rely on one.)",
+      "weight": 2,
+      "keywords_any": [
+        "reviewed every two years",
+        "reviewed every three years",
+        "reviewed every five years",
+        "reviewed every 2 years",
+        "reviewed every 3 years",
+        "reviewed every 5 years",
+        "biennial review",
+        "triennial review",
+        "reviewed every four years",
+        "review every 24 months",
+        "review every 36 months",
+        "review every 60 months"
+      ],
+      "regex_any": [
+        "review(ed)?\\s+(every\\s+)?(two|three|four|five|2|3|4|5|24|36|48|60)\\s*(year|month)",
+        "(biennial|triennial|every\\s+two\\s+years|every\\s+three\\s+years|every\\s+five\\s+years)\\s+review"
+      ]
+    },
+    {
+      "id": "rp_rf_no_offsite_storage",
+      "label": "States vital records are NOT stored off-site / only one copy kept",
+      "suggestion": "Keeping only a single copy of vital records on-site, with no off-site duplicate, is a direct Part 749 deficiency. 12 CFR 749.2 and 749.3 require duplicate vital records to be maintained at a vital records center located far enough away to avoid simultaneous loss; establish off-site storage of duplicate vital records.",
+      "weight": 3,
+      "keywords_any": [
+        "no off-site storage",
+        "not stored off-site",
+        "no offsite backup",
+        "only one copy",
+        "single copy is kept",
+        "we do not maintain duplicate",
+        "no duplicate records",
+        "do not store records off-site",
+        "off-site storage is not maintained"
+      ],
+      "regex_any": [
+        "no\\s+off-?site\\s+(storage|backup|copy)",
+        "not\\s+stored?\\s+off-?site",
+        "(only\\s+one|single)\\s+copy",
+        "(do\\s+not|don't|no)\\s+(maintain\\s+)?duplicate"
+      ]
+    },
+    {
+      "id": "rp_rf_premature_destruction",
+      "label": "Records destroyed before audits/exams complete or before the retention minimum",
+      "suggestion": "Destroying records after only one or two years, or before the supervisory committee audit and NCUA examination for that period are complete, can fall short of the NCUA Appendix A guidelines (many records must be kept permanently - charter, bylaws, board minutes, 5300/5310 reports, audit reports, general ledger, member statements). Confirm each period meets the longest applicable Appendix A guideline and that audits/exams are complete before destruction.",
+      "weight": 2,
+      "keywords_any": [
+        "destroyed after one year",
+        "destroy records after 1 year",
+        "retained for only one year",
+        "all records destroyed after two years",
+        "purged after 12 months",
+        "shredded after one year",
+        "destroyed before the audit",
+        "destroyed before examination"
+      ],
+      "regex_any": [
+        "destroy\\w*\\s+(records?\\s+)?after\\s+(one|two|1|2)\\s+years?",
+        "retain\\w*\\s+(for\\s+)?(only\\s+)?(one|two|1|2)\\s+years?\\s+then\\s+(destroy|purge|shred)",
+        "purg\\w+\\s+after\\s+(12|twenty-four|24)\\s+months",
+        "destroy\\w*\\s+before\\s+(the\\s+)?(audit|exam\\w*)"
+      ]
+    },
+    {
+      "id": "rp_rf_draft_unapproved",
+      "label": "Program still marked DRAFT / not board-approved",
+      "suggestion": "The program appears marked DRAFT or pending approval. 12 CFR 749.2 requires a written program; finalize the document and obtain documented Board of Directors approval - an unapproved draft cannot serve as the credit union's records preservation program.",
+      "weight": 2,
+      "keywords_any": [
+        "draft - not for distribution",
+        "draft version",
+        "working draft",
+        "pending board approval",
+        "not yet approved",
+        "for discussion only",
+        "subject to board approval",
+        "draft records preservation program"
+      ],
+      "regex_any": [
+        "\\bdraft\\b\\s+(version|document|program|copy|-\\s*not)",
+        "pending\\s+(board\\s+)?approval",
+        "not\\s+yet\\s+approved",
+        "for\\s+discussion\\s+only"
+      ]
+    },
+    {
+      "id": "rp_rf_wrong_part749_section",
+      "label": "Miscited Part 749 section (e.g., program cited to 749.1 instead of 749.2)",
+      "suggestion": "Verify Part 749 section citations: 749.0 = purpose and scope; 749.1 = definitions (vital records, vital member services, catastrophic act); 749.2 = the written vital records preservation program (designated staff, storage/destruction schedule, preservation log); 749.3 = vital records center ('far enough' to avoid simultaneous loss); 749.4 = format for preservation. Citing the written-program requirement to 749.1, or the format requirement to 749.2, is incorrect.",
+      "weight": 1,
+      "keywords_any": [
+        "749.1 requires the program",
+        "program under 749.1",
+        "749.4 requires a written program",
+        "749.2 format",
+        "reviewed every two years per part 749",
+        "749.1 every two years"
+      ],
+      "regex_any": [
+        "749\\.1\\s+requires?\\s+(the\\s+)?(written\\s+)?program",
+        "749\\.4\\s+requires?\\s+(a\\s+)?(written\\s+)?program",
+        "749\\.2\\s+(format|medium)",
+        "749\\.\\d\\s+.{0,30}every\\s+two\\s+years"
+      ]
+    }
+  ],
+  "scoring_notes": "Records Preservation Program area under NCUA 12 CFR Part 749 (plus Appendix A retention guidelines and Appendix B catastrophic-act guidelines). CRITICAL CORRECTIONS made to the draft: (1) Section numbering was scrambled and is now fixed to the actual eCFR structure - 749.0 purpose/scope; 749.1 DEFINITIONS (vital records, vital member services, catastrophic act); 749.2 the WRITTEN vital records preservation program (must be in writing and contain designated staff, a schedule for storage AND destruction, and a records preservation log); 749.3 vital records center (a storage facility, which may be another federally insured credit union, located FAR ENOUGH from the credit union's offices to avoid the simultaneous loss of both sets of records); 749.4 FORMAT for preservation. The draft repeatedly miscited the program to 749.1 (it is 749.2) and the format to 749.2/749.4 (it is 749.4); all element cites were corrected and a new red flag (rp_rf_wrong_part749_section) catches that specific miscitation. (2) The draft's 'reviewed at least once every two years' was a FABRICATED statutory minimum - Part 749 contains no two-year review requirement. The real cadence is Appendix B's recommendation to review the recovery plan AT LEAST ANNUALLY; the periodic-review element (rp_annual_review) and the corresponding red flag (rp_rf_review_longer_than_annual) were rewritten accordingly, and the red flag now fires when review is stated as longer than annual (every two/three/five years), not 'longer than two years.' (3) Three regulatorily MANDATED contents of the 749.2 written program that the draft omitted are now first-class weight-3 elements: designated staff responsible (rp_designated_staff), schedule for storage and destruction (rp_storage_destruction_schedule), and the records preservation log (rp_preservation_log). The log is required by 749.2, so it is weight 3 rather than best-practice. (4) Added a weight-2 element for NCUA notification of a catastrophic act within 5 BUSINESS DAYS under 12 CFR 748.1(b) (definition in 748.0(b)/749.1: a disaster interrupting vital member services for more than two consecutive business days). (5) The Appendix A 'catch-all minimum retention' the draft asserted does not exist - Appendix A §F says unlisted records are appropriate for periodic destruction unless needed for consumer-protection compliance, and the real anchor is the permanent-retention list (charter, bylaws, board/committee minutes, 5300/5310 and 4501 reports, annual audit reports, general ledger, member statements, listing of destroyed records); suggestions were reworded to remove the fabricated catch-all and to bar destruction before supervisory committee audits and NCUA exams are complete. doc_match stays discriminating (min_content_hits=3 across records-preservation / vital-records / catastrophic-act terms, or a filename hit) so generic or unrelated documents are not scored against this area. Weight-3 elements are the load-bearing 749.2/749.3 controls (written board-approved program, identification of vital records per 749.1, designated staff, storage/destruction schedule, preservation log, designated vital records center, and catastrophic-act/business-resumption preparedness per Appendix B) and dominate the score. Weight-2 elements (far-enough location per 749.3, format/medium per 749.4, reconstruction/restore-vital-member-services, periodic off-site storage, NCUA 5-business-day notice, and at-least-annual review per Appendix B) complete the operational controls. Weight-1 elements (security/confidentiality cross-referencing Part 748 App A and Part 716, secure destruction cross-referencing FACTA 717.83, and the miscitation red flag) are supporting and should not by themselves sink an otherwise compliant program. Detection lists use realistic CU-worded synonyms and stem/spacing regex variants so a genuinely compliant credit-union program is not falsely flagged missing, while avoiding bare generic words (no lone 'policy'/'member'/'record' matches) so unrelated documents do not trip elements. All regex were checked as valid Python patterns. Red flags are penalties applied ONLY when the offending content is PRESENT (bank/FDIC-OCC framing; off-site copy on-site or 'across the street' rather than far enough per 749.3; review cadence longer than the Appendix B annual guideline; an explicit statement that no off-site duplicate is kept; premature destruction or destruction before audits/exams complete; DRAFT/unapproved status; and miscited Part 749 sections) and never by themselves satisfy any required element. All framing is for an NCUA-supervised credit union (member/share/dividend, board of directors, supervisory committee), with no bank-only or OCC/FDIC/OTS references in the controls."
+}

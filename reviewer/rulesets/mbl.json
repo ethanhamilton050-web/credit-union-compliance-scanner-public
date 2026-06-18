@@ -1,0 +1,837 @@
+{
+  "area_id": "mbl",
+  "area_name": "Commercial / Member Business Lending (MBL)",
+  "abbrev": "MBL",
+  "applicability": "conditional",
+  "applies_if": "the credit union makes member business or commercial loans (a member business lending / commercial lending program)",
+  "regulatory_basis": [
+    "NCUA 12 CFR Part 723 (Member Business Loans; Commercial Lending)",
+    "12 CFR 723.3 (Board of directors and management responsibilities)",
+    "12 CFR 723.4 (Commercial loan policy)",
+    "12 CFR 723.5 (Collateral and security)",
+    "12 CFR 723.6 (Construction and development loans)",
+    "12 CFR 723.7 (Prohibited activities)",
+    "12 CFR 723.8 (Aggregate member business loan limit; exclusions and exceptions)"
+  ],
+  "doc_match": {
+    "filename_keywords": [
+      "mbl",
+      "business loan",
+      "business lending",
+      "commercial loan",
+      "commercial lending",
+      "member business",
+      "cre",
+      "commercial real estate",
+      "mbl policy",
+      "commercial credit",
+      "business loan policy"
+    ],
+    "content_keywords": [
+      "member business loan",
+      "member business lending",
+      "commercial loan policy",
+      "commercial lending",
+      "commercial credit",
+      "loan-to-one-borrower",
+      "loan to one borrower",
+      "associated borrowers",
+      "loan-to-value",
+      "personal guarantee",
+      "personal guaranty",
+      "construction and development",
+      "aggregate member business loan limit",
+      "credit risk rating",
+      "underwriting standards",
+      "12 cfr 723",
+      "part 723",
+      "net worth",
+      "debt service coverage",
+      "1.75 times net worth"
+    ],
+    "min_content_hits": 4
+  },
+  "required_elements": [
+    {
+      "id": "board_approved_policy",
+      "label": "Board-approved commercial/MBL loan policy reviewed at least annually",
+      "description": "The document is a written commercial loan policy that has been adopted/approved by the board of directors and is reviewed at least once a year (and updated when warranted), as required by 12 CFR 723.3(a) and 723.4.",
+      "regulatory_cite": "12 CFR 723.3(a); 12 CFR 723.4",
+      "weight": 3,
+      "detect": {
+        "keywords_any": [
+          "board-approved",
+          "board approved",
+          "approved by the board",
+          "approved by the board of directors",
+          "adopted by the board",
+          "adopted by the board of directors",
+          "board of directors approved",
+          "board of directors must approve",
+          "board of directors shall approve",
+          "approval of the board of directors",
+          "ratified by the board",
+          "reviewed at least annually",
+          "reviewed annually",
+          "reviewed at least once a year",
+          "reviewed at least once per year",
+          "reviewed each year",
+          "reviewed no less than annually",
+          "reviewed on an annual basis",
+          "reviewed on a yearly basis",
+          "reviewed every 12 months",
+          "reviewed at least every 12 months",
+          "annual review of this policy",
+          "annual review of the policy",
+          "reviewed and approved annually",
+          "reviewed and approved at least annually",
+          "board shall review and update",
+          "board reviews and approves this policy",
+          "board reviews this policy",
+          "the board will review this policy annually",
+          "reviewed and reaffirmed annually"
+        ],
+        "regex_any": [
+          "review(ed|s)?\\s*(this\\s*|the\\s*)?(commercial\\s*loan\\s*|mbl\\s*)?policy\\s*(at\\s*least\\s*)?(annual|once\\s*(a|per)\\s*year|yearly|each\\s*year|every\\s*12\\s*months)",
+          "board\\s*(of\\s*directors)?\\s*(shall|will|must|has)\\s*(approve|adopt|review)"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add an explicit statement that this commercial loan policy is approved by the board of directors (12 CFR 723.3(a)) and is reviewed at least once a year and updated when warranted (12 CFR 723.4); include the most recent board approval date."
+    },
+    {
+      "id": "qualified_lending_staff",
+      "label": "Qualified staff / commercial lending experience requirement",
+      "description": "The credit union must internally possess (or contract for) personnel with experience in commercial lending, and the policy must set qualification and experience requirements for personnel who underwrite, process, approve, administer, and collect commercial loans, per 12 CFR 723.3(b) and 723.4(d).",
+      "regulatory_cite": "12 CFR 723.3(b); 12 CFR 723.4(d)",
+      "weight": 3,
+      "detect": {
+        "keywords_any": [
+          "qualified personnel",
+          "qualified staff",
+          "qualified lending personnel",
+          "qualified lending staff",
+          "qualified individuals",
+          "qualified loan officers",
+          "commercial lending experience",
+          "experience in commercial lending",
+          "experienced in commercial lending",
+          "commercial loan experience",
+          "experience in member business lending",
+          "appropriate experience",
+          "relevant experience",
+          "requisite experience",
+          "qualifications and experience",
+          "experience and competencies",
+          "experience and expertise",
+          "lending expertise",
+          "commercial lending expertise",
+          "third-party expertise",
+          "qualified third party",
+          "qualified third-party",
+          "contract for the necessary expertise",
+          "obtain the necessary expertise",
+          "competent and experienced",
+          "knowledgeable and experienced personnel",
+          "staff with experience in underwriting commercial",
+          "personnel experienced in underwriting"
+        ],
+        "regex_any": [
+          "(personnel|staff|employees|officers|individuals)\\s*(who|with|having)?[^.]{0,40}(experience|expertise|qualif)[^.]{0,40}(commercial|member\\s*business)\\s*(loan|lending)",
+          "experience[^.]{0,30}(underwrit|process|approv|administ|collect)[^.]{0,30}commercial"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add a provision requiring that commercial/member business loans be underwritten, processed, approved, administered, and collected by personnel with documented commercial lending experience (internally possessed or obtained from a qualified third party), as required by 12 CFR 723.3(b) and 723.4(d)."
+    },
+    {
+      "id": "loan_types_permitted",
+      "label": "Permitted commercial loan types and trade area",
+      "description": "Policy specifies the type(s) of commercial loans permitted and the geographic trade area in which commercial loans will be made, per 12 CFR 723.4(a) and 723.4(b).",
+      "regulatory_cite": "12 CFR 723.4(a); 12 CFR 723.4(b)",
+      "weight": 3,
+      "detect": {
+        "keywords_any": [
+          "types of commercial loans",
+          "type(s) of commercial loans",
+          "types of member business loans",
+          "permitted loan types",
+          "permitted commercial loan types",
+          "loan types permitted",
+          "permissible commercial loans",
+          "permissible loan types",
+          "categories of commercial loans",
+          "categories of member business loans",
+          "loan purposes",
+          "eligible loan purposes",
+          "approved loan types",
+          "trade area",
+          "geographic trade area",
+          "geographic area",
+          "geographic lending area",
+          "lending area",
+          "market area",
+          "service area",
+          "geographic market",
+          "primary trade area",
+          "geographic footprint",
+          "field of membership area"
+        ],
+        "regex_any": [
+          "(type|types|categor)[^.]{0,30}(commercial|member\\s*business)\\s*(loan|lending)",
+          "(geographic|trade|lending|market|service)\\s*(trade\\s*)?area"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Specify the type(s) of commercial loans the credit union will make (12 CFR 723.4(a)) and define the geographic trade area for commercial lending (12 CFR 723.4(b))."
+    },
+    {
+      "id": "underwriting_standards",
+      "label": "Underwriting standards (cash flow, debt service coverage, financial analysis)",
+      "description": "Policy establishes underwriting standards commensurate with the size, scope, and complexity of the commercial lending activities, including financial analysis, repayment ability, and projections, per 12 CFR 723.4(f).",
+      "regulatory_cite": "12 CFR 723.4(f)",
+      "weight": 3,
+      "detect": {
+        "keywords_any": [
+          "underwriting standards",
+          "underwriting criteria",
+          "underwriting guidelines",
+          "underwriting requirements",
+          "credit underwriting",
+          "debt service coverage",
+          "debt-service coverage",
+          "debt service coverage ratio",
+          "dscr",
+          "dsc ratio",
+          "cash flow analysis",
+          "cash-flow analysis",
+          "global cash flow",
+          "global cash flow analysis",
+          "financial statement analysis",
+          "analysis of financial statements",
+          "financial analysis of the borrower",
+          "borrower financial analysis",
+          "ability to repay",
+          "ability to service the debt",
+          "repayment ability",
+          "repayment capacity",
+          "capacity to repay",
+          "sources of repayment",
+          "credit analysis",
+          "creditworthiness",
+          "pro forma projections",
+          "financial projections"
+        ],
+        "regex_any": [
+          "underwrit[^.]{0,20}(standard|criteria|guideline|requirement)",
+          "debt[\\s-]?service\\s*coverage(\\s*ratio)?",
+          "(global\\s*)?cash[\\s-]?flow\\s*(analysis|coverage)",
+          "(ability|capacity)\\s*to\\s*(repay|service)"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add underwriting standards commensurate with the size, scope, and complexity of your commercial lending, including borrower financial analysis, cash-flow/debt-service-coverage analysis, and repayment-ability assessment, as required by 12 CFR 723.4(f)."
+    },
+    {
+      "id": "collateral_and_ltv",
+      "label": "Collateral requirements and loan-to-value (LTV) limits",
+      "description": "Policy requires adequate collateral (with documentation of mitigating factors for unsecured loans) and establishes collateral valuation/appraisal requirements and maximum loan-to-value ratios as part of underwriting, per 12 CFR 723.5(a) and 723.4(f).",
+      "regulatory_cite": "12 CFR 723.5(a); 12 CFR 723.4(f)",
+      "weight": 3,
+      "detect": {
+        "keywords_any": [
+          "loan-to-value",
+          "loan to value",
+          "ltv ratio",
+          "ltv limits",
+          "maximum ltv",
+          "maximum loan-to-value",
+          "maximum loan to value",
+          "loan-to-value ratio",
+          "loan-to-value limits",
+          "collateral requirements",
+          "collateral standards",
+          "acceptable collateral",
+          "eligible collateral",
+          "adequate collateral",
+          "adequately secured",
+          "collateral adequacy",
+          "collateral valuation",
+          "collateral value",
+          "appraisal requirements",
+          "appraisal and evaluation",
+          "evaluation requirements",
+          "valuation requirements",
+          "margin requirements",
+          "advance rate",
+          "advance rates",
+          "collateral margin",
+          "unsecured loans",
+          "secured by collateral"
+        ],
+        "regex_any": [
+          "\\b\\d{2}\\s?%\\s*(maximum\\s*)?(loan[\\s-]?to[\\s-]?value|ltv)\\b",
+          "(loan[\\s-]?to[\\s-]?value|ltv)\\s*(ratio\\s*)?(of\\s*)?(not\\s*to\\s*exceed\\s*)?\\d{2}\\s?%",
+          "(maximum|max)\\s*(loan[\\s-]?to[\\s-]?value|ltv)",
+          "collateral[^.]{0,20}(valuation|value|adequa|requirement|margin)"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add collateral adequacy requirements (with documented mitigating factors for any unsecured lending) per 12 CFR 723.5(a), and maximum loan-to-value limits by collateral type with valuation/appraisal requirements as part of underwriting under 12 CFR 723.4(f)."
+    },
+    {
+      "id": "personal_guarantee",
+      "label": "Personal guarantee requirement and waiver documentation",
+      "description": "Policy addresses the full and unconditional personal guarantee of the principal(s); where the credit union does not require a guarantee, it must document the mitigating factors that justify waiving it, per 12 CFR 723.5(b).",
+      "regulatory_cite": "12 CFR 723.5(b)",
+      "weight": 3,
+      "detect": {
+        "keywords_any": [
+          "personal guarantee",
+          "personal guaranty",
+          "personal guarantees",
+          "personal guaranties",
+          "guarantee of the principal",
+          "guaranty of the principal",
+          "guarantee of the principals",
+          "principal's guarantee",
+          "principals' guarantee",
+          "principals guarantee",
+          "guarantee from the principal",
+          "full and unconditional guarantee",
+          "full and unconditional personal guarantee",
+          "unconditional personal guaranty",
+          "guarantee requirement",
+          "guaranty requirement",
+          "guarantee waiver",
+          "waiver of personal guarantee",
+          "waive the personal guarantee",
+          "waive the personal guaranty",
+          "waive personal guarantees",
+          "not require a personal guarantee",
+          "mitigating factors",
+          "mitigating factors documented",
+          "documented mitigating factors"
+        ],
+        "regex_any": [
+          "personal\\s*guarant(ee|y|ees|ies)",
+          "guarant(ee|y)\\s*(of|from|by)\\s*(the\\s*)?principal",
+          "(waiv|not\\s*requir)[^.]{0,30}guarant(ee|y)",
+          "mitigating\\s*factor"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add a provision addressing the full and unconditional personal guarantee of the principal(s), and require documentation of the mitigating factors justifying any decision not to require a guarantee, as required by 12 CFR 723.5(b)."
+    },
+    {
+      "id": "loan_to_one_borrower",
+      "label": "Loan-to-one-borrower / associated-borrower limit (% of net worth)",
+      "description": "Policy sets the maximum amount of assets, in relation to net worth, allowed in commercial loans to any one borrower or group of associated borrowers, per 12 CFR 723.4(c).",
+      "regulatory_cite": "12 CFR 723.4(c)",
+      "weight": 3,
+      "detect": {
+        "keywords_any": [
+          "loan-to-one-borrower",
+          "loan to one borrower",
+          "loans to one borrower",
+          "one borrower",
+          "any one borrower",
+          "single borrower",
+          "single borrower limit",
+          "per-borrower limit",
+          "per borrower limit",
+          "associated borrowers",
+          "group of associated borrowers",
+          "associated borrower limit",
+          "borrowing relationship limit",
+          "aggregate loans to one borrower",
+          "maximum loans to one borrower",
+          "limit to any one borrower",
+          "limit per borrower",
+          "in relation to net worth",
+          "as a percentage of net worth",
+          "percentage of the credit union's net worth"
+        ],
+        "regex_any": [
+          "(one\\s*borrower|single\\s*borrower|associated\\s*borrowers)[^.]{0,60}(\\d{1,3}\\s?%|net\\s*worth|\\$\\s?[\\d,]+)",
+          "\\b\\d{1,3}\\s?%\\s*of\\s*(the\\s*)?(credit\\s*union'?s?\\s*)?net\\s*worth\\b",
+          "(loan|loans|limit)[^.]{0,30}(one|single)\\s*borrower"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add a limit on the maximum amount of commercial loans, in relation to net worth, to any one borrower or group of associated borrowers (expressed as a percentage of net worth and/or dollar amount), as required by 12 CFR 723.4(c)."
+    },
+    {
+      "id": "aggregate_mbl_cap",
+      "label": "Aggregate MBL limit / statutory cap (1.75x net worth)",
+      "description": "Policy addresses the statutory aggregate member-business-loan cap (the lesser of 1.75 times the credit union's actual net worth or 1.75 times the minimum net worth required, commonly expressed as 12.25% of total assets when at the 7% minimum) and how compliance is monitored, per 12 CFR 723.8.",
+      "regulatory_cite": "12 CFR 723.8",
+      "weight": 3,
+      "detect": {
+        "keywords_any": [
+          "aggregate member business loan limit",
+          "aggregate mbl limit",
+          "aggregate limit on member business",
+          "aggregate member business loan balance",
+          "statutory cap",
+          "statutory limit",
+          "statutory aggregate limit",
+          "1.75 times net worth",
+          "1.75x net worth",
+          "1.75 times the actual net worth",
+          "1.75 times the credit union's net worth",
+          "1.75 times the minimum net worth",
+          "175% of net worth",
+          "12.25%",
+          "12.25 percent",
+          "12.25% of total assets",
+          "net member business loan",
+          "net member business loan balance",
+          "aggregate net member business loan"
+        ],
+        "regex_any": [
+          "1\\.75\\s*(times|x)\\s*(the\\s*)?(actual\\s*|minimum\\s*|credit\\s*union'?s?\\s*)?net\\s*worth",
+          "12\\.25\\s?%",
+          "12\\.25\\s*percent",
+          "175\\s?%\\s*of\\s*(the\\s*)?net\\s*worth"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add language addressing the statutory aggregate MBL cap (the lesser of 1.75 times the credit union's actual net worth or 1.75 times the minimum required net worth, i.e., 12.25% of total assets at the 7% minimum, net of exclusions) and describe how aggregate net MBL balances are monitored against the cap, per 12 CFR 723.8."
+    },
+    {
+      "id": "credit_risk_rating",
+      "label": "Credit risk rating / loan grading system",
+      "description": "Policy establishes a credit risk rating (loan grading) system used to assign and re-evaluate the risk of each commercial loan, as part of the required risk management processes, per 12 CFR 723.4(g).",
+      "regulatory_cite": "12 CFR 723.4(g)",
+      "weight": 3,
+      "detect": {
+        "keywords_any": [
+          "credit risk rating",
+          "credit risk rating system",
+          "risk rating system",
+          "risk-rating system",
+          "risk rating",
+          "loan grading",
+          "loan grading system",
+          "loan grade",
+          "credit grade",
+          "credit grading",
+          "internal risk rating",
+          "internal loan grading",
+          "risk grade",
+          "risk classification",
+          "loan classification system",
+          "pass/watch",
+          "pass watch",
+          "watch/substandard",
+          "substandard",
+          "criticized assets",
+          "classified assets",
+          "adversely classified",
+          "rating each commercial loan"
+        ],
+        "regex_any": [
+          "(credit\\s*)?risk[\\s-]?rating\\s*(system|scale|grid)?",
+          "loan\\s*grad(e|ing)",
+          "(pass|watch|special\\s*mention|substandard|doubtful|loss)\\b.*\\b(grade|rating|classif)"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add a credit risk rating (loan grading) system that assigns and periodically re-evaluates a risk grade for each commercial loan, with defined categories (e.g., pass, watch, substandard, doubtful, loss), as required by the risk management provisions of 12 CFR 723.4(g)."
+    },
+    {
+      "id": "ongoing_monitoring",
+      "label": "Ongoing portfolio monitoring / loan review / covenants",
+      "description": "Policy requires ongoing risk management: covenant establishment and monitoring, periodic (at least annual) review of borrower financial condition, and a periodic independent commercial loan review, per 12 CFR 723.4(g).",
+      "regulatory_cite": "12 CFR 723.4(g)",
+      "weight": 2,
+      "detect": {
+        "keywords_any": [
+          "ongoing monitoring",
+          "ongoing risk management",
+          "portfolio monitoring",
+          "monitor the portfolio",
+          "annual review of financials",
+          "annual financial review",
+          "updated financial statements",
+          "current financial statements",
+          "periodic review",
+          "periodic financial review",
+          "covenant monitoring",
+          "loan covenants",
+          "financial covenants",
+          "covenant compliance",
+          "loan review",
+          "independent loan review",
+          "credit review",
+          "credit file review",
+          "annual loan review",
+          "servicing of commercial loans",
+          "monitor the financial condition",
+          "monitor the borrower's financial condition",
+          "ongoing credit monitoring",
+          "post-closing monitoring"
+        ],
+        "regex_any": [
+          "(ongoing|periodic|annual|continuous)\\s*(portfolio\\s*|credit\\s*|loan\\s*)?(monitor|review)",
+          "(loan|financial)\\s*covenant",
+          "(updated|current|annual)\\s*financial\\s*statements"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add risk management requirements for ongoing monitoring of each commercial credit, including loan covenants and their monitoring, periodic (at least annual) collection and analysis of updated borrower financials, and a periodic independent loan review, per 12 CFR 723.4(g)."
+    },
+    {
+      "id": "concentration_limits",
+      "label": "Portfolio concentration limits",
+      "description": "Policy sets limits on the maximum amount of assets (in relation to net worth) in any given category or type of commercial loan, to control commercial portfolio concentration risk, per 12 CFR 723.4(c).",
+      "regulatory_cite": "12 CFR 723.4(c)",
+      "weight": 2,
+      "detect": {
+        "keywords_any": [
+          "concentration limit",
+          "concentration limits",
+          "concentration limit by",
+          "portfolio concentration",
+          "concentration risk",
+          "concentration risk limits",
+          "by loan type",
+          "by collateral type",
+          "by property type",
+          "industry concentration",
+          "geographic concentration",
+          "concentration by industry",
+          "concentration by property type",
+          "concentration by collateral type",
+          "limits as a percentage of net worth",
+          "limit as a percent of net worth",
+          "portfolio limits",
+          "sub-limits",
+          "sublimits",
+          "category limits",
+          "maximum exposure by category"
+        ],
+        "regex_any": [
+          "concentrat[^.]{0,30}(limit|risk|by\\s*(type|industry|collateral|property|geograph))",
+          "(sub[\\s-]?limit|category\\s*limit)[^.]{0,30}(net\\s*worth|%)",
+          "limit[^.]{0,30}(any\\s*(given\\s*)?(category|type)|by\\s*(loan|collateral|property)\\s*type)"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add portfolio concentration limits (by category or type of commercial loan, collateral/property type, industry, and/or geography), expressed as a percentage of net worth, with board reporting on compliance, per 12 CFR 723.4(c)."
+    },
+    {
+      "id": "construction_development",
+      "label": "Construction and development (C&D) loan controls",
+      "description": "Policy includes controls for construction and development loans: collateral valuation at the lesser of cost-to-complete or prospective market value, qualified review of construction budgets, requisition/disbursement controls, on-site inspections before fund release, and lien verification, per 12 CFR 723.6.",
+      "regulatory_cite": "12 CFR 723.6",
+      "weight": 2,
+      "detect": {
+        "keywords_any": [
+          "construction and development",
+          "construction/development",
+          "construction & development",
+          "c&d loan",
+          "c&d loans",
+          "construction loans",
+          "construction lending",
+          "development loans",
+          "draw schedule",
+          "construction draw",
+          "construction draws",
+          "draw request",
+          "disbursement controls",
+          "disbursement schedule",
+          "requisition",
+          "requisition process",
+          "release of funds",
+          "fund release",
+          "release of construction funds",
+          "cost to complete",
+          "cost-to-complete",
+          "prospective market value",
+          "as-completed value",
+          "construction budget",
+          "review of construction budgets",
+          "on-site inspection",
+          "site inspection",
+          "intervening liens",
+          "no intervening liens",
+          "lien waivers"
+        ],
+        "regex_any": [
+          "construction\\s*(and|/|&)\\s*development",
+          "\\bc\\s*&\\s*d\\b",
+          "(cost[\\s-]?to[\\s-]?complete|prospective\\s*market\\s*value|as[\\s-]?completed\\s*value)",
+          "(draw|disbursement|requisition)[^.]{0,30}(schedule|request|control|process)"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add a construction-and-development (C&D) section addressing collateral value as the lesser of cost-to-complete or prospective market value, qualified review/approval of construction budgets, a requisition and disbursement process, on-site inspections documenting completion before fund release, and verification of no intervening liens, as required by 12 CFR 723.6."
+    },
+    {
+      "id": "approval_authority",
+      "label": "Loan approval process and authority limits",
+      "description": "Policy defines the loan approval process, including levels of loan approval authority for individuals or committees commensurate with their proficiency, per 12 CFR 723.4(e).",
+      "regulatory_cite": "12 CFR 723.4(e)",
+      "weight": 2,
+      "detect": {
+        "keywords_any": [
+          "approval authority",
+          "loan approval authority",
+          "lending authority",
+          "lending limits",
+          "approval limits",
+          "approval thresholds",
+          "loan committee",
+          "credit committee",
+          "business loan committee",
+          "commercial loan committee",
+          "individual lending limit",
+          "individual lending authority",
+          "delegated authority",
+          "delegated lending authority",
+          "authority to approve",
+          "levels of loan approval",
+          "levels of approval authority",
+          "approval matrix",
+          "tiered approval",
+          "approval hierarchy",
+          "loan approval process",
+          "credit approval process",
+          "signing authority"
+        ],
+        "regex_any": [
+          "(loan|lending|approval|credit|signing)\\s*(approval\\s*)?authorit(y|ies)",
+          "(loan|credit|business\\s*loan|commercial\\s*loan)\\s*committee",
+          "(level|tier|matrix)[^.]{0,30}(approval|authorit)"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Define the loan approval process and levels of approval authority (dollar limits) for individual officers and loan/credit committees, commensurate with proficiency, including escalation thresholds, as required by 12 CFR 723.4(e)."
+    },
+    {
+      "id": "prohibited_activities",
+      "label": "Prohibited activities / conflicts of interest",
+      "description": "Policy reflects the prohibitions on commercial loans to ineligible borrowers (senior management staff involved in underwriting/servicing and their associates), equity/profit-sharing arrangements, and third-party conflicts of interest, per 12 CFR 723.7.",
+      "regulatory_cite": "12 CFR 723.7",
+      "weight": 2,
+      "detect": {
+        "keywords_any": [
+          "prohibited activities",
+          "prohibited activity",
+          "prohibited loans",
+          "prohibited lending",
+          "conflict of interest",
+          "conflicts of interest",
+          "ineligible borrower",
+          "ineligible borrowers",
+          "senior management employee",
+          "senior management official",
+          "senior management staff",
+          "immediate family member",
+          "associated with the credit union",
+          "equity agreement",
+          "equity arrangement",
+          "profit-sharing arrangement",
+          "joint venture",
+          "joint venture arrangement",
+          "independent third party",
+          "independence of third parties",
+          "additional income tied to",
+          "compensated director",
+          "insider lending restrictions"
+        ],
+        "regex_any": [
+          "prohibit[^.]{0,30}(activit|loan|lending|borrower)",
+          "conflict[s]?\\s*of\\s*interest",
+          "(senior\\s*management|ineligible)\\s*(employee|official|staff|borrower)",
+          "(equity|profit[\\s-]?sharing)\\s*(agreement|arrangement|interest)"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add a prohibited-activities section addressing ineligible borrowers (senior management staff involved in underwriting/servicing and their immediate family/associated borrowers), prohibited equity/profit-sharing arrangements, and required independence of third parties (no conflicts of interest), as required by 12 CFR 723.7."
+    },
+    {
+      "id": "loan_documentation",
+      "label": "Loan documentation and credit file requirements",
+      "description": "Policy specifies the documentation and due-diligence to be obtained and maintained for each commercial credit (financials, valuations, guarantees, approvals, lien perfection), supporting the underwriting standards in 12 CFR 723.4(f).",
+      "regulatory_cite": "12 CFR 723.4(f)",
+      "weight": 1,
+      "detect": {
+        "keywords_any": [
+          "loan documentation",
+          "documentation requirements",
+          "documentation standards",
+          "required documentation",
+          "credit file",
+          "credit file requirements",
+          "loan file",
+          "loan file requirements",
+          "financial statements required",
+          "required financial statements",
+          "tax returns",
+          "borrower tax returns",
+          "rent roll",
+          "rent rolls",
+          "lien perfection",
+          "perfection of liens",
+          "ucc filing",
+          "ucc filings",
+          "ucc-1",
+          "title insurance",
+          "documentation checklist",
+          "due diligence",
+          "due diligence requirements"
+        ],
+        "regex_any": [
+          "(loan|credit)\\s*(file|documentation)\\s*(requirement|standard|checklist)?",
+          "(ucc[\\s-]?1?\\s*filing|lien\\s*perfection|perfect(ion|ed)\\s*of?\\s*(the\\s*)?lien)",
+          "(tax\\s*returns|financial\\s*statements|rent\\s*roll)\\s*(required|obtained|maintained)"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add documentation/credit-file standards listing the records and due diligence required for each commercial loan (current financial statements, tax returns, valuations, guarantees, lien perfection/UCC filings, and approval evidence), supporting the underwriting standards in 12 CFR 723.4(f)."
+    },
+    {
+      "id": "problem_loan_workout",
+      "label": "Problem loan identification and workout handling",
+      "description": "Policy addresses identification of problem/delinquent commercial loans, exception monitoring, and workout/modification (restructuring), nonaccrual, and charge-off practices, supporting the risk management processes in 12 CFR 723.4(g).",
+      "regulatory_cite": "12 CFR 723.4(g)",
+      "weight": 2,
+      "detect": {
+        "keywords_any": [
+          "problem loan",
+          "problem loans",
+          "problem credit",
+          "delinquent commercial",
+          "delinquent commercial loans",
+          "past due commercial",
+          "workout",
+          "loan workout",
+          "workout plan",
+          "troubled debt",
+          "troubled debt restructuring",
+          "modification",
+          "loan modification",
+          "restructured loan",
+          "loan restructuring",
+          "restructuring of commercial loans",
+          "charge-off",
+          "charge off",
+          "charge-offs",
+          "nonaccrual",
+          "non-accrual",
+          "nonaccrual status",
+          "watch list",
+          "watchlist",
+          "exception monitoring",
+          "exception reporting",
+          "adversely graded loans"
+        ],
+        "regex_any": [
+          "(problem|delinquent|past[\\s-]?due|troubled|adversely\\s*graded)\\s*(loan|credit|commercial)",
+          "(loan\\s*)?(workout|restructur|modificat)",
+          "(non[\\s-]?accrual|charge[\\s-]?off|watch[\\s-]?list)"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add procedures for identifying and managing problem/delinquent commercial loans, including exception/watch-list reporting, workout/modification (restructuring) handling, nonaccrual treatment, and charge-off practices, supporting the risk management processes in 12 CFR 723.4(g)."
+    }
+  ],
+  "red_flags": [
+    {
+      "id": "outdated_pre2017_waiver_rule",
+      "label": "Reference to the pre-2017 prescriptive MBL rule or rescinded NCUA waiver process",
+      "keywords_any": [
+        "regional director must approve each",
+        "must obtain a waiver from ncua",
+        "waiver from the regional director",
+        "waiver from the ncua regional director",
+        "ncua waiver of the personal guarantee",
+        "waiver of the personal guarantee from ncua",
+        "construction and development loans may not exceed 15% of net worth",
+        "request a waiver of the maximum loan-to-value",
+        "ncua waiver request"
+      ],
+      "suggestion": "The policy appears to rely on the pre-2017 prescriptive MBL rule (NCUA waivers, fixed regulatory ratios). Update to the current principles-based commercial lending rule under 12 CFR Part 723 (effective January 1, 2017), where former waivers are replaced by board-set policy limits and risk-based underwriting.",
+      "weight": 2
+    },
+    {
+      "id": "wrong_aggregate_cap_value",
+      "label": "Incorrect aggregate MBL cap value",
+      "regex_any": [
+        "1\\.5\\s*(times|x)\\s*(the\\s*)?net\\s*worth",
+        "2\\s*(times|x)\\s*(the\\s*)?net\\s*worth",
+        "(aggregate|statutory)[^.]{0,40}\\b(10|15|20)\\s?%\\s*of\\s*total\\s*assets",
+        "12\\.5\\s?%\\s*of\\s*total\\s*assets"
+      ],
+      "suggestion": "The stated aggregate MBL cap appears incorrect. The statutory limit is the lesser of 1.75 times the credit union's actual net worth or 1.75 times the minimum required net worth (12.25% of total assets at the 7% minimum), net of exclusions, per 12 CFR 723.8. Correct the figure.",
+      "weight": 3
+    },
+    {
+      "id": "guarantee_blanket_waiver",
+      "label": "Blanket waiver of personal guarantees without documented mitigating factors",
+      "keywords_any": [
+        "personal guarantees are not required",
+        "we do not require personal guarantees",
+        "personal guarantee is waived for all",
+        "personal guarantees are waived for all commercial loans",
+        "no personal guarantee is required on commercial loans",
+        "personal guarantees are never required",
+        "guarantees are not required on any commercial loan"
+      ],
+      "suggestion": "A blanket elimination of personal guarantees without documentation is a supervisory concern. Where a guarantee is not required, the credit union must document the mitigating factors that support that decision on a loan-by-loan basis, per 12 CFR 723.5(b).",
+      "weight": 2
+    },
+    {
+      "id": "no_annual_review_statement",
+      "label": "Policy states it is reviewed less frequently than annually",
+      "regex_any": [
+        "review(ed)?\\s*(this\\s*policy\\s*)?(every|at\\s*least\\s*once\\s*every)\\s*(two|three|four|2|3|4)\\s*years",
+        "biennial\\s*review",
+        "reviewed\\s*every\\s*(other|second)\\s*year",
+        "review(ed)?\\s*(this\\s*policy\\s*)?every\\s*(24|36|48)\\s*months"
+      ],
+      "suggestion": "The commercial loan policy must be reviewed at least once a year (and updated when warranted). Change any multi-year review cycle to an annual review, per 12 CFR 723.4 and 723.3.",
+      "weight": 2
+    },
+    {
+      "id": "loans_to_ineligible_insiders",
+      "label": "Loans to senior management/insiders involved in underwriting without restriction",
+      "keywords_any": [
+        "loans to senior management are permitted",
+        "may lend to the loan officer",
+        "loans to staff who underwrite commercial",
+        "commercial loans to underwriting staff are allowed",
+        "senior management may receive commercial loans",
+        "commercial loans to senior management employees are allowed"
+      ],
+      "suggestion": "Commercial loans to senior management employees involved in commercial loan underwriting/servicing (and their immediate family and associated borrowers) are prohibited under 12 CFR 723.7. Remove any language permitting such lending and add the prohibited-activities controls.",
+      "weight": 2
+    },
+    {
+      "id": "bank_or_non_cu_framing",
+      "label": "Bank/non-credit-union framing or wrong regulator references",
+      "keywords_any": [
+        "regulation o",
+        "office of the comptroller of the currency",
+        "office of thrift supervision",
+        "the bank's commercial loan policy",
+        "deposit account holder",
+        "our customers",
+        "checking account borrower",
+        "the institution's depositors"
+      ],
+      "regex_any": [
+        "\\b(occ|fdic|ots)\\b",
+        "the\\s*bank(?:'s)?\\s*(commercial\\s*)?(loan\\s*)?policy",
+        "(reg(ulation)?\\s*o)\\b"
+      ],
+      "suggestion": "Remove bank/non-credit-union framing and references to bank regulators (OCC, FDIC, OTS, Regulation O). A federally insured credit union's commercial lending program is governed by NCUA 12 CFR Part 723; use 'member,' 'share account/share draft,' 'dividend,' 'credit union,' 'board of directors,' and 'net worth,' and cite Part 723 (and 12 CFR 701.21 for insider/officials lending where applicable) rather than bank authorities.",
+      "weight": 1
+    }
+  ],
+  "scoring_notes": "ADVERSARIAL AUDIT RESULT: The draft was already CU-framed and citation-accurate; corrections applied are listed below. All Part 723 subsection citations were independently verified against Cornell Law / eCFR Part 723 (current text): 723.3(a) = board approval + at-least-annual policy review; 723.3(b) = qualified personnel (internally possessed or qualified third party); 723.4(a) = types of commercial loans permitted; 723.4(b) = trade area; 723.4(c) = maximum assets in relation to net worth (loan-to-one-borrower/associated borrowers AND any given category/type, i.e., concentration); 723.4(d) = personnel qualification/experience requirements stated in the policy; 723.4(e) = loan approval processes/authority levels; 723.4(f) = underwriting standards (financial analysis, collateral evaluation, due diligence); 723.4(g) = risk management processes (covenants, periodic review, credit risk rating, exception tracking); 723.5(a) = collateral commensurate with risk + documented mitigating factors for unsecured loans; 723.5(b) = full and unconditional personal guarantee of principal(s) with documented mitigating factors if waived; 723.6 = construction and development loans; 723.7 = prohibited activities (ineligible borrowers/senior management involved in underwriting/servicing, equity & profit-sharing arrangements, third-party independence); 723.8 = aggregate MBL cap. No fabricated subsections remain.\n\nAGGREGATE CAP VERIFIED: 12 CFR 723.8 = the lesser of 1.75x actual net worth OR 1.75x the minimum net worth required under FCU Act 1790d(c)(1)(A); 12.25% of total assets is the derived figure at the 7% net-worth minimum. Stated form is accurate; red flag wrong_aggregate_cap_value correctly fires on WRONG values only (1.5x, 2x net worth; 10/15/20% or 12.5% of total assets) and never on the correct 1.75x / 12.25% figures.\n\nCORRECTIONS MADE THIS PASS: (1) loan_to_one_borrower regex_any was OVER-NARROW — the prior pattern '\\\\b(10|15|20|25)\\\\s?% of net worth' hardcoded four threshold values and would MISS a compliant policy whose board set a different limit (e.g., 12.5%, 30%) under the principles-based rule; replaced with a generic '\\\\b\\\\d{1,3}\\\\s?% of (the) (credit union's) net worth\\\\b' that still requires the borrower/net-worth context so it stays discriminating and does not over-match. (2) no_annual_review_statement red flag cite extended to 723.4 and 723.3 (the annual-review duty lives in 723.3(a)). (3) bank_or_non_cu_framing red flag tightened/expanded: removed the bare-word keyword 'occ' from keywords_any (it was a substring risk) and kept OCC/FDIC/OTS only as the word-boundaried regex '\\\\b(occ|fdic|ots)\\\\b' (verified no false positives on 'lots','robots','occasionally','cost'); replaced bare 'comptroller of the currency' with the full agency name and added 'the institution's depositors' as additional non-CU framing; suggestion now uses share account/share draft/dividend terminology.\n\nDETECTION INTEGRITY: every required element keeps broad, realistic, lowercase CU-policy phrasings with min_any_hits=1 so a genuinely compliant CU commercial loan policy is not falsely flagged 'missing'; no bare generic standalone matchers ('policy','member','account','procedure','credit union','loan') were used as triggers. All 62 regex across elements and red flags were compiled in Python (re.compile) and pass. doc_match stays discriminating at min_content_hits=4 over Part 723-specific commercial-lending terms.\n\nCU FRAMING CONFIRMED: all elements, citations, keywords, and suggestions use member / share account / share draft / dividend / credit union / board of directors / supervisory committee-compatible / net-worth terminology and cite NCUA Part 723; bank-only terms (customer, deposit/checking, interest-on-shares, bank/institution, OCC/FDIC/OTS, Regulation O) appear ONLY inside the bank_or_non_cu_framing red flag, where their purpose is to DETECT and reject non-CU framing.\n\nWEIGHTS: 16 required_elements (within 10-16). Nine weight-3 mandatory commercial-loan-policy components (board approval+annual review, qualified staff, permitted loan types/trade area, underwriting standards, collateral/LTV, personal guarantee, loan-to-one-borrower, aggregate statutory cap, credit risk rating) dominate the score; six weight-2 required-but-supporting controls (ongoing monitoring/loan review, concentration limits, C&D controls, approval authority, prohibited activities/conflicts, problem-loan handling); one weight-1 documentation detail. Red flags add no points; they warn/subtract for outdated (pre-2017 waiver), incorrect (wrong cap value, blanket guarantee waiver, insider lending), and bank/non-CU-framing content."
+}

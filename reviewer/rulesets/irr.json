@@ -1,0 +1,634 @@
+{
+  "area_id": "irr",
+  "area_name": "Interest Rate Risk Policy",
+  "abbrev": "IRR",
+  "applicability": "conditional",
+  "applies_if": "generally required unless the credit union is exempt as a small entity — under $50 million in assets with limited first-mortgage and investment holdings (12 CFR 741.3(b)(5))",
+  "regulatory_basis": [
+    "NCUA 12 CFR 741.3(b)(5) (Criteria for continued insurance - federally insured credit unions with assets greater than $50 million must adopt a written interest rate risk policy and implement an effective IRR management program as part of asset-liability management)",
+    "NCUA 12 CFR Part 741, Appendix A (Guidance for an Interest Rate Risk Policy and an Effective Program - the controlling NCUA guidance describing the required IRR program elements: board-approved policy, board oversight/management implementation, risk-measurement systems, internal controls, and decision-making informed by IRR measures)",
+    "NCUA 12 CFR 741.3(a) and 12 CFR Part 702 (Prompt Corrective Action - net worth/reserve adequacy of the credit union in relation to its IRR exposure; excessive IRR can erode net worth and capital classification)",
+    "NCUA Letter to Credit Unions 12-CU-11 and the accompanying Supervisory Letter (Interest Rate Risk Management), and the NCUA Examiner's Guide, Sensitivity to Market Risk / Interest Rate Risk (supervisory expectations for IRR policy and program review)",
+    "NCUA 12 CFR Part 703 (federal credit union investment and deposit activities - investment policy and balance-sheet activity controls that interact with the IRR program where IRR arises from investment holdings)",
+    "NCUA 12 CFR Part 715 (supervisory committee audit and verification responsibilities supporting independent review of the IRR program)"
+  ],
+  "doc_match": {
+    "filename_keywords": [
+      "interest rate risk",
+      "irr policy",
+      "irr program",
+      "irr-policy",
+      "rate risk",
+      "interest-rate-risk",
+      "nev policy",
+      "net economic value",
+      "alm policy",
+      "asset liability",
+      "asset-liability"
+    ],
+    "content_keywords": [
+      "interest rate risk",
+      "net economic value",
+      "earnings at risk",
+      "rate shock",
+      "basis point shock",
+      "nev ratio",
+      "irr policy",
+      "irr program",
+      "risk tolerance limits",
+      "interest rate sensitivity",
+      "economic value of equity",
+      "income simulation",
+      "rate scenarios",
+      "alco",
+      "asset liability management",
+      "12 cfr 741.3",
+      "part 741 appendix a",
+      "net interest income simulation"
+    ],
+    "min_content_hits": 4
+  },
+  "required_elements": [
+    {
+      "id": "irr_board_approved_policy",
+      "label": "Board-approved written IRR policy reviewed at least annually",
+      "description": "The document is a written interest rate risk policy that has been approved/adopted by the board of directors and is reviewed at least annually (and updated when warranted), as required for an effective IRR program under 12 CFR 741.3(b)(5) and Part 741 Appendix A.",
+      "regulatory_cite": "12 CFR 741.3(b)(5); 12 CFR Part 741, Appendix A (board-approved IRR policy; at-least-annual review of the program)",
+      "weight": 3,
+      "detect": {
+        "keywords_any": [
+          "board-approved",
+          "board approved",
+          "approved by the board",
+          "approved by the board of directors",
+          "adopted by the board",
+          "board of directors approved this policy",
+          "board reviews this policy",
+          "reviewed at least annually",
+          "reviewed at least once a year",
+          "reviewed annually by the board",
+          "annual review of this policy",
+          "reviewed and approved annually",
+          "board shall review and approve",
+          "reviewed no less than annually",
+          "reviewed on at least an annual basis"
+        ],
+        "regex_any": [
+          "review(ed)?\\s+(at\\s+least\\s+)?(annual|yearly|every\\s+(12|twelve)\\s+months)",
+          "(annual|yearly)\\s+review\\s+of\\s+(this\\s+|the\\s+)?(irr\\s+)?policy"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add an explicit statement that this interest rate risk policy is approved by the board of directors and is reviewed at least annually (and updated when warranted), with the most recent board-approval date, as required for an effective IRR program under 12 CFR 741.3(b)(5) and Part 741 Appendix A."
+    },
+    {
+      "id": "irr_risk_tolerance_limits",
+      "label": "Board-established IRR risk tolerance limits",
+      "description": "Policy states the board-established risk tolerance limits that define how much interest rate risk the credit union is willing to accept, expressed as measurable limits (e.g., on NEV/net economic value, NEV ratio, earnings/income at risk), per Part 741 Appendix A, which directs that policy limits maintain risk exposures within prudent levels.",
+      "regulatory_cite": "12 CFR Part 741, Appendix A (board-established IRR limits that maintain risk exposures within prudent levels)",
+      "weight": 3,
+      "detect": {
+        "keywords_any": [
+          "risk tolerance limits",
+          "risk tolerance limit",
+          "board-established limits",
+          "risk appetite",
+          "tolerance limits",
+          "policy limits",
+          "irr limits",
+          "limits on interest rate risk",
+          "acceptable level of interest rate risk",
+          "risk tolerance thresholds",
+          "established risk limits",
+          "board-approved limits",
+          "interest rate risk limits"
+        ],
+        "regex_any": [
+          "(risk\\s+)?(tolerance|policy)\\s+limit[s]?[^.]{0,60}(nev|net\\s+economic\\s+value|earnings|income|eve|basis\\s*points)",
+          "limit[s]?[^.]{0,40}(\\d{1,3}\\s?%|basis\\s*points|bps)"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add board-established risk tolerance limits that quantify the maximum interest rate risk the credit union will accept (for example, a minimum post-shock NEV ratio and/or maximum decline in net economic value and earnings at risk), per 12 CFR Part 741 Appendix A."
+    },
+    {
+      "id": "irr_nev_metric",
+      "label": "Net Economic Value (NEV) / economic value of equity measure",
+      "description": "Policy identifies a long-term economic-value measure of IRR exposure such as Net Economic Value (NEV) or economic value of equity (EVE), including limits on the post-shock NEV ratio or percentage change in NEV, consistent with NCUA's IRR supervisory framework (NEV measures the effect of rates on the market value of net worth).",
+      "regulatory_cite": "12 CFR Part 741, Appendix A (measurement of risk to the economic value / net economic value of the credit union)",
+      "weight": 3,
+      "detect": {
+        "keywords_any": [
+          "net economic value",
+          "nev ratio",
+          "economic value of equity",
+          "change in nev",
+          "nev sensitivity",
+          "nev volatility",
+          "post-shock nev",
+          "base nev",
+          "percentage change in nev",
+          "economic value model",
+          "nev measure",
+          "ncua nev test"
+        ],
+        "regex_any": [
+          "net\\s+economic\\s+value",
+          "economic\\s+value\\s+of\\s+equity",
+          "\\bnev\\b[^.]{0,30}(ratio|change|shock|measure|test|limit|sensitiv)",
+          "\\beve\\b[^.]{0,30}(ratio|change|shock)"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add a long-term economic-value measure of IRR (Net Economic Value/NEV or economic value of equity/EVE), with board limits on the post-shock NEV ratio and/or percentage change in NEV, consistent with NCUA's IRR supervisory framework under Part 741 Appendix A."
+    },
+    {
+      "id": "irr_earnings_at_risk",
+      "label": "Earnings-at-risk / net interest income simulation measure",
+      "description": "Policy includes a short-term earnings measure of IRR exposure such as earnings-at-risk (EAR) or net interest income (income) simulation over a defined horizon, with limits on the acceptable decline in projected earnings/net interest income, per Part 741 Appendix A (income simulation projects future net interest income under base-case and shock scenarios).",
+      "regulatory_cite": "12 CFR Part 741, Appendix A (measurement of risk to earnings / income simulation)",
+      "weight": 3,
+      "detect": {
+        "keywords_any": [
+          "earnings at risk",
+          "earnings-at-risk",
+          "net interest income simulation",
+          "income simulation",
+          "nii simulation",
+          "net interest income at risk",
+          "earnings simulation",
+          "simulation of net interest income",
+          "projected net interest income",
+          "income-at-risk",
+          "earnings sensitivity",
+          "12-month income simulation",
+          "24-month simulation"
+        ],
+        "regex_any": [
+          "earnings[\\s-]?at[\\s-]?risk",
+          "net\\s+interest\\s+income[^.]{0,30}(simulation|at\\s+risk|sensitivity)",
+          "income\\s+simulation"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add a short-term earnings measure of IRR (earnings-at-risk or net interest income simulation over a defined horizon, e.g., 12-24 months) with board limits on the acceptable decline in projected net interest income, per 12 CFR Part 741 Appendix A."
+    },
+    {
+      "id": "irr_rate_scenarios_shocks",
+      "label": "Interest rate scenarios / shocks tested",
+      "description": "Policy specifies the interest rate scenarios and instantaneous parallel rate shocks used to measure IRR (NCUA's asset valuation framework uses +/-300 basis point parallel shocks; policies commonly test +/-100 through +/-300 or +/-400 bps), and may include non-parallel/yield-curve twist scenarios, per Part 741 Appendix A.",
+      "regulatory_cite": "12 CFR Part 741, Appendix A (instantaneous parallel rate shocks and additional rate scenarios)",
+      "weight": 3,
+      "detect": {
+        "keywords_any": [
+          "rate shock",
+          "rate shocks",
+          "interest rate scenarios",
+          "rate scenarios",
+          "parallel shock",
+          "parallel rate shock",
+          "yield curve shift",
+          "non-parallel",
+          "instantaneous shock",
+          "+/-300",
+          "+/- 300",
+          "rate ramp",
+          "shock scenarios",
+          "+300 basis points",
+          "-300 basis points",
+          "yield curve twist",
+          "basis point shock"
+        ],
+        "regex_any": [
+          "(\\+|\\-|\\bplus\\b|\\bminus\\b|\\+/\\-)\\s*(100|200|300|400|500)\\s*(basis\\s*points|bps|bp)",
+          "shock(ed|s)?\\s+(of\\s+)?(\\+|\\-)?\\s*\\d{2,4}\\s*(basis\\s*points|bps)",
+          "\\d{3}\\s*(basis\\s*points|bps)\\s+(shock|scenario)"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Specify the interest rate scenarios and shocks used to measure IRR (for example instantaneous parallel shocks of +/-100 through +/-300 or +/-400 basis points, consistent with NCUA's +/-300 bps asset-valuation framework, plus any non-parallel/yield-curve scenarios), per 12 CFR Part 741 Appendix A."
+    },
+    {
+      "id": "irr_measurement_methodology",
+      "label": "IRR measurement methodology / model",
+      "description": "Policy describes the methodology, model, or system used to measure IRR (in-house model, third-party/vendor model, NCUA NEV tool/asset valuation tables, or other quantitative system) commensurate with the size and complexity of the balance sheet, per Part 741 Appendix A.",
+      "regulatory_cite": "12 CFR Part 741, Appendix A (IRR risk-measurement system commensurate with the complexity of the balance sheet)",
+      "weight": 2,
+      "detect": {
+        "keywords_any": [
+          "measurement methodology",
+          "measurement method",
+          "irr model",
+          "modeling methodology",
+          "measurement system",
+          "irr measurement",
+          "vendor model",
+          "third-party model",
+          "nev tool",
+          "ncua nev test",
+          "alm model",
+          "asset liability model",
+          "simulation model",
+          "quantitative methodology",
+          "commensurate with the complexity",
+          "model used to measure",
+          "asset valuation tables"
+        ],
+        "regex_any": [
+          "(irr|interest\\s+rate\\s+risk)[^.]{0,30}(model|measurement\\s+(system|method))",
+          "(measurement|modeling)\\s+methodolog(y|ies)"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Describe the IRR measurement methodology and model/system used (in-house, vendor, or NCUA NEV tool/asset valuation tables), confirming it is commensurate with the size and complexity of the credit union's balance sheet, per 12 CFR Part 741 Appendix A."
+    },
+    {
+      "id": "irr_key_assumptions",
+      "label": "Key modeling assumptions documented and reviewed",
+      "description": "Policy requires documentation and periodic review of key IRR modeling assumptions (non-maturity share decay/average lives, prepayment speeds, dividend/share beta or rate sensitivity, discount rates), ensuring assumptions are reasonable and supportable, since they materially affect NEV and earnings results, per Part 741 Appendix A.",
+      "regulatory_cite": "12 CFR Part 741, Appendix A (reasonable and supportable, documented and reviewed assumptions)",
+      "weight": 2,
+      "detect": {
+        "keywords_any": [
+          "modeling assumptions",
+          "model assumptions",
+          "key assumptions",
+          "non-maturity share",
+          "non-maturity shares",
+          "share decay",
+          "decay rate",
+          "prepayment speeds",
+          "prepayment assumptions",
+          "dividend beta",
+          "share beta",
+          "rate sensitivity assumptions",
+          "discount rate assumptions",
+          "average life assumptions",
+          "assumptions are reviewed",
+          "back-testing assumptions",
+          "reasonable and supportable",
+          "assumption documentation"
+        ],
+        "regex_any": [
+          "(key|model(ing)?)\\s+assumption[s]?",
+          "(decay|prepayment|beta)\\s+(rate|speed|assumption)"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Require documentation and periodic review of key IRR modeling assumptions (non-maturity share decay/average lives, prepayment speeds, dividend/share rate sensitivity or beta, and discount rates) and confirm they are reasonable and supportable, since these drive NEV and earnings results, per 12 CFR Part 741 Appendix A."
+    },
+    {
+      "id": "irr_board_oversight",
+      "label": "Board oversight and roles / ALCO responsibilities",
+      "description": "Policy defines board oversight of IRR and the roles/responsibilities for managing IRR (board, management, and any asset-liability committee/ALCO), establishing accountability for the IRR program, per 12 CFR 741.3(b)(5) and Part 741 Appendix A (board oversight; implementation by management).",
+      "regulatory_cite": "12 CFR 741.3(b)(5); 12 CFR Part 741, Appendix A (board of directors oversight and management implementation responsibilities)",
+      "weight": 3,
+      "detect": {
+        "keywords_any": [
+          "board oversight",
+          "board of directors is responsible",
+          "oversight of interest rate risk",
+          "asset-liability committee",
+          "asset liability committee",
+          "alco",
+          "alm committee",
+          "responsibilities for managing",
+          "roles and responsibilities",
+          "management is responsible",
+          "delegated to management",
+          "board responsibility",
+          "committee responsibilities",
+          "oversight responsibilities",
+          "governance of irr",
+          "board direction and control"
+        ],
+        "regex_any": [
+          "\\balco\\b",
+          "asset[\\s-]?liability\\s+committee",
+          "board\\s+(oversight|responsib)[^.]{0,40}(interest\\s+rate\\s+risk|irr)"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Define board oversight of IRR and the roles and responsibilities of the board of directors, management, and any asset-liability committee (ALCO), establishing clear accountability for the IRR program, per 12 CFR 741.3(b)(5) and Part 741 Appendix A."
+    },
+    {
+      "id": "irr_periodic_reporting",
+      "label": "Periodic IRR reporting to the board",
+      "description": "Policy requires periodic (current and at least quarterly, or board-meeting frequency) IRR measurement reporting to the board of directors, with sufficient detail to assess the IRR profile, so the board can monitor exposure against the established limits, per Part 741 Appendix A.",
+      "regulatory_cite": "12 CFR Part 741, Appendix A (timely - current and at least quarterly - reporting to the board)",
+      "weight": 2,
+      "detect": {
+        "keywords_any": [
+          "reported to the board",
+          "report to the board of directors",
+          "board reporting",
+          "quarterly report",
+          "reported quarterly",
+          "periodic reporting",
+          "irr report",
+          "reported at each board meeting",
+          "presented to the board",
+          "reporting to the board",
+          "monitor exposure against",
+          "reports of irr",
+          "results reported to",
+          "at least quarterly"
+        ],
+        "regex_any": [
+          "report(ed|ing|s)?[^.]{0,40}(board\\s+of\\s+directors|the\\s+board)",
+          "(quarterly|monthly|periodic)[^.]{0,30}(report|reporting)[^.]{0,30}(irr|interest\\s+rate\\s+risk|board)"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Require periodic IRR reporting to the board of directors (current and at least quarterly, or at each board meeting), comparing measured NEV/earnings exposure to the established risk tolerance limits, per 12 CFR Part 741 Appendix A."
+    },
+    {
+      "id": "irr_internal_controls_independent_review",
+      "label": "Internal controls and independent review of the IRR program",
+      "description": "Policy establishes internal controls over the IRR program (including separation of risk-taking and risk-measuring functions where possible) and provides for independent review or validation of the IRR measurement system (by internal audit, the supervisory committee, or a qualified third party) to confirm the model, assumptions, and controls are reliable, per Part 741 Appendix A and Part 715.",
+      "regulatory_cite": "12 CFR Part 741, Appendix A (internal controls; separation of risk-taking and risk-measuring functions); 12 CFR Part 715 (supervisory committee audit responsibilities)",
+      "weight": 2,
+      "detect": {
+        "keywords_any": [
+          "internal controls",
+          "independent review",
+          "independent validation",
+          "model validation",
+          "independent audit",
+          "supervisory committee",
+          "internal audit",
+          "third-party review",
+          "validation of the model",
+          "independent assessment",
+          "periodic independent review",
+          "reviewed independently",
+          "separation of duties",
+          "audit of the irr program",
+          "independent testing",
+          "separation of risk-taking"
+        ],
+        "regex_any": [
+          "independent\\s+(review|validation|audit|assessment)",
+          "model\\s+validation",
+          "internal\\s+control[s]?[^.]{0,40}(irr|interest\\s+rate\\s+risk|measurement)"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add internal controls over the IRR program (including separating risk-taking from risk-measuring functions where feasible) and a provision for periodic independent review or validation of the IRR measurement system (by internal audit, the supervisory committee, or a qualified third party), per 12 CFR Part 741 Appendix A and Part 715."
+    },
+    {
+      "id": "irr_remediation_limit_breach",
+      "label": "Remediation / corrective action when limits are breached",
+      "description": "Policy specifies the actions required when IRR exceeds board-established limits (escalation, management corrective action, board notification, and a documented plan to bring exposure back within limits), so decision-making is informed and guided by IRR measures, per Part 741 Appendix A.",
+      "regulatory_cite": "12 CFR Part 741, Appendix A (response to limit exceptions / corrective action; decision-making informed by IRR measures)",
+      "weight": 3,
+      "detect": {
+        "keywords_any": [
+          "corrective action",
+          "remediation",
+          "exceed the limit",
+          "limit breach",
+          "breach of limit",
+          "limit exception",
+          "exceeds policy limits",
+          "policy limit exception",
+          "exceeds the established limits",
+          "plan to reduce exposure",
+          "bring exposure back within",
+          "exception reporting",
+          "if limits are exceeded",
+          "when a limit is breached",
+          "exceeding the risk tolerance"
+        ],
+        "regex_any": [
+          "(exceed|breach|exception)[^.]{0,40}(limit|tolerance)",
+          "limit[^.]{0,40}(exceed|breach|exception)",
+          "(corrective\\s+action|remediation)[^.]{0,40}(limit|exposure)"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add a remediation provision specifying what happens when IRR exceeds the board-established limits (escalation, documented management corrective action, board notification, and a plan with timeframes to bring exposure back within limits), per 12 CFR Part 741 Appendix A."
+    },
+    {
+      "id": "irr_capital_relationship",
+      "label": "Relationship of IRR to net worth / capital adequacy",
+      "description": "Policy addresses the relationship between IRR exposure and the credit union's net worth/capital adequacy, recognizing that excessive IRR can erode net worth and that net worth must remain adequate for the IRR taken (PCA net worth classifications under Part 702), per 12 CFR 741.3(a) and Part 741 Appendix A.",
+      "regulatory_cite": "12 CFR 741.3(a); 12 CFR Part 702 (net worth / Prompt Corrective Action); 12 CFR Part 741, Appendix A (IRR in relation to net worth)",
+      "weight": 2,
+      "detect": {
+        "keywords_any": [
+          "impact on net worth",
+          "effect on capital",
+          "erode net worth",
+          "capital at risk",
+          "net worth ratio",
+          "adequate net worth",
+          "capital to support",
+          "post-shock net worth",
+          "capital implications",
+          "relation to net worth",
+          "net worth adequacy",
+          "well capitalized",
+          "prompt corrective action",
+          "capital adequacy"
+        ],
+        "regex_any": [
+          "(impact|effect|relation)[^.]{0,30}net\\s+worth",
+          "net\\s+worth[^.]{0,30}(adequacy|ratio|at\\s+risk|classification)"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add language tying IRR exposure to net worth/capital adequacy (e.g., the impact of rate shocks on the net worth ratio, the PCA net worth classification under Part 702, and confirmation that net worth is adequate for the IRR taken), per 12 CFR 741.3(a) and Part 741 Appendix A."
+    },
+    {
+      "id": "irr_purpose_scope",
+      "label": "Purpose and scope of the IRR policy",
+      "description": "Policy includes a purpose/objective and a scope/applicability section identifying the balance-sheet activities, share accounts, loans, and investments covered by the IRR program.",
+      "regulatory_cite": "12 CFR Part 741, Appendix A (policy structure and coverage of asset-liability management activities)",
+      "weight": 1,
+      "detect": {
+        "keywords_any": [
+          "purpose of this policy",
+          "the purpose of this interest rate risk policy",
+          "this policy establishes",
+          "scope of this policy",
+          "this policy applies",
+          "objective of this policy",
+          "purpose and scope",
+          "this policy sets forth",
+          "scope and applicability",
+          "balance sheet activities",
+          "covered by this policy"
+        ],
+        "regex_any": [
+          "purpose\\s+of\\s+this\\s+(interest\\s+rate\\s+risk\\s+)?policy",
+          "this\\s+policy\\s+(applies|establishes|sets\\s+forth)"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add a 'Purpose' and 'Scope' section stating why the IRR policy exists and which balance-sheet activities (share accounts, loans, investments, borrowings) the IRR program covers, per 12 CFR Part 741 Appendix A."
+    },
+    {
+      "id": "irr_measurement_frequency",
+      "label": "Frequency of IRR measurement",
+      "description": "Policy states how often IRR is measured (for example monthly or at least quarterly), so the board and management monitor exposure on a current basis, per Part 741 Appendix A.",
+      "regulatory_cite": "12 CFR Part 741, Appendix A (timely, current IRR measurement and monitoring)",
+      "weight": 1,
+      "detect": {
+        "keywords_any": [
+          "measured quarterly",
+          "measured at least quarterly",
+          "measured monthly",
+          "measurement frequency",
+          "frequency of measurement",
+          "irr is measured",
+          "calculated quarterly",
+          "performed quarterly",
+          "run quarterly",
+          "measured on a quarterly basis",
+          "measured on a monthly basis",
+          "at least quarterly",
+          "no less than quarterly",
+          "measured periodically"
+        ],
+        "regex_any": [
+          "measur(ed|e|ement)[^.]{0,30}(monthly|quarterly|annually|at\\s+least\\s+quarterly)",
+          "(quarterly|monthly)[^.]{0,30}(irr|interest\\s+rate\\s+risk)\\s+(measurement|calculation)"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "State how frequently IRR is measured (for example monthly or at least quarterly) so exposure is monitored on a current basis against the limits, per 12 CFR Part 741 Appendix A."
+    }
+  ],
+  "red_flags": [
+    {
+      "id": "irr_rf_stale_review",
+      "label": "Stale / past-due IRR policy review date",
+      "suggestion": "The last review/approval date appears older than one year (as of the 2026 cycle this includes 2024 and earlier). Re-present the IRR policy to the board, refresh assumptions, and update the review date; an overdue review undercuts the at-least-annual program review expectation under 12 CFR Part 741 Appendix A.",
+      "weight": 2,
+      "keywords_any": [
+        "last reviewed: 2021",
+        "last reviewed: 2022",
+        "last reviewed: 2023",
+        "last reviewed: 2024",
+        "reviewed: 2022",
+        "reviewed: 2023",
+        "reviewed: 2024",
+        "approved: 2023",
+        "approved: 2024",
+        "revised: 2023",
+        "revised: 2024",
+        "review date: 2023",
+        "review date: 2024"
+      ],
+      "regex_any": [
+        "(last\\s+review(ed)?|reviewed|revised|approved)\\s*(date)?\\s*[:\\-]?\\s*([a-z]+\\s+\\d{1,2},?\\s+|\\d{1,2}[/-]\\d{1,2}[/-])?20(0\\d|1\\d|2[0-4])\\b"
+      ]
+    },
+    {
+      "id": "irr_rf_review_longer_than_annual",
+      "label": "IRR policy review cadence longer than annual",
+      "suggestion": "The stated review cadence is longer than annual (e.g., biennial or every two/three years). Tighten the policy to require board review at least annually, consistent with an effective IRR program under 12 CFR Part 741 Appendix A.",
+      "weight": 2,
+      "keywords_any": [
+        "reviewed every two years",
+        "reviewed every three years",
+        "biennial review",
+        "review every other year",
+        "reviewed every 24 months",
+        "reviewed every 36 months",
+        "reviewed biennially"
+      ],
+      "regex_any": [
+        "review(ed)?\\s+(this\\s+policy\\s+)?(every|at\\s+least\\s+once\\s+every)\\s+(two|three|four|2|3|4)\\s*years",
+        "(biennial|biannual|triennial|every\\s+other\\s+year)\\s+review"
+      ]
+    },
+    {
+      "id": "irr_rf_no_quantitative_limits",
+      "label": "Qualitative-only IRR policy with no measurable limits",
+      "suggestion": "The policy describes IRR in only qualitative terms (e.g., 'minimize' or 'monitor' interest rate risk) without measurable board limits. Add quantitative risk tolerance limits on NEV/net economic value and earnings at risk so the board can monitor exposure against defined thresholds, per 12 CFR Part 741 Appendix A.",
+      "weight": 1,
+      "keywords_any": [
+        "minimize interest rate risk to the extent possible",
+        "we monitor interest rate risk informally",
+        "no specific limits are established",
+        "limits are not quantified",
+        "risk is managed qualitatively",
+        "interest rate risk is generally monitored"
+      ],
+      "regex_any": []
+    },
+    {
+      "id": "irr_rf_bank_or_wrong_framework",
+      "label": "Bank/OCC/FDIC framing instead of NCUA credit-union framework",
+      "suggestion": "The policy references a bank/thrift supervisory framework (OCC, FDIC, OTS, Federal Reserve, or 'deposits/customers/the bank') rather than the NCUA credit-union framework. Reframe to NCUA authority (12 CFR 741.3(b)(5) and Part 741 Appendix A) and credit-union terminology (members, share accounts, dividends, board of directors, supervisory committee).",
+      "weight": 1,
+      "keywords_any": [
+        "occ",
+        "office of the comptroller",
+        "fdic",
+        "office of thrift supervision",
+        "federal reserve regulation",
+        "12 cfr part 364",
+        "interagency advisory on interest rate risk",
+        "our depositors",
+        "our customers",
+        "the bank's"
+      ],
+      "regex_any": [
+        "\\b(occ|fdic|ots)\\b",
+        "the\\s+bank('s)?\\s+(board|interest\\s+rate\\s+risk|policy)"
+      ]
+    },
+    {
+      "id": "irr_rf_wrong_appendix_b",
+      "label": "Cites a non-existent 'Part 741 Appendix B' for IRR",
+      "suggestion": "The policy cites '12 CFR Part 741 Appendix B' as the IRR guidance. The controlling NCUA IRR guidance is Part 741 Appendix A ('Guidance for an Interest Rate Risk Policy and an Effective Program'); there is no Appendix B for this purpose. Correct the citation to Part 741 Appendix A.",
+      "weight": 1,
+      "keywords_any": [
+        "part 741 appendix b",
+        "741 appendix b",
+        "appendix b to part 741"
+      ],
+      "regex_any": [
+        "part\\s+741[^.]{0,20}appendix\\s+b",
+        "appendix\\s+b\\s+to\\s+(subpart\\s+\\w\\s+of\\s+)?part\\s+741"
+      ]
+    },
+    {
+      "id": "irr_rf_wrong_shock_only_small",
+      "label": "Shock testing limited to an inadequate range",
+      "suggestion": "The policy appears to test only a narrow rate-shock range (e.g., +/-25 or +/-50 bps only). NCUA's IRR framework measures exposure across a meaningful range of instantaneous shocks (its asset-valuation framework uses +/-300 basis point parallel shocks). Expand the scenario set so the policy captures exposure under more severe rate movements, per 12 CFR Part 741 Appendix A.",
+      "weight": 1,
+      "keywords_any": [
+        "only +/-50 basis points",
+        "shocks limited to 50 basis points",
+        "maximum shock of 50 basis points",
+        "tested only at 50 bps",
+        "only +/-25 basis points"
+      ],
+      "regex_any": [
+        "(only|limited\\s+to|maximum\\s+(shock|scenario)\\s+of)\\s+(\\+/\\-\\s*)?(25|50)\\s*(basis\\s*points|bps)"
+      ]
+    },
+    {
+      "id": "irr_rf_implausible_loose_limit",
+      "label": "Implausibly loose IRR tolerance limit",
+      "suggestion": "A stated IRR tolerance limit appears far looser than NCUA's illustrative thresholds (Appendix A illustrates, e.g., an income-simulation change of less than ~20% over a 12-month period and an NEV change of less than ~25%). A limit allowing, for example, a 50%+ decline in NEV or net interest income is not a prudent limit. Reset tolerance limits to prudent levels consistent with 12 CFR Part 741 Appendix A.",
+      "weight": 1,
+      "keywords_any": [
+        "nev may decline by up to 50%",
+        "nev may decline by up to 60%",
+        "net interest income may decline by up to 50%",
+        "tolerance of 50% decline in nev",
+        "up to a 75% change in nev"
+      ],
+      "regex_any": [
+        "(nev|net\\s+economic\\s+value|net\\s+interest\\s+income|earnings)[^.]{0,40}(declin\\w*|chang\\w*|decreas\\w*|loss)[^.]{0,20}(up\\s+to\\s+)?(5\\d|[6-9]\\d|100)\\s?%",
+        "(limit|tolerance)[^.]{0,30}(5\\d|[6-9]\\d)\\s?%[^.]{0,30}(nev|net\\s+economic\\s+value|net\\s+interest\\s+income)"
+      ]
+    }
+  ],
+  "scoring_notes": "Area covers the board-approved Interest Rate Risk Policy and effective IRR program that every federally insured credit union with assets greater than $50 million must have under 12 CFR 741.3(b)(5), with the controlling substantive guidance in 12 CFR Part 741, Appendix A ('Guidance for an Interest Rate Risk Policy and an Effective Program'). MAJOR CORRECTION FROM DRAFT: the draft repeatedly cited a non-existent 'Part 741 Appendix B' as the IRR guidance; the actual IRR guidance is Appendix A. All Appendix B references have been corrected to Appendix A in regulatory_basis, every element's regulatory_cite, suggestions, and red flags, and a dedicated red flag (irr_rf_wrong_appendix_b) now catches policies that perpetuate the wrong citation. SECOND CORRECTION: the draft cited 12 CFR 741.3(b)(2) for IRR/net-worth relationship; (b)(2) is actually written lending policies. Reserve/net-worth adequacy sits in 741.3(a) and the net worth/PCA framework in Part 702, so the capital-relationship element and regulatory_basis now cite 741.3(a) and Part 702 instead. THIRD CORRECTION: the draft's 703.4/703.3 'board responsibility for IRR' framing overstated Part 703's role; Part 703 governs FCU investment/deposit activities and is retained only as a tangential investment-activity reference, not as the IRR authority. doc_match is intentionally discriminating: generic 'policy' alone will not trigger scope; min_content_hits=4 requires several IRR-specific terms (interest rate risk, NEV/net economic value, earnings at risk, basis-point shock, NEV ratio, ALCO, net interest income simulation, etc.) so only genuine IRR/ALM policies are scored, while filename keywords (interest rate risk, irr policy, nev policy, alm policy) catch well-named files; the content keyword 'part 741 appendix b' was corrected to 'part 741 appendix a'. Weights reflect regulatory criticality: weight-3 elements are the load-bearing IRR controls (board-approved policy + at-least-annual review, board-established risk tolerance limits, the NEV/economic-value measure, the earnings-at-risk/income-simulation measure, the rate scenarios/shocks tested, board oversight/ALCO accountability, and remediation when limits are breached) and should dominate the score; weight-2 covers required supporting controls (measurement methodology/model, documented key assumptions, periodic board reporting, internal controls + independent review/validation, and the IRR-to-net-worth relationship); weight-1 covers structural/operational detail (purpose & scope, measurement frequency). 14 required_elements total, within the 10-16 range, mapping to Appendix A's program elements (board-approved policy, board oversight/management implementation, risk-measurement systems for both economic value and earnings, internal controls, and decision-making informed by IRR measures). BREADTH/OVER-MATCH FIXES: removed bare generic detector keywords that would fire on almost any financial document - dropped standalone 'basis points', 'bps', 'economic value', 'value-at-risk', 'net worth', 'escalation', 'action plan', 'risk limits', 'maximum acceptable', 'stress scenarios', and 'non-maturity deposit' (bank-deposit framing) - and tightened the NEV regex so a bare 'nev' token only matches when adjacent to ratio/change/shock/measure/test/limit/sensitivity, preventing false hits while still catching real NEV usage. Each element still lists many realistic lowercase CU-policy phrasings (NEV vs. EVE vs. economic value of equity; earnings-at-risk vs. net interest income simulation; reviewed annually vs. at least once a year vs. no less than annually) plus valid Python regex_any for stem/spacing and numeric (basis-point/percent) variants, with min_any_hits=1 so any one genuine phrasing counts as present and a compliant policy is not falsely marked missing. All terminology and citations are credit-union/NCUA-specific (members, share accounts, share drafts, dividends, board of directors, supervisory committee, ALCO, net worth; 12 CFR 741.3, Part 741 Appendix A, Part 702, Part 703, Part 715, NCUA Examiner's Guide / IRR Letters to Credit Unions) with all bank/OCC/FDIC/OTS framing removed and flagged via a red flag. Red flags only subtract and can never satisfy a required element; they fire on PRESENT problem content only: a stale (2024-or-earlier) review date anchored to the 2026 cycle (advance the year ranges as the current year advances), a review cadence longer than annual, a qualitative-only policy lacking measurable limits, bank/wrong-supervisor framing, the wrong 'Appendix B' citation, an inadequately narrow shock range (+/-25 or +/-50 bps only), and an implausibly loose tolerance limit (e.g., allowing a 50%+ NEV/NII decline) that catches a WRONG value rather than the prudent ~20-25% illustrative thresholds. All regex_any patterns have been checked as valid Python regular expressions."
+}

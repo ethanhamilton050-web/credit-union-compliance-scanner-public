@@ -1,0 +1,579 @@
+{
+  "area_id": "safe_act",
+  "area_name": "SAFE Act MLO Registration",
+  "abbrev": "SAFE",
+  "applicability": "conditional",
+  "applies_if": "the credit union has employees who act as mortgage loan originators (it originates residential mortgage loans)",
+  "regulatory_basis": [
+    "S.A.F.E. Mortgage Licensing Act of 2008 (12 U.S.C. 5101-5116)",
+    "Regulation G, CFPB 12 CFR Part 1007 (Federal Registration of Residential Mortgage Loan Originators) - the operative, controlling rule",
+    "NCUA legacy rule 12 CFR Part 761 (S.A.F.E. Act registration; rulemaking authority transferred to the CFPB and republished at 12 CFR Part 1007)",
+    "12 CFR 1007.104 (Policies and procedures)",
+    "12 CFR 1007.103 (Registration of mortgage loan originators) and 12 CFR 1007.105 (Use of unique identifier)",
+    "NCUA Federal Consumer Financial Protection Guide / examination guidance on the SAFE Act (Regulation G)"
+  ],
+  "doc_match": {
+    "filename_keywords": [
+      "safe act",
+      "safe-act",
+      "safeact",
+      "mlo",
+      "mortgage loan originator",
+      "nmls",
+      "nmlsr",
+      "loan originator registration",
+      "1007",
+      "part 761",
+      "unique identifier"
+    ],
+    "content_keywords": [
+      "mortgage loan originator",
+      "safe act",
+      "s.a.f.e. act",
+      "nmls",
+      "nationwide mortgage licensing system and registry",
+      "nationwide mortgage licensing system",
+      "nationwide multistate licensing system",
+      "the registry",
+      "unique identifier",
+      "registered mortgage loan originator",
+      "annual renewal",
+      "renewal period",
+      "fingerprint",
+      "criminal background",
+      "12 cfr 1007",
+      "part 1007",
+      "part 761",
+      "regulation g",
+      "de minimis exception",
+      "five or fewer residential mortgage loans"
+    ],
+    "min_content_hits": 4
+  },
+  "required_elements": [
+    {
+      "id": "scope_definitions",
+      "label": "Scope and key SAFE Act definitions (MLO, registered MLO, unique identifier, Registry)",
+      "description": "The policy defines who is covered and the core SAFE Act terms: 'mortgage loan originator' (an individual/employee who takes a residential mortgage loan application AND offers or negotiates terms of a residential mortgage loan for compensation or gain), 'registered mortgage loan originator', the 'Registry' (Nationwide Mortgage Licensing System and Registry, commonly the NMLS), and the 'unique identifier', so the credit union can correctly identify which employees must register.",
+      "regulatory_cite": "12 CFR 1007.102 (definitions); legacy 12 CFR 761.102",
+      "weight": 3,
+      "detect": {
+        "keywords_any": [
+          "mortgage loan originator",
+          "residential mortgage loan",
+          "takes a residential mortgage loan application",
+          "offers or negotiates terms",
+          "registered mortgage loan originator",
+          "unique identifier",
+          "nationwide mortgage licensing system and registry",
+          "nationwide mortgage licensing system",
+          "nationwide multistate licensing system",
+          "the registry",
+          "nmls registry",
+          "definition of mortgage loan originator",
+          "who is a mortgage loan originator",
+          "mlo means"
+        ],
+        "regex_any": [
+          "mortgage\\s+loan\\s+originator",
+          "unique\\s+identifier",
+          "nmlsr?\\b",
+          "nationwide\\s+(mortgage|multistate)\\s+licensing\\s+system"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add a definitions/scope section identifying which credit union employees are 'mortgage loan originators' (an employee who takes a residential mortgage loan application AND offers or negotiates terms for compensation or gain), and defining 'registered MLO', the 'Registry' (Nationwide Mortgage Licensing System and Registry / NMLS), and the 'unique identifier', consistent with 12 CFR 1007.102; the entire registration obligation turns on correctly identifying covered employees."
+    },
+    {
+      "id": "written_policies_procedures",
+      "label": "Written policies and procedures adopted to ensure SAFE Act compliance",
+      "description": "The credit union has adopted and follows written policies and procedures, reasonably designed to ensure compliance with the SAFE Act registration requirements, appropriate to the nature, size, complexity, and scope of its mortgage lending activities, as mandated by 12 CFR 1007.104.",
+      "regulatory_cite": "12 CFR 1007.104; legacy 12 CFR 761.104",
+      "weight": 3,
+      "detect": {
+        "keywords_any": [
+          "written policies and procedures",
+          "adopt and follow written policies",
+          "established written procedures",
+          "reasonably designed to ensure compliance",
+          "appropriate to the nature, size",
+          "nature, size, complexity and scope",
+          "safe act compliance program",
+          "mlo registration program",
+          "this policy establishes procedures",
+          "credit union has adopted"
+        ],
+        "regex_any": [
+          "written\\s+polic(y|ies)\\s+and\\s+procedures",
+          "reasonably\\s+designed\\s+to\\s+(ensure|assure)\\s+compliance",
+          "nature,?\\s+size,?\\s+complexity"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "State that the credit union has adopted and follows written policies and procedures, reasonably designed to ensure compliance with the SAFE Act and appropriate to the nature, size, complexity, and scope of the credit union's mortgage lending, as required by 12 CFR 1007.104."
+    },
+    {
+      "id": "initial_registration",
+      "label": "Initial registration of each MLO with the Registry (NMLS)",
+      "description": "Procedure requiring each employee who acts as a mortgage loan originator to register with the Registry (NMLS), maintain that registration, and obtain a unique identifier before originating, including the information the employee and credit union must submit at initial registration.",
+      "regulatory_cite": "12 CFR 1007.103(a) (registration requirement); 12 CFR 1007.103(d) and (e) (required information)",
+      "weight": 3,
+      "detect": {
+        "keywords_any": [
+          "register with the registry",
+          "register with nmls",
+          "initial registration",
+          "required to register",
+          "complete registration",
+          "obtain a unique identifier",
+          "register before originating",
+          "register prior to originating",
+          "submit registration information",
+          "registration with the nationwide",
+          "each mlo must register",
+          "employee must register as a mortgage loan originator",
+          "must register with"
+        ],
+        "regex_any": [
+          "regist(er|ration)\\s+with\\s+(the\\s+)?(registry|nmls|nationwide)",
+          "obtain(s|ing)?\\s+a\\s+unique\\s+identifier",
+          "initial\\s+registration"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add a procedure requiring each covered employee to register with the Registry (NMLS) and obtain a unique identifier before acting as a mortgage loan originator, and listing the identifying/employment/financial-services-related information to be submitted at initial registration, per 12 CFR 1007.103(a), (d) and (e)."
+    },
+    {
+      "id": "annual_renewal",
+      "label": "Annual renewal of each MLO registration during the renewal period",
+      "description": "Procedure requiring each registered MLO to renew (confirm/update) the registration annually during the Registry's renewal period (November 1 - December 31 each year), so the registration is maintained and does not lapse.",
+      "regulatory_cite": "12 CFR 1007.103(b) (maintaining registration / renewal)",
+      "weight": 3,
+      "detect": {
+        "keywords_any": [
+          "annual renewal",
+          "renew the registration",
+          "renew annually",
+          "renewed annually",
+          "renewal period",
+          "renew each year",
+          "renewal each year",
+          "maintain the registration",
+          "renew their registration",
+          "renews registration annually",
+          "november 1",
+          "december 31",
+          "annual renewal period",
+          "renew no less than annually",
+          "renew the nmls registration"
+        ],
+        "regex_any": [
+          "renew(s|al|ed|ing)?\\b.{0,30}(annual|each\\s+year|registration|registry|nmls)",
+          "renewal\\s+period",
+          "november\\s+1.{0,20}december\\s+31"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add a procedure requiring each registered MLO to renew the registration annually during the Registry's renewal period (November 1 through December 31), confirming or updating the information on file so the registration is maintained and does not lapse, per 12 CFR 1007.103(b)."
+    },
+    {
+      "id": "update_amendments_30_days",
+      "label": "Timely updates/amendments to registration information (within 30 days)",
+      "description": "Procedure requiring registered MLOs (and the credit union) to update the registration to reflect changes to the information previously submitted, within 30 days of the change (e.g., a change in name, a cessation of the MLO relationship, or information becoming inaccurate), so the registration is maintained.",
+      "regulatory_cite": "12 CFR 1007.103(b)(1)(ii) (update registration within 30 days of specified events)",
+      "weight": 2,
+      "detect": {
+        "keywords_any": [
+          "update the registration",
+          "amend the registration",
+          "within 30 days",
+          "update within 30 days",
+          "changes to the information",
+          "update registration information",
+          "report changes",
+          "amendments to registration",
+          "changes in employment status",
+          "name change",
+          "update the registry",
+          "keep the registration current",
+          "promptly update"
+        ],
+        "regex_any": [
+          "within\\s+30\\s+days",
+          "updat(e|es|ed|ing)\\s+.{0,30}(registration|registry|information)",
+          "amend(ment(s)?)?\\s+.{0,20}registration"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add a procedure requiring registered MLOs (and the credit union) to update the registration within 30 days of any of the specified events (e.g., a name change, cessation of the MLO relationship, or previously submitted information becoming inaccurate), per 12 CFR 1007.103(b)(1)(ii)."
+    },
+    {
+      "id": "fingerprint_background",
+      "label": "Fingerprints and criminal background / authorization at registration",
+      "description": "Procedure requiring each MLO to furnish fingerprints to the Registry for a criminal background check and to authorize the Registry to obtain information related to any administrative, civil, or criminal findings and credit history, as part of registration.",
+      "regulatory_cite": "12 CFR 1007.103(d)(1)(ix) (fingerprints) and 12 CFR 1007.103(d)(2) (employee authorizations and attestation)",
+      "weight": 3,
+      "detect": {
+        "keywords_any": [
+          "fingerprint",
+          "fingerprints",
+          "criminal background check",
+          "criminal history background check",
+          "background check",
+          "fbi criminal background",
+          "authorize the registry",
+          "authorization for the registry",
+          "consent to a background check",
+          "credit report authorization",
+          "administrative, civil, or criminal",
+          "submit fingerprints",
+          "fingerprint information"
+        ],
+        "regex_any": [
+          "finger\\s?print(s)?",
+          "(criminal\\s+)?background\\s+check",
+          "authoriz(e|ation)\\s+.{0,30}(registry|background|fingerprint)"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add a requirement that each MLO furnish fingerprints to the Registry for a criminal background check and provide the authorizations needed for the Registry to obtain information on administrative, civil, or criminal findings and credit history, as part of registration under 12 CFR 1007.103(d)(1)(ix) and (d)(2)."
+    },
+    {
+      "id": "unique_identifier_disclosure",
+      "label": "Disclosure of the unique identifier to members/consumers",
+      "description": "Procedure requiring the credit union and its registered MLOs to make the MLO's unique identifier available to members/consumers in the manner required (e.g., upon request, before acting as an MLO, and in the initial written communication on application/disclosure materials), so members can access the Registry's public information about the MLO.",
+      "regulatory_cite": "12 CFR 1007.105 (use of unique identifier)",
+      "weight": 3,
+      "detect": {
+        "keywords_any": [
+          "unique identifier",
+          "provide the unique identifier",
+          "disclose the unique identifier",
+          "make the unique identifier available",
+          "unique identifier to members",
+          "unique identifier to the member",
+          "unique identifier upon request",
+          "display the unique identifier",
+          "nmls id",
+          "nmls unique identifier",
+          "available to consumers",
+          "provided to the member",
+          "available to members"
+        ],
+        "regex_any": [
+          "unique\\s+identifier",
+          "nmls\\s*(#|id|number)",
+          "make\\s+.{0,30}unique\\s+identifier\\s+available"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add a procedure requiring the credit union and each registered MLO to make the MLO's unique identifier available to members/consumers (upon request, before acting as an MLO, and in the initial written communication on application/disclosure documents) so members can look up the MLO in the Registry, per 12 CFR 1007.105."
+    },
+    {
+      "id": "de_minimis_exception",
+      "label": "De minimis exception (5-loan threshold) addressed and monitored",
+      "description": "The policy addresses the de minimis exception under which an employee who has never been registered and who acted as a mortgage loan originator for five (5) or fewer residential mortgage loans during the past 12 months need not register, and commits to tracking each employee's origination count so anyone who exceeds the threshold registers before originating further. It should also acknowledge the anti-evasion provision (the credit union may not act to evade the exception's limits).",
+      "regulatory_cite": "12 CFR 1007.101(c)(2) (de minimis exception)",
+      "weight": 2,
+      "detect": {
+        "keywords_any": [
+          "de minimis",
+          "de minimis exception",
+          "five or fewer",
+          "5 or fewer",
+          "fewer than five",
+          "did not exceed five",
+          "originated five or fewer",
+          "fewer residential mortgage loans",
+          "exception from registration",
+          "track the number of loans",
+          "monitor loan counts",
+          "loan origination count",
+          "past 12 months",
+          "prior 12 months",
+          "threshold for registration",
+          "never been registered"
+        ],
+        "regex_any": [
+          "de\\s+minimis",
+          "(five|5)\\s+or\\s+fewer",
+          "fewer\\s+than\\s+(five|5)",
+          "(past|prior|preceding)\\s+12\\s+months"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add language addressing the de minimis exception (an employee who has never been registered and who acted as an MLO for five (5) or fewer residential mortgage loans during the past 12 months need not register), commit to tracking each employee's origination count so anyone who exceeds the threshold registers before originating further, and note the anti-evasion prohibition, per 12 CFR 1007.101(c)(2)."
+    },
+    {
+      "id": "responsibility_oversight",
+      "label": "Assigned responsibility for the registration program (compliance officer / management)",
+      "description": "The policy assigns responsibility for administering the SAFE Act registration program to a specific role (e.g., compliance officer, BSA/compliance department, human resources, or designated registration administrator) and identifies management oversight, so initial registrations, renewals, and updates are completed and monitored.",
+      "regulatory_cite": "12 CFR 1007.104 (policies and procedures); NCUA examination expectations for program ownership",
+      "weight": 2,
+      "detect": {
+        "keywords_any": [
+          "compliance officer",
+          "compliance department",
+          "registration administrator",
+          "designated employee",
+          "responsible for the registration program",
+          "program administrator",
+          "responsible for ensuring",
+          "human resources",
+          "designated to administer",
+          "safe act officer",
+          "management is responsible",
+          "oversight of the registration program",
+          "assigned responsibility"
+        ],
+        "regex_any": [
+          "compliance\\s+officer",
+          "responsible\\s+for\\s+.{0,40}registration",
+          "(administer|oversee)s?\\s+.{0,30}registration\\s+program"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Assign clear responsibility for administering the SAFE Act registration program (e.g., a compliance officer or designated registration administrator) with management/board oversight, so initial registrations, annual renewals, and updates are completed and monitored, consistent with the program requirement in 12 CFR 1007.104."
+    },
+    {
+      "id": "board_approval_annual_review",
+      "label": "Board approval and at least annual review of the policy",
+      "description": "The policy is approved/adopted by the board of directors and is reviewed at least annually (and updated when warranted) to reflect changes in the SAFE Act, the Registry, or the credit union's mortgage activities.",
+      "regulatory_cite": "12 CFR 1007.104; NCUA examination expectations for policy governance",
+      "weight": 2,
+      "detect": {
+        "keywords_any": [
+          "board-approved",
+          "board approved",
+          "approved by the board",
+          "approved by the board of directors",
+          "adopted by the board",
+          "reviewed at least annually",
+          "reviewed annually",
+          "reviewed at least once a year",
+          "reviewed each year",
+          "annual review of this policy",
+          "reviewed and approved annually",
+          "reviewed no less than annually",
+          "board reviews this policy",
+          "reviewed on a yearly basis",
+          "reviewed every 12 months"
+        ],
+        "regex_any": [
+          "board[-\\s]approved",
+          "approved\\s+by\\s+the\\s+board",
+          "reviewed\\s+(at\\s+least\\s+)?(annually|once\\s+a\\s+year|each\\s+year|every\\s+12\\s+months)"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add an explicit statement that this SAFE Act / MLO registration policy is approved by the board of directors and reviewed at least annually (and updated when warranted); include the most recent board approval date."
+    },
+    {
+      "id": "employee_authorizations_attestation",
+      "label": "Employee authorizations, attestations, and accuracy of submissions",
+      "description": "Procedure requiring each MLO to authorize the credit union to submit registration information on the employee's behalf, to authorize the Registry to obtain background/sanction information, to attest to the correctness of the information, and confirming the credit union verifies the accuracy/completeness of information it submits to the Registry.",
+      "regulatory_cite": "12 CFR 1007.103(d)(2) (employee authorizations and attestation)",
+      "weight": 2,
+      "detect": {
+        "keywords_any": [
+          "authorization",
+          "employee authorization",
+          "authorize the credit union",
+          "attest",
+          "attestation",
+          "attest to the correctness",
+          "certify the accuracy",
+          "confirm the accuracy",
+          "accurate and complete",
+          "employee attestation",
+          "verify the information",
+          "authorize submission",
+          "consent to submission"
+        ],
+        "regex_any": [
+          "attest(ation)?\\b",
+          "authoriz(e|ation)\\s+.{0,40}(submit|credit\\s+union|registration|registry)",
+          "accura(cy|te)\\s+(and|of)\\s+(the\\s+)?(information|completeness)"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add a procedure requiring each MLO to authorize the credit union to submit the employee's registration information, authorize the Registry to obtain background/sanction information, and attest to the correctness of that information, and confirming the credit union verifies the accuracy and completeness of what it submits to the Registry, per 12 CFR 1007.103(d)(2)."
+    },
+    {
+      "id": "recordkeeping_retention",
+      "label": "Recordkeeping and retention of registration records",
+      "description": "The policy commits to maintaining records of each MLO's registration, unique identifier, renewals, updates, fingerprints/background authorizations, and disclosures for a defined retention period to evidence SAFE Act compliance on examination.",
+      "regulatory_cite": "12 CFR 1007.104 (recordkeeping component of policies and procedures); NCUA recordkeeping expectations",
+      "weight": 2,
+      "detect": {
+        "keywords_any": [
+          "recordkeeping",
+          "record keeping",
+          "records retention",
+          "record retention",
+          "maintain records",
+          "retain records",
+          "registration records",
+          "retention period",
+          "retention schedule",
+          "maintain a record of each",
+          "records of registration",
+          "track registration status",
+          "registry records",
+          "documentation of registration"
+        ],
+        "regex_any": [
+          "record[\\s-]?keeping",
+          "record\\s+retention",
+          "retention\\s+(period|schedule)",
+          "maintain\\s+(a\\s+)?records?\\s+of"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add a recordkeeping provision to maintain records of each MLO's registration, unique identifier, annual renewals, updates, fingerprint/background authorizations, and unique-identifier disclosures for a defined retention period, so SAFE Act compliance can be evidenced on examination, consistent with the program requirement in 12 CFR 1007.104."
+    },
+    {
+      "id": "training_independent_testing",
+      "label": "Training and independent monitoring/testing of the registration program",
+      "description": "The policy provides for training of MLOs and relevant staff on SAFE Act registration requirements and for independent monitoring/testing (e.g., by the supervisory committee or internal audit) to confirm registrations, renewals, updates, and unique-identifier disclosures are completed accurately and on time.",
+      "regulatory_cite": "12 CFR 1007.104 (compliance program: training and monitoring components)",
+      "weight": 1,
+      "detect": {
+        "keywords_any": [
+          "training",
+          "staff training",
+          "annual training",
+          "train mlos",
+          "train employees",
+          "independent testing",
+          "independent monitoring",
+          "monitoring and testing",
+          "internal audit",
+          "supervisory committee",
+          "compliance monitoring",
+          "periodic testing",
+          "audit the registration program",
+          "review of registrations"
+        ],
+        "regex_any": [
+          "train(ing)?\\b",
+          "independent\\s+(testing|monitoring|audit)",
+          "supervisory\\s+committee",
+          "monitor(ing)?\\s+and\\s+testing"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add provisions for training MLOs and relevant staff on SAFE Act registration requirements and for independent monitoring/testing (e.g., supervisory committee or internal audit) confirming registrations, annual renewals, updates, and unique-identifier disclosures are completed accurately and timely, consistent with the program expectations in 12 CFR 1007.104."
+    }
+  ],
+  "red_flags": [
+    {
+      "id": "wrong_renewal_frequency",
+      "label": "Registration stated to renew less frequently than annually",
+      "keywords_any": [
+        "renew every two years",
+        "renewed every two years",
+        "renew biennially",
+        "biennial renewal",
+        "renew every other year",
+        "renewal every 24 months",
+        "renew every 18 months"
+      ],
+      "regex_any": [
+        "renew(s|al|ed)?\\s+.{0,20}(every\\s+(two|2|three|3|other)\\s+years?|bienni|every\\s+(18|24)\\s+months)"
+      ],
+      "suggestion": "Registered MLO registrations must be renewed annually during the Registry's renewal period (November 1 - December 31 each year); a multi-year or biennial renewal cycle is noncompliant. Correct the renewal frequency to annual, per 12 CFR 1007.103(b).",
+      "weight": 3
+    },
+    {
+      "id": "wrong_de_minimis_threshold",
+      "label": "Incorrect de minimis loan threshold (must be five or fewer)",
+      "keywords_any": [
+        "originated ten or fewer",
+        "ten or fewer residential mortgage loans need not register",
+        "25 or fewer loans",
+        "twenty-five or fewer",
+        "fewer than 25 loans",
+        "originated 10 or fewer residential mortgage loans",
+        "seven or fewer residential mortgage loans",
+        "fifteen or fewer loans"
+      ],
+      "regex_any": [
+        "(ten|10|twenty[-\\s]?five|25|fifteen|15|seven|7)\\s+or\\s+fewer\\s+(residential\\s+)?(mortgage\\s+)?loans?",
+        "de\\s+minimis.{0,40}(10|ten|25|15|7|seven)\\b"
+      ],
+      "suggestion": "The de minimis exception applies to an employee who, during the past 12 months, acted as a mortgage loan originator for five (5) or fewer residential mortgage loans (and has never been registered), not ten, fifteen, or twenty-five. Correct the threshold, per 12 CFR 1007.101(c)(2).",
+      "weight": 2
+    },
+    {
+      "id": "outdated_part_761_only",
+      "label": "Cites only legacy NCUA Part 761 (or OTS/FDIC/OCC SAFE Act rules) without the current CFPB Part 1007",
+      "keywords_any": [
+        "registration is governed solely by part 761",
+        "ncua part 761 is the controlling rule",
+        "see 12 cfr 761 for all requirements",
+        "governed only by part 761"
+      ],
+      "regex_any": [
+        "(solely|only|governed\\s+(solely\\s+)?by)\\s+.{0,20}12\\s*cfr\\s*(part\\s*)?761",
+        "12\\s*cfr\\s*(part\\s*)?(563|34)\\b"
+      ],
+      "suggestion": "Rulemaking authority for SAFE Act registration transferred to the CFPB; the current, controlling rule is Regulation G, 12 CFR Part 1007 (the NCUA's legacy Part 761 was republished there). Update primary citations to 12 CFR Part 1007 (Part 761 may be noted as the legacy/source rule). Remove any OCC/OTS-thrift (e.g., 12 CFR 563/34) SAFE Act references.",
+      "weight": 1
+    },
+    {
+      "id": "bank_customer_framing",
+      "label": "Bank/customer framing instead of credit union/member framing",
+      "keywords_any": [
+        "the bank's mortgage loan originators",
+        "our customers may access",
+        "the institution's depositors",
+        "national bank",
+        "the bank must register",
+        "checking account holders"
+      ],
+      "regex_any": [
+        "\\bthe\\s+bank('s)?\\b",
+        "\\bdepositor(s)?\\b",
+        "\\bnational\\s+bank\\b"
+      ],
+      "suggestion": "Reframe the policy for a credit union regulated by the NCUA: use 'credit union' (not 'bank'/'institution'), 'member' (not 'customer'/'depositor'), and the credit union's governance structure (board of directors, supervisory committee). The unique identifier must be made available to members/consumers under 12 CFR 1007.105.",
+      "weight": 1
+    },
+    {
+      "id": "no_unique_identifier_disclosure",
+      "label": "Policy states the unique identifier need not be disclosed to members/consumers",
+      "keywords_any": [
+        "unique identifier does not need to be disclosed",
+        "no requirement to provide the unique identifier",
+        "we do not disclose the nmls id",
+        "unique identifier is for internal use only",
+        "not required to share the nmls number"
+      ],
+      "regex_any": [
+        "unique\\s+identifier\\s+(is\\s+)?(not|need\\s+not|does\\s+not)\\s+.{0,30}(disclos|provid|share|member|consumer)",
+        "nmls\\s*(id|number)\\s+(is\\s+)?(for\\s+internal\\s+use|not\\s+(disclosed|shared|provided))"
+      ],
+      "suggestion": "The credit union and its registered MLOs must make the MLO's unique identifier available to members/consumers (upon request, before acting as an MLO, and in the initial written communication on application/disclosure materials) under 12 CFR 1007.105. Remove any statement that the unique identifier is internal-only or need not be disclosed, and add the disclosure procedure.",
+      "weight": 3
+    },
+    {
+      "id": "wrong_update_window",
+      "label": "Update/amendment window stated as longer than 30 days",
+      "keywords_any": [
+        "update within 60 days",
+        "update within 90 days",
+        "amend the registration within 60 days",
+        "report changes within 90 days",
+        "update annually only"
+      ],
+      "regex_any": [
+        "updat(e|ed|es|ing)?\\s+.{0,25}within\\s+(60|90|45|120)\\s+days",
+        "amend.{0,25}within\\s+(60|90|45|120)\\s+days"
+      ],
+      "suggestion": "Registration updates must be made within 30 days of the specified events (e.g., name change, cessation of the MLO relationship, or information becoming inaccurate), not 45/60/90 days. Correct the update window, per 12 CFR 1007.103(b)(1)(ii).",
+      "weight": 2
+    }
+  ],
+  "scoring_notes": "Weight reflects regulatory criticality. Weight-3 elements are the explicit, mandatory pillars of the SAFE Act registration regime under 12 CFR Part 1007 and should dominate the score: correct identification of covered MLOs and key definitions (1007.102), the written-policies-and-procedures mandate (1007.104), initial registration with the Registry/NMLS and obtaining a unique identifier (1007.103(a),(d),(e)), annual renewal so the registration does not lapse (1007.103(b)), fingerprints/criminal background and the related authorizations (1007.103(d)(1)(ix) and (d)(2)), and disclosure of the unique identifier to members/consumers (1007.105). Weight-2 covers required-but-supporting controls: 30-day updates/amendments (1007.103(b)(1)(ii)), the de minimis exception and loan-count monitoring (1007.101(c)(2)), assigned program responsibility/oversight, board approval + at least annual review, employee authorizations/attestations and accuracy of submissions (1007.103(d)(2)), and recordkeeping/retention. Weight-1 covers training and independent monitoring/testing (supervisory committee/internal audit) as program-maturity elements. CITATION CORRECTIONS made during audit: (1) the 30-day update/amendment requirement is in 1007.103(b)(1)(ii) under 'Maintaining registration' - the draft's cite to 1007.103(c) was WRONG, since (c) is 'Effective dates'; (2) fingerprints are at 1007.103(d)(1)(ix) - the draft's 1007.103(d)(1)(D) was a non-existent subsection identifier (Part 1007 uses lowercase roman numerals, not uppercase letters); (3) employee authorizations and attestation are specifically at 1007.103(d)(2); (4) the Registry's defined name in 1007.102 is the 'Nationwide Mortgage Licensing System and Registry' (the modern NMLS brand 'Nationwide Multistate Licensing System' is retained only as a detection variant, not as the regulatory term). VERIFIED FACTS: de minimis threshold is five (5) or fewer residential mortgage loans in the past 12 months for an employee who has never been registered (1007.101(c)(2)), with an anti-evasion prohibition - there is no separate institution-level loan threshold; the draft's parenthetical implying a credit-union threshold was corrected. Renewal period is the NMLS annual cycle of November 1 - December 31. SAFE Act registration rulemaking transferred from the prudential regulators to the CFPB; the operative, controlling rule is Regulation G, 12 CFR Part 1007, and the NCUA's legacy rule (12 CFR Part 761) was republished there. CU-ONLY: all framing uses 'credit union', 'member'/'consumer', 'board of directors', and 'supervisory committee'; bank/customer/depositor/national-bank and OCC/OTS-thrift framing is treated as a red flag, not a required element. Red flags do not add points; they warn/subtract for wrong renewal frequency, an incorrect de minimis threshold, an update window longer than 30 days, reliance only on legacy/thrift citations, bank-customer framing, or a stated refusal to disclose the unique identifier to members. Detection keywords were broadened to realistic CU-policy phrasings and bare generic single words were avoided so compliant policies are not falsely flagged; all regex_any are valid Python regular expressions."
+}

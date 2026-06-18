@@ -1,0 +1,835 @@
+{
+  "area_id": "ofac",
+  "area_name": "OFAC Sanctions Compliance",
+  "abbrev": "OFAC",
+  "applicability": "core",
+  "regulatory_basis": [
+    "31 CFR Chapter V (Office of Foreign Assets Control regulations) - applies to all U.S. persons including federally insured credit unions",
+    "OFAC Specially Designated Nationals (SDN) List and OFAC Consolidated Sanctions List",
+    "OFAC \"A Framework for OFAC Compliance Commitments\" (May 2019)",
+    "31 CFR 501.603 (reports of blocked, unblocked, or transferred blocked property, including the initial blocking report within 10 business days and the Annual Report of Blocked Property due September 30)",
+    "31 CFR 501.604 (reports of rejected transactions within 10 business days)",
+    "31 CFR 501.601 (records and recordkeeping requirements - at least 10 years, as extended effective March 12, 2025 following the 21st Century Peace through Strength Act doubling the sanctions statute of limitations to 10 years)",
+    "International Emergency Economic Powers Act (IEEPA) / Trading With the Enemy Act (TWEA) (underlying authority)",
+    "NCUA examination expectations and the FFIEC BSA/AML Examination Manual - OFAC section (supervisory expectation that a credit union's OFAC compliance be commensurate with its risk profile; NCUA is the credit union's federal supervisor)",
+    "NCUA Part 748 (security program / BSA compliance, under which NCUA examines a federally insured credit union's OFAC controls)"
+  ],
+  "doc_match": {
+    "filename_keywords": [
+      "ofac",
+      "sanctions",
+      "sdn",
+      "blocked",
+      "interdiction",
+      "screening",
+      "sanctions-compliance"
+    ],
+    "content_keywords": [
+      "ofac",
+      "office of foreign assets control",
+      "specially designated nationals",
+      "sdn list",
+      "consolidated sanctions list",
+      "blocked property",
+      "interdiction",
+      "sanctions screening",
+      "blocking and rejecting",
+      "blocked or rejected transaction",
+      "sanctions compliance program",
+      "ofac screening",
+      "ofac compliance"
+    ],
+    "min_content_hits": 3
+  },
+  "required_elements": [
+    {
+      "id": "ofac_management_commitment",
+      "label": "Board of directors / senior management commitment and approval",
+      "description": "Document reflects board of directors or senior-management commitment to the OFAC program, including periodic (at least annual) review and approval of the policy, consistent with the management-commitment pillar of the OFAC Framework and NCUA governance expectations for the credit union.",
+      "regulatory_cite": "OFAC \"A Framework for OFAC Compliance Commitments\" (May 2019) - Management Commitment; NCUA Part 748",
+      "weight": 2,
+      "detect": {
+        "keywords_any": [
+          "board of directors",
+          "board approval",
+          "approved by the board",
+          "board-approved",
+          "board approved this policy",
+          "approved by the board of directors",
+          "adopted by the board",
+          "ratified by the board",
+          "senior management commitment",
+          "management commitment",
+          "reviewed and approved by",
+          "reviewed and approved by the board",
+          "annual review and approval",
+          "reviewed annually by the board",
+          "reviewed at least annually",
+          "reviewed at least annually by the board",
+          "reviewed and approved at least annually",
+          "supervisory committee",
+          "board reviews this policy",
+          "the board oversees",
+          "board oversight of the ofac program",
+          "credit union's board of directors",
+          "management and the board",
+          "approved by senior management",
+          "commitment of senior management",
+          "tone at the top"
+        ],
+        "regex_any": [
+          "board[^\\n]{0,40}(review|approv)[^\\n]{0,40}(ofac|sanctions|this policy|annual)",
+          "(review|approv)[^\\n]{0,30}(at least annually|annually|each year|yearly)[^\\n]{0,30}(board|ofac|policy)"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add an explicit statement that the credit union's board of directors (or its designee, or the supervisory committee) reviews and approves this OFAC policy at least annually and demonstrates senior-management commitment to the sanctions compliance program, consistent with the OFAC Framework for OFAC Compliance Commitments."
+    },
+    {
+      "id": "ofac_designated_officer",
+      "label": "Designated OFAC compliance officer",
+      "description": "A specifically named role/title responsible for administering the credit union's OFAC program (often the BSA Officer or a dedicated OFAC Officer) with authority and accountability.",
+      "regulatory_cite": "OFAC \"A Framework for OFAC Compliance Commitments\" (May 2019) - Internal Controls",
+      "weight": 3,
+      "detect": {
+        "keywords_any": [
+          "ofac officer",
+          "ofac compliance officer",
+          "designated ofac officer",
+          "bsa officer",
+          "bsa compliance officer",
+          "bsa/aml officer",
+          "bsa/aml/ofac officer",
+          "bsa/ofac officer",
+          "sanctions compliance officer",
+          "designated compliance officer",
+          "compliance officer is responsible",
+          "is responsible for the ofac program",
+          "responsible for administering the ofac program",
+          "responsible for the sanctions program",
+          "ofac officer is designated",
+          "the credit union has designated",
+          "appointed ofac officer",
+          "named ofac officer",
+          "individual responsible for ofac compliance",
+          "oversees the ofac program",
+          "administers the ofac program"
+        ],
+        "regex_any": [
+          "(ofac|bsa|sanctions|compliance)\\s+officer[^\\n]{0,40}(responsible|designated|appointed|oversee|administer)",
+          "(designated|appointed|named)[^\\n]{0,30}(ofac|bsa|sanctions|compliance)\\s+officer"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Designate, by title, a qualified OFAC compliance officer (commonly the credit union's BSA Compliance Officer) with authority and accountability for the sanctions program, and document that person's responsibilities for screening, escalation, blocking, and reporting."
+    },
+    {
+      "id": "ofac_risk_assessment",
+      "label": "OFAC risk assessment",
+      "description": "Periodic, documented risk assessment of the credit union's products, services, members, geographies, and transactions to calibrate sanctions controls.",
+      "regulatory_cite": "OFAC \"A Framework for OFAC Compliance Commitments\" (May 2019) - Risk Assessment",
+      "weight": 3,
+      "detect": {
+        "keywords_any": [
+          "ofac risk assessment",
+          "sanctions risk assessment",
+          "ofac risk profile",
+          "risk-based approach",
+          "risk based approach",
+          "risk-based ofac program",
+          "commensurate with the risk",
+          "commensurate with its risk profile",
+          "assess the ofac risk",
+          "assessment of ofac risk",
+          "geographic risk",
+          "country risk",
+          "high-risk members",
+          "high risk members",
+          "high-risk transactions",
+          "high risk jurisdictions",
+          "documented risk assessment",
+          "periodic risk assessment",
+          "ofac risk is assessed",
+          "evaluate ofac risk",
+          "risk rating of members",
+          "products and services risk"
+        ],
+        "regex_any": [
+          "(ofac|sanctions)[^\\n]{0,30}risk\\s+assessment",
+          "risk[\\s-]?based[^\\n]{0,40}(ofac|sanctions|screening)",
+          "commensurate\\s+with[^\\n]{0,30}risk"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add a documented, periodically updated OFAC risk assessment covering the credit union's members, products, services, geographies, and transaction types, and tie the depth of screening controls to the assessed risk."
+    },
+    {
+      "id": "ofac_sdn_consolidated_lists",
+      "label": "Screening against SDN and Consolidated Sanctions lists",
+      "description": "Explicit screening of members and transactions against the OFAC SDN List and the OFAC Consolidated (non-SDN) Sanctions List.",
+      "regulatory_cite": "31 CFR Chapter V; OFAC SDN List and OFAC Consolidated Sanctions List",
+      "weight": 3,
+      "detect": {
+        "keywords_any": [
+          "sdn list",
+          "specially designated nationals",
+          "specially designated nationals list",
+          "consolidated sanctions list",
+          "consolidated list",
+          "ofac lists",
+          "ofac list",
+          "sanctions lists",
+          "non-sdn list",
+          "non-sdn sanctions list",
+          "sectoral sanctions",
+          "sectoral sanctions identifications list",
+          "ssi list",
+          "screen against the ofac",
+          "screened against the sdn",
+          "screened against ofac lists",
+          "blocked persons list",
+          "list of specially designated nationals",
+          "ofac sdn and consolidated",
+          "denied persons",
+          "comprehensive sanctions lists"
+        ],
+        "regex_any": [
+          "screen[^\\n]{0,40}(sdn|consolidated|ofac)[^\\n]{0,20}list",
+          "(sdn|consolidated|ofac)[^\\n]{0,20}list[^\\n]{0,40}screen"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Specify that the credit union screens members and transactions against the OFAC Specially Designated Nationals (SDN) List and the OFAC Consolidated Sanctions List (non-SDN lists), and name the screening tool or vendor used."
+    },
+    {
+      "id": "ofac_onboarding_screening",
+      "label": "Screening at member onboarding / account opening",
+      "description": "New members are screened against OFAC lists at account opening / onboarding, including joint owners, authorized signers, and applicable beneficial owners.",
+      "regulatory_cite": "31 CFR Chapter V; OFAC Framework (Internal Controls)",
+      "weight": 2,
+      "detect": {
+        "keywords_any": [
+          "at account opening",
+          "account opening",
+          "share account opening",
+          "opening a share account",
+          "onboarding",
+          "member onboarding",
+          "new member",
+          "new members are screened",
+          "new account",
+          "prior to opening",
+          "before opening the account",
+          "before establishing membership",
+          "at the time of membership",
+          "at membership opening",
+          "membership application",
+          "when membership is established",
+          "screened at onboarding",
+          "screened at account opening",
+          "screened when joining",
+          "joint owners",
+          "authorized signers",
+          "account holder is screened",
+          "prospective member"
+        ],
+        "regex_any": [
+          "(new\\s+member|account\\s+opening|onboard|membership)[^\\n]{0,40}screen",
+          "screen[^\\n]{0,40}(new\\s+member|account\\s+opening|onboard|membership|joint\\s+owner|signer)"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "State that all new members, joint owners, authorized signers, and applicable beneficial owners are screened against OFAC lists at account opening, and that a share account is not opened until any potential match is resolved."
+    },
+    {
+      "id": "ofac_list_update_rescreening",
+      "label": "Re-screening on list updates / periodic batch screening",
+      "description": "The existing member base is re-screened whenever OFAC updates its lists and/or on a defined periodic batch schedule.",
+      "regulatory_cite": "31 CFR Chapter V; OFAC Framework (Internal Controls)",
+      "weight": 2,
+      "detect": {
+        "keywords_any": [
+          "list update",
+          "list updates",
+          "updated list",
+          "updated lists",
+          "when the list changes",
+          "when ofac updates the list",
+          "re-screen",
+          "rescreen",
+          "re-screening",
+          "rescreening",
+          "re-screened",
+          "batch screening",
+          "batch scan",
+          "periodic screening",
+          "periodic batch screening",
+          "scrub the member base",
+          "scrub the entire member base",
+          "scrub of the member base",
+          "member base scrub",
+          "ongoing screening",
+          "ongoing monitoring",
+          "each time ofac updates",
+          "whenever ofac updates",
+          "when ofac revises the list",
+          "after each list update",
+          "entire membership is screened",
+          "full member file scan"
+        ],
+        "regex_any": [
+          "(re-?screen|scrub|batch)[^\\n]{0,40}(member|membership|list)",
+          "(each time|whenever|when)[^\\n]{0,20}ofac[^\\n]{0,30}(update|revise|change)"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add a requirement to re-screen (scrub) the entire member base against the OFAC lists each time the lists are updated by OFAC, and/or on a defined periodic batch schedule, so newly designated parties are detected promptly."
+    },
+    {
+      "id": "ofac_transaction_wire_screening",
+      "label": "Screening of transactions, wires, and ACH",
+      "description": "Outgoing/incoming wires, ACH, share draft, and other payments are screened for OFAC hits before processing, including cross-border and international payments.",
+      "regulatory_cite": "31 CFR Chapter V; OFAC Framework (Internal Controls)",
+      "weight": 2,
+      "detect": {
+        "keywords_any": [
+          "wire transfer",
+          "wire transfers",
+          "outgoing wire",
+          "incoming wire",
+          "funds transfer",
+          "ach entries",
+          "ach transactions",
+          "automated clearing house",
+          "share draft",
+          "cross-border payment",
+          "cross border payment",
+          "international transaction",
+          "international wire",
+          "international payment",
+          "transaction screening",
+          "payment screening",
+          "screened before processing",
+          "screened prior to processing",
+          "remittance transfer",
+          "remittance transfers",
+          "international remittance",
+          "screened before the wire is sent",
+          "wires are screened",
+          "ach is screened",
+          "monetary instruments are screened"
+        ],
+        "regex_any": [
+          "(wire|ach|funds\\s+transfer|remittance|payment)[^\\n]{0,40}screen",
+          "screen[^\\n]{0,40}(wire|ach|funds\\s+transfer|remittance|cross.?border|international)"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Specify that wire transfers, ACH entries, remittance transfers, and other relevant transactions are screened against OFAC lists before processing, including cross-border and international payments, and describe how OFAC-flagged payments are held pending review."
+    },
+    {
+      "id": "ofac_interdiction_match_resolution",
+      "label": "Interdiction / potential-match resolution process",
+      "description": "A defined process to investigate potential hits, distinguish false positives from true matches, and escalate (including using the OFAC Hotline) before acting.",
+      "regulatory_cite": "31 CFR Chapter V; OFAC Framework (Internal Controls)",
+      "weight": 3,
+      "detect": {
+        "keywords_any": [
+          "interdiction process",
+          "interdiction procedure",
+          "potential match",
+          "potential matches",
+          "possible match",
+          "possible hit",
+          "true match",
+          "valid match",
+          "false positive",
+          "false positives",
+          "false hit",
+          "ofac hotline",
+          "ofac sanctions hotline",
+          "1-800-540-6322",
+          "800-540-6322",
+          "resolve the match",
+          "resolve potential matches",
+          "investigate the hit",
+          "investigate the potential match",
+          "research the potential match",
+          "escalation procedure",
+          "escalated to the ofac officer",
+          "clear the potential match",
+          "clear false positives",
+          "confirm a true match",
+          "verify the match",
+          "match resolution",
+          "disposition of the match"
+        ],
+        "regex_any": [
+          "(potential|possible|true|false)\\s+(match|hit|positive)",
+          "(resolve|investigate|clear|research|verify)[^\\n]{0,30}(match|hit)",
+          "ofac\\s+hotline"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Document a step-by-step interdiction process for resolving potential matches: how staff investigate and clear false positives, when to contact the OFAC Hotline (1-800-540-6322) to confirm a true match, and how confirmed matches are escalated to the credit union's OFAC officer."
+    },
+    {
+      "id": "ofac_blocking_vs_rejecting",
+      "label": "Blocking vs. rejecting determination",
+      "description": "Distinguishes blocking (freezing into a segregated, interest-bearing blocked account) from rejecting a transaction, and explains when each applies.",
+      "regulatory_cite": "31 CFR Chapter V; 31 CFR 501.603 (blocking); 31 CFR 501.604 (rejecting)",
+      "weight": 3,
+      "detect": {
+        "keywords_any": [
+          "blocking versus rejecting",
+          "blocking vs rejecting",
+          "block vs reject",
+          "block or reject",
+          "blocked account",
+          "blocked property",
+          "block the transaction",
+          "block the funds",
+          "reject the transaction",
+          "rejected transaction",
+          "reject the payment",
+          "interest-bearing blocked account",
+          "segregated blocked account",
+          "segregated, interest-bearing account",
+          "freeze the funds",
+          "freeze the property",
+          "frozen account",
+          "when to block",
+          "when to reject",
+          "determine whether to block or reject",
+          "blocking a transaction",
+          "rejecting a transaction"
+        ],
+        "regex_any": [
+          "block[^\\n]{0,20}(versus|vs\\.?|or)[^\\n]{0,20}reject",
+          "(block|freeze)[^\\n]{0,40}(segregated|interest.?bearing|blocked\\s+account|property)"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add guidance distinguishing blocking (freezing assets into a segregated, interest-bearing blocked account and prohibiting any dealing) from rejecting (refusing to process a prohibited transaction without taking custody), and identify which sanctions programs require which action."
+    },
+    {
+      "id": "ofac_reporting_10_business_days",
+      "label": "Report blocked/rejected transactions to OFAC within 10 business days",
+      "description": "Blocked transactions (31 CFR 501.603) and rejected transactions (31 CFR 501.604) are each reported to OFAC within 10 business days of the blocking/rejecting action.",
+      "regulatory_cite": "31 CFR 501.603 (blocked); 31 CFR 501.604 (rejected)",
+      "weight": 3,
+      "detect": {
+        "keywords_any": [
+          "10 business days",
+          "ten business days",
+          "within 10 business days",
+          "within ten business days",
+          "report to ofac within",
+          "reported to ofac",
+          "report the blocked",
+          "report blocked and rejected",
+          "blocked and rejected transaction report",
+          "reported to ofac within 10 business days",
+          "filed with ofac within 10 business days",
+          "no later than 10 business days"
+        ],
+        "regex_any": [
+          "\\b(10|ten)\\s+business\\s+days\\b",
+          "ofac[^\\n]{0,40}(10|ten)\\s+business\\s+days"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "State that blocked transactions (per 31 CFR 501.603) and rejected transactions (per 31 CFR 501.604) are each reported to OFAC within 10 business days of the action via the OFAC Reporting System (ORS), and identify who at the credit union files the report."
+    },
+    {
+      "id": "ofac_annual_blocked_property_report",
+      "label": "Annual report of blocked property",
+      "description": "An annual report of all blocked property held as of the reporting cutoff date (June 30) is filed with OFAC by September 30, under 31 CFR 501.603(b).",
+      "regulatory_cite": "31 CFR 501.603(b)",
+      "weight": 2,
+      "detect": {
+        "keywords_any": [
+          "annual report of blocked property",
+          "annual blocked property report",
+          "report of blocked property",
+          "blocked property report",
+          "by september 30",
+          "no later than september 30",
+          "annually report blocked property",
+          "annual ofac report",
+          "annual report to ofac of blocked",
+          "report blocked property annually",
+          "yearly blocked property report",
+          "blocked assets are reported annually",
+          "held as of june 30"
+        ],
+        "regex_any": [
+          "annual[^\\n]{0,30}blocked\\s+property",
+          "blocked\\s+property[^\\n]{0,30}(annual|annually|each\\s+year|yearly)",
+          "september\\s+30"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add a requirement for the credit union to file the Annual Report of Blocked Property with OFAC for all property blocked as of June 30, by the September 30 deadline, via the OFAC Reporting System (ORS), per 31 CFR 501.603(b)."
+    },
+    {
+      "id": "ofac_recordkeeping_10_years",
+      "label": "Recordkeeping retention (at least 10 years)",
+      "description": "Records of blocked/rejected transactions and OFAC screening are retained for at least 10 years, consistent with 31 CFR 501.601 as extended (effective March 12, 2025) following the doubling of the sanctions statute of limitations to 10 years.",
+      "regulatory_cite": "31 CFR 501.601",
+      "weight": 2,
+      "detect": {
+        "keywords_any": [
+          "ten years",
+          "10 years",
+          "at least 10 years",
+          "at least ten years",
+          "minimum of 10 years",
+          "minimum of ten years",
+          "for a period of 10 years",
+          "for a period of ten years",
+          "record retention",
+          "records retention",
+          "retain records for",
+          "retention period",
+          "maintain records for",
+          "retained for at least",
+          "kept for at least",
+          "retained for no less than 10 years",
+          "retain for at least ten years",
+          "retained for ten years"
+        ],
+        "regex_any": [
+          "\\b(10|ten)\\s+years?\\b",
+          "(retain|retention|maintain|keep|kept)[^\\n]{0,30}(10|ten)\\s+years?"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Specify that records of blocked and rejected transactions and supporting OFAC screening documentation are retained for at least 10 years, consistent with 31 CFR 501.601 as amended (effective March 12, 2025); the prior 5-year standard is no longer sufficient."
+    },
+    {
+      "id": "ofac_independent_testing_audit",
+      "label": "Independent testing / audit of the OFAC program",
+      "description": "The OFAC program is subject to periodic independent testing or audit for effectiveness, with results reported to the board of directors / supervisory committee.",
+      "regulatory_cite": "OFAC \"A Framework for OFAC Compliance Commitments\" (May 2019) - Testing and Auditing",
+      "weight": 2,
+      "detect": {
+        "keywords_any": [
+          "independent testing",
+          "independent test",
+          "independent audit",
+          "internal audit of the ofac",
+          "third-party review",
+          "third party review",
+          "independent review of the program",
+          "independent review of the ofac program",
+          "validation of the program",
+          "tested for effectiveness",
+          "test the effectiveness",
+          "supervisory committee audit",
+          "supervisory committee review",
+          "audit of the ofac program",
+          "ofac program is audited",
+          "ofac program is independently tested",
+          "annual independent audit",
+          "external auditor reviews ofac",
+          "results reported to the board"
+        ],
+        "regex_any": [
+          "independent[^\\n]{0,30}(test|audit|review|validation)",
+          "(audit|test|review)[^\\n]{0,30}ofac\\s+program",
+          "supervisory\\s+committee[^\\n]{0,30}(audit|review|test)"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add a requirement for periodic independent testing/audit of the OFAC program (scope, frequency, and reporting of results to the board of directors and/or supervisory committee), consistent with the Testing and Auditing pillar of the OFAC Framework."
+    },
+    {
+      "id": "ofac_training",
+      "label": "OFAC training for staff",
+      "description": "Relevant employees and volunteers receive periodic OFAC/sanctions training appropriate to their roles, with training documented.",
+      "regulatory_cite": "OFAC \"A Framework for OFAC Compliance Commitments\" (May 2019) - Training",
+      "weight": 2,
+      "detect": {
+        "keywords_any": [
+          "ofac training",
+          "sanctions training",
+          "annual ofac training",
+          "annual training",
+          "training program",
+          "ofac training program",
+          "employee training on ofac",
+          "staff training",
+          "staff are trained on ofac",
+          "trained on ofac",
+          "training is documented",
+          "training records are maintained",
+          "educate employees on sanctions",
+          "ongoing ofac training",
+          "training at least annually",
+          "training upon hire",
+          "new hire ofac training",
+          "training for appropriate staff",
+          "volunteers receive training"
+        ],
+        "regex_any": [
+          "(ofac|sanctions)\\s+training",
+          "train[^\\n]{0,30}(ofac|sanctions)",
+          "training[^\\n]{0,30}(annual|each year|yearly|upon hire|onboarding)"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add a requirement that appropriate credit union staff (and volunteers/officials as relevant) receive OFAC/sanctions training at least annually (and at onboarding), with content tailored to their roles and the training documented."
+    },
+    {
+      "id": "ofac_software_screening_tool",
+      "label": "Automated screening software / tool and fuzzy matching",
+      "description": "Identifies the interdiction software or screening tool and addresses match/fuzzy-logic settings and update frequency.",
+      "regulatory_cite": "OFAC \"A Framework for OFAC Compliance Commitments\" (May 2019) - Internal Controls",
+      "weight": 1,
+      "detect": {
+        "keywords_any": [
+          "interdiction software",
+          "interdiction system",
+          "screening software",
+          "screening tool",
+          "screening system",
+          "fuzzy logic",
+          "fuzzy matching",
+          "fuzzy match",
+          "match threshold",
+          "match thresholds",
+          "matching threshold",
+          "scanning software",
+          "automated screening",
+          "automated screening software",
+          "core system screening",
+          "core processor screening",
+          "screening vendor",
+          "third-party screening tool",
+          "screening solution",
+          "ofac screening software"
+        ],
+        "regex_any": [
+          "(interdiction|screening|scanning)\\s+(software|system|tool|solution)",
+          "fuzzy\\s+(logic|match)",
+          "match[^\\n]{0,15}threshold"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Name the OFAC interdiction/screening software or vendor the credit union uses, describe how match (fuzzy-logic) thresholds are set and validated, and confirm the screening lists are updated promptly after each OFAC list change."
+    },
+    {
+      "id": "ofac_no_dealing_with_blocked",
+      "label": "Prohibition on dealing with blocked persons / property without OFAC authorization",
+      "description": "States that the credit union will not engage in, process, or facilitate transactions with sanctioned (blocked) persons or blocked property, and will not release blocked funds, absent a valid OFAC license or authorization.",
+      "regulatory_cite": "31 CFR Chapter V; OFAC Framework (Internal Controls)",
+      "weight": 3,
+      "detect": {
+        "keywords_any": [
+          "prohibited transactions",
+          "prohibited from engaging",
+          "prohibited from dealing",
+          "may not process",
+          "will not process transactions with",
+          "no dealings with blocked",
+          "deal in blocked property",
+          "without an ofac license",
+          "without ofac authorization",
+          "ofac license",
+          "specific license",
+          "general license",
+          "licensed by ofac",
+          "blocked funds may not be released",
+          "may not be released without authorization",
+          "remain blocked until authorized",
+          "prohibited by ofac",
+          "sanctions prohibitions"
+        ],
+        "regex_any": [
+          "(prohibit|may not|will not|cannot)[^\\n]{0,40}(blocked|sanctioned|sdn|ofac)",
+          "(without|absent)[^\\n]{0,20}(ofac\\s+)?(license|authorization)",
+          "(specific|general)\\s+license"
+        ],
+        "min_any_hits": 1
+      },
+      "suggestion_if_missing": "Add an explicit prohibition stating the credit union will not engage in, process, or facilitate any transaction with a blocked/sanctioned person or in blocked property, and will not release blocked funds, unless and until OFAC issues a specific or general license or other authorization."
+    }
+  ],
+  "red_flags": [
+    {
+      "id": "ofac_wrong_report_deadline",
+      "label": "Incorrect blocked/rejected reporting deadline (not 10 business days)",
+      "suggestion": "OFAC requires blocked transactions (31 CFR 501.603) and rejected transactions (31 CFR 501.604) to be reported within 10 business days of the action. Correct any other stated deadline (e.g., 15/30 days) or wrong unit (\"10 calendar days\").",
+      "weight": 3,
+      "keywords_any": [
+        "report within 30 days",
+        "within 15 business days",
+        "within 30 business days",
+        "within 5 business days",
+        "report within 10 calendar days",
+        "10 calendar days",
+        "within 20 business days",
+        "within 45 business days"
+      ],
+      "regex_any": [
+        "within\\s+(5|15|20|25|30|45|60)\\s+(business|calendar)?\\s*days",
+        "\\b10\\s+calendar\\s+days\\b",
+        "report[^\\n]{0,40}ofac[^\\n]{0,40}within\\s+(15|20|25|30|45|60)\\s+days"
+      ]
+    },
+    {
+      "id": "ofac_retention_under_10_years",
+      "label": "Record retention shorter than 10 years",
+      "suggestion": "OFAC recordkeeping now requires retention of at least 10 years (31 CFR 501.601, effective March 12, 2025, after the sanctions statute of limitations was doubled to 10 years). Increase any shorter stated retention period; the former 5-year standard is no longer sufficient.",
+      "weight": 3,
+      "keywords_any": [
+        "retain for 2 years",
+        "retained for two years",
+        "retain for 3 years",
+        "retain for 1 year",
+        "retained for four years",
+        "retention period of 3 years",
+        "retain for two years",
+        "retained for three years",
+        "retain for 5 years",
+        "retained for five years",
+        "retention period of 5 years",
+        "retain records for 5 years",
+        "kept for 5 years",
+        "retained for at least 5 years",
+        "minimum of 5 years",
+        "retain for 6 years",
+        "retained for seven years"
+      ],
+      "regex_any": [
+        "retain(ed)?\\s+(for\\s+)?(1|2|3|4|5|6|7|8|9|one|two|three|four|five|six|seven|eight|nine)\\s+years?",
+        "retention\\s+(period\\s+)?of\\s+(1|2|3|4|5|6|7|8|9|one|two|three|four|five|six|seven|eight|nine)\\s+years?",
+        "(record|ofac|document)[^\\n]{0,30}(retain|retention|kept|maintain)[^\\n]{0,15}(5|five)\\s+years?"
+      ]
+    },
+    {
+      "id": "ofac_wrong_ctr_threshold",
+      "label": "Wrong currency threshold (CTR/BSA figure misstated in OFAC policy)",
+      "suggestion": "OFAC has no dollar de minimis for screening. If the policy references the BSA CTR threshold, it is transactions exceeding $10,000 (more than $10,000); correct any other figure such as $3,000/$5,000/$15,000/$25,000.",
+      "weight": 1,
+      "keywords_any": [
+        "ctr threshold of $5,000",
+        "ctr threshold of $3,000",
+        "currency transaction report over $5,000",
+        "ctr over $15,000"
+      ],
+      "regex_any": [
+        "ctr[^\\n]{0,40}\\$\\s?(3,000|5,000|15,000|25,000)",
+        "currency\\s+transaction\\s+report[^\\n]{0,40}\\$\\s?(3,000|5,000|15,000|25,000)"
+      ]
+    },
+    {
+      "id": "ofac_no_dollar_minimum_violation",
+      "label": "Asserts a dollar minimum below which OFAC screening is skipped",
+      "suggestion": "OFAC has no de minimis dollar threshold; all transactions are subject to sanctions prohibitions regardless of amount. Remove any statement that small-dollar items are exempt from OFAC screening.",
+      "weight": 2,
+      "keywords_any": [
+        "below this amount are not screened",
+        "exempt from ofac screening",
+        "no ofac screening required for transactions under",
+        "small dollar exemption from ofac",
+        "transactions under the threshold are not screened",
+        "de minimis exemption from ofac"
+      ],
+      "regex_any": [
+        "under\\s+\\$\\s?[0-9,]+[^\\n]{0,40}(not|no)\\s+(ofac\\s+)?screen",
+        "(below|under)\\s+\\$\\s?[0-9,]+[^\\n]{0,40}exempt[^\\n]{0,20}ofac"
+      ]
+    },
+    {
+      "id": "ofac_block_and_return_funds",
+      "label": "States blocked funds are returned/released to the member without OFAC authorization",
+      "suggestion": "Blocked property must be frozen and cannot be returned, released, or transferred without an OFAC license or authorization. Remove any language permitting return of blocked funds to the member/account holder.",
+      "weight": 3,
+      "keywords_any": [
+        "return the blocked funds",
+        "release the blocked funds to the member",
+        "refund blocked funds",
+        "return funds to the member after blocking",
+        "released to the account holder",
+        "give the blocked funds back",
+        "return blocked funds to the member"
+      ],
+      "regex_any": [
+        "(return|release|refund)[^\\n]{0,40}blocked[^\\n]{0,40}(member|customer|account\\s+holder)",
+        "blocked[^\\n]{0,40}(returned|released|refunded)[^\\n]{0,40}(member|customer|account\\s+holder)"
+      ]
+    },
+    {
+      "id": "ofac_sar_30_days_misapplied",
+      "label": "Applies the 30-day SAR deadline to OFAC reporting",
+      "suggestion": "The 30-day filing window is for SARs (BSA), not OFAC. Blocked/rejected transactions are reported to OFAC within 10 business days (31 CFR 501.603 / 501.604); do not state a 30-day OFAC reporting deadline.",
+      "weight": 2,
+      "keywords_any": [
+        "report to ofac within 30 days",
+        "ofac report within 30 calendar days",
+        "blocked transaction reported within 30 days"
+      ],
+      "regex_any": [
+        "ofac[^\\n]{0,40}within\\s+30\\s+(calendar\\s+)?days",
+        "blocked[^\\n]{0,40}report[^\\n]{0,40}within\\s+30\\s+days"
+      ]
+    },
+    {
+      "id": "ofac_bank_only_framing",
+      "label": "Bank-only / wrong-regulator framing in a credit union OFAC policy",
+      "suggestion": "This is a credit union OFAC policy. Replace bank/customer/depositor framing and bank prudential regulators (OCC, FDIC, OTS, Federal Reserve as prudential supervisor) with credit union terms (member, share account) and the correct authorities (OFAC under 31 CFR Chapter V; NCUA as the credit union's supervisor under Part 748). OFAC obligations apply to the credit union the same way regardless.",
+      "weight": 1,
+      "keywords_any": [
+        "office of the comptroller of the currency",
+        "occ examiners",
+        "fdic-insured bank",
+        "office of thrift supervision",
+        "the bank's customers",
+        "our depositors",
+        "our checking account customers",
+        "regulated by the occ",
+        "examined by the fdic"
+      ],
+      "regex_any": [
+        "\\b(occ|fdic|ots)\\b[^\\n]{0,40}(examin|regulat|supervis)",
+        "the\\s+bank('|’)?s\\s+(customer|depositor)"
+      ]
+    },
+    {
+      "id": "ofac_screening_only_at_onboarding",
+      "label": "States screening occurs only at onboarding with no re-screening on list updates",
+      "suggestion": "Screening only at account opening is insufficient. The credit union must also re-screen (scrub) the member base when OFAC updates its lists so newly designated parties are caught. Remove any statement that screening is done only once at onboarding.",
+      "weight": 2,
+      "keywords_any": [
+        "screening is only performed at account opening",
+        "members are screened only at onboarding",
+        "no further screening after account opening",
+        "screening is done once at onboarding",
+        "we do not re-screen existing members"
+      ],
+      "regex_any": [
+        "(only|once)[^\\n]{0,30}(account\\s+opening|onboard)[^\\n]{0,40}(no\\s+(further|additional|ongoing)|not\\s+re-?screen)",
+        "do\\s+not\\s+re-?screen[^\\n]{0,30}(member|existing)"
+      ]
+    },
+    {
+      "id": "ofac_annual_report_wrong_cite",
+      "label": "Cites the wrong section for the Annual Report of Blocked Property",
+      "suggestion": "After the 2024 restructuring (effective Aug 8, 2024), the Annual Report of Blocked Property is required under 31 CFR 501.603(b); 31 CFR 501.604 now governs reports of rejected transactions. Correct any policy that cites 501.604 for the annual blocked-property report.",
+      "weight": 1,
+      "keywords_any": [
+        "annual report of blocked property under 501.604",
+        "501.604 annual report",
+        "blocked property report 31 cfr 501.604",
+        "annual report of blocked property pursuant to 501.604"
+      ],
+      "regex_any": [
+        "annual\\s+report[^\\n]{0,40}blocked\\s+property[^\\n]{0,40}501\\.604",
+        "501\\.604[^\\n]{0,40}annual\\s+report[^\\n]{0,40}blocked"
+      ]
+    }
+  ],
+  "scoring_notes": "Score each required element by weight (1-3) when its keywords_any or regex_any trigger; min_any_hits is 1 so any single realistic CU phrasing counts the element as present, which reduces false 'missing' findings for genuinely compliant credit union policies. Weight-3 elements are core, legally driven controls (designated officer, risk assessment, SDN/Consolidated screening, interdiction/match resolution, blocking vs. rejecting, 10-business-day reporting, and the prohibition on dealing with blocked persons/property without an OFAC license); their absence should heavily reduce the completeness score. Weight-2 elements (board/management commitment, onboarding screening, re-screening on list updates, transaction/wire/ACH screening, annual blocked-property report, 10-year retention, independent testing/supervisory-committee audit, training) are strongly expected. Weight-1 (screening software/fuzzy matching) is a best practice. CRITICAL CORRECTIONS made in this audit: (1) Recordkeeping retention is now AT LEAST 10 YEARS, not 5 - 31 CFR 501.601 was amended (effective March 12, 2025) after the 21st Century Peace through Strength Act doubled the sanctions statute of limitations to 10 years; the element and red flag were updated accordingly, and the retention red flag now treats ANY period under 10 years (including the formerly-correct 5 years) as a violation. (2) Citation restructuring effective Aug 8, 2024 - the Annual Report of Blocked Property is now under 31 CFR 501.603(b) (not 501.604), and 31 CFR 501.604 now governs reports of rejected transactions (also within 10 business days); citations and a new red flag (ofac_annual_report_wrong_cite) reflect this. (3) The blocked-vs-rejecting and 10-business-day elements now cite both 501.603 (blocked) and 501.604 (rejected). Detection breadth: the prior retention element used a bare \\\\b(5|five)\\\\s+years?\\\\b regex that would over-match any 'five years' (e.g., a loan term) and was anchored to the wrong value; it is replaced with 10-year patterns and retention-context anchoring. Red flags subtract points: weight-3 flags (wrong reporting deadline, releasing blocked funds without authorization, retention under 10 years) should be treated as a hard fail because incorrect content is worse than a silent omission. OFAC has no dollar de minimis; any small-dollar screening exemption is a violation. CTR ($10,000) and SAR (30-day) thresholds are BSA concepts surfaced here only to catch cross-contamination, not as affirmative OFAC requirements. This is a CREDIT UNION policy supervised by NCUA (Part 748 for the BSA/security program under which OFAC controls are examined): framing uses member (not customer), share account/share draft (not deposit/checking), dividend (not interest on shares), credit union (not bank), board of directors and supervisory committee. OFAC itself applies under 31 CFR Chapter V to all U.S. persons including the credit union; the bank-only-framing red flag catches OCC/FDIC/OTS or customer/depositor language that signals the policy was not properly adapted for a credit union. Detection keywords intentionally also include common CU variants (e.g., 'account holder', 'authorized signer', 'share account') so they match how real credit union OFAC policies are actually worded without matching unrelated documents. All regex_any were validated to compile as Python regular expressions."
+}
