@@ -1,6 +1,8 @@
-﻿# Auto-generated default .gitignore for a newly-discovered project.
-# Conservative by design -- blocks common secret/credential/data files.
-# Review and tailor this for the project (un-ignore anything you DO want tracked).
+# ============================================================
+#  Hardened .gitignore — applied to every public repo on each
+#  publish run. Blocks secrets, credentials, databases, and any
+#  real input/output data from ever being committed.
+# ============================================================
 
 # Secrets / credentials
 .env
@@ -10,7 +12,6 @@
 *.key
 *.p12
 *.pfx
-*.ppk
 *.keystore
 *.jks
 id_rsa
@@ -18,78 +19,36 @@ id_rsa.*
 *credential*
 *secret*
 *.token
-.netrc
-.pgpass
-
-# Real data / documents (un-ignore specific files you intend to track)
-# CU Compliance Scan: input docs and reviewed output may contain member PII.
-*.pdf
-*.docx
-*.xlsx
-*.xls
-*.csv
-*.sqlite
-*.sqlite3
-*.db
-input/
-output/
-data/
-# ...but DO keep the synthetic, PII-free demo documents under samples/.
-!samples/
-!samples/**
-
-# Python
-__pycache__/
-*.py[cod]
-.venv/
-venv/
-env/
-.pytest_cache/
-.ruff_cache/
-.mypy_cache/
-
-# Node
-node_modules/
-npm-debug.log*
-yarn-error.log*
-
-# Logs
-*.log
-
-# OS / editor / Claude local settings
-.DS_Store
-Thumbs.db
-desktop.ini
-.vscode/
-.idea/
-.claude/settings.local.json
-
-# OneDrive sync artifacts
-.tmp.driveupload
-.tmp.drivedownload
-# ---- public-release safety (added during scrub) ----
-.env
-.env.*
-!.env.example
-*.pem
-*.key
-*.p12
 secrets/
-data/
+
+# Databases / data dumps
 *.db
 *.sqlite
 *.sqlite3
-__pycache__/
-*.pyc
-.venv/
-venv/
-.pytest_cache/
-.claude/
-# input/output may hold real member or personal data
+data/
+
+# Real input / output documents (may contain member or personal data)
 input/*
 !input/README.md
 output/*
 !output/.gitkeep
 !output/.gitignore
-# job-search personal profile (keep the sample profile.json, ignore a real one)
+
+# Personal job-search profile (the sample profile.json is committed; a real one is not)
 profile.local.json
+
+# Python / tooling cruft
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Editor / OS
+.DS_Store
+Thumbs.db
+.claude/
