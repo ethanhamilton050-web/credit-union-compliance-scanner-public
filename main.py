@@ -182,8 +182,12 @@ def _print_coverage(coverage, color: bool) -> None:
     """Portfolio coverage roll-up across the whole credit union's document set."""
     areas = [c for c in coverage if c.status != "universal"]
     core = [c for c in areas if c.applicability == "core"]
-    covered = sorted(c.abbrev for c in areas if c.status == "covered")
-    combined = sorted(c.abbrev for c in areas if c.status == "combined")
+    # Presence is not adequacy: carry each area's best score next to its name
+    # so a 0/5 policy can't hide inside a green "on file" count.
+    def _tag(c):
+        return f"{c.abbrev} {c.best_score:g}/5" if c.best_score is not None else c.abbrev
+    covered = sorted(_tag(c) for c in areas if c.status == "covered")
+    combined = sorted(_tag(c) for c in areas if c.status == "combined")
     missing_core = sorted(c.abbrev for c in core if c.status == "missing")
     missing_cond = sorted(c.abbrev for c in areas if c.is_missing_conditional)
     present = sum(1 for c in core if c.status in ("covered", "combined"))

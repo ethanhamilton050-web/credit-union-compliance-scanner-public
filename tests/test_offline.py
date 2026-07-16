@@ -148,6 +148,25 @@ def test_incidental_mention_not_graded_and_reported_missing() -> None:
     assert cov["bsa"].status == "missing"
 
 
+def test_min_content_hits_zero_means_filename_only() -> None:
+    # rules.py documents min_content_hits=0 as "in scope on filename match alone".
+    # The old `hits >= 0` comparison was vacuously true, silently putting EVERY
+    # document in scope for such an area — no ruleset uses 0 today, but the
+    # first one that does must get the documented behavior, not the trap.
+    from dataclasses import replace
+
+    from reviewer.engine import evaluate_area
+
+    rulesets = load_rulesets()
+    bsa = next(rs for rs in rulesets if rs.area_id == "bsa")
+    fn_only = replace(bsa, doc_match=replace(bsa.doc_match, min_content_hits=0))
+    off = evaluate_area(fn_only, "totally unrelated lending text", "loan_policy.txt")
+    assert not off.in_scope, "min_content_hits=0 put an unrelated document in scope"
+    kw = fn_only.doc_match.filename_keywords[0]
+    on = evaluate_area(fn_only, "totally unrelated lending text", f"{kw}_policy.txt")
+    assert on.in_scope, "filename match alone should bring the document in scope"
+
+
 def test_coverage_buckets_and_request_list() -> None:
     import tempfile
 

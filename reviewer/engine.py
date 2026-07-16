@@ -198,7 +198,11 @@ def evaluate_area(rs: Ruleset, text_lower: str, filename_lower: str) -> AreaResu
     """Score a single compliance area against the document text."""
     content_hits = rs.doc_match.content_hits(text_lower)
     filename_hit = rs.doc_match.filename_hit(filename_lower)
-    in_scope = filename_hit or content_hits >= rs.doc_match.min_content_hits
+    # min_content_hits == 0 means "in scope on filename match ALONE" (rules.py):
+    # the content path is off, not always-on (`hits >= 0` was vacuously true
+    # and would have put every document in scope for that area).
+    min_hits = rs.doc_match.min_content_hits
+    in_scope = filename_hit or (min_hits > 0 and content_hits >= min_hits)
 
     result = AreaResult(
         ruleset=rs, in_scope=in_scope, filename_hit=filename_hit, content_hits=content_hits
